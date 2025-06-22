@@ -11,7 +11,7 @@ import {
 
 import { BASE_URL } from "@/zap.config";
 
-export function TemplateEmail() {
+export function TemplateMail() {
   return (
     <Html>
       <Head />
