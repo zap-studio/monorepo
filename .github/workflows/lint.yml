@@ -1,6 +1,8 @@
-name: Lint Code
+name: Lint
 
 on:
+  push:
+    branches: ["**"]
   pull_request:
     branches: ["**"]
 
