@@ -44,7 +44,8 @@
     "test:watch": "vitest --watch"
   },
   "dependencies": {
-    "@standard-schema/spec": "catalog:base"
+    "@standard-schema/spec": "catalog:base",
+    "@zap-studio/validation": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",
@@ -65,7 +66,6 @@
     "./errors": "./dist/errors.mjs",
     "./types": "./dist/types.mjs",
     "./utils": "./dist/utils.mjs",
-    "./validator": "./dist/validator.mjs",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.mjs",
