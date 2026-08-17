@@ -1,0 +1,16 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@zap-studio/logger",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./console": "./src/console.ts",
+    "./core": "./src/core.ts",
+    "./format": "./src/format.ts",
+    "./types": "./src/types.ts"
+  },
+  "publish": {
+    "include": ["src", "CHANGELOG.md", "LICENSE", "README.md"]
+  }
+}
