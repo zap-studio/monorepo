@@ -14,19 +14,6 @@ import { defineConfig } from "oxlint";
 const pendingVitestAdoption = defineConfig({
   overrides: [
     {
-      files: [
-        "packages/cache/src/cache.browser.test.ts",
-        "packages/store-react/src/use-store.browser.test.ts",
-        "packages/store/src/derive.browser.test.ts",
-        "packages/store/src/store.browser.test.ts",
-        "packages/store/src/store.node.test.ts",
-        "packages/webmcp/src/register.browser.test.ts",
-        "packages/webmcp/src/register.node.test.ts",
-        "packages/webmcp/src/registry.node.test.ts",
-      ],
-      rules: { "typescript/no-confusing-void-expression": "off" },
-    },
-    {
       files: ["**/*.test.ts"],
       plugins: ["vitest"],
       rules: {

@@ -13,7 +13,9 @@ describe("createStore get/getState", () => {
 
   it("returns state and actions merged from get", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     const snapshot = store.get();
@@ -30,7 +32,9 @@ describe("createStore get/getState", () => {
 
   it("returns the same reference from get() across calls when nothing changed", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     expect(store.get()).toBe(store.get());
@@ -38,7 +42,9 @@ describe("createStore get/getState", () => {
 
   it("returns a new reference from get() after a real change", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     const before = store.get();
@@ -53,7 +59,9 @@ describe("createStore get/getState", () => {
 describe("createStore set", () => {
   it("shallow-merges the updater's return value into state", () => {
     const store = createStore({ count: 0, name: "a" }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     store.get().increment();
@@ -63,7 +71,9 @@ describe("createStore set", () => {
 
   it("passes the previous state to the updater", () => {
     const store = createStore({ count: 5 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     store.get().increment();
@@ -76,7 +86,9 @@ describe("createStore set", () => {
 describe("createStore subscribe", () => {
   it("notifies subscribers with state and actions merged on every set", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const listener = vi.fn<(state: { count: number; increment: () => void }) => void>();
 
@@ -91,7 +103,9 @@ describe("createStore subscribe", () => {
 
   it("stops notifying after unsubscribe", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const listener = vi.fn<(state: { count: number; increment: () => void }) => void>();
 
@@ -158,7 +172,11 @@ describe("createStore persist", () => {
     const storage = memoryStorage();
     const store = createStore(
       { count: 0 },
-      (set) => ({ increment: () => set((s) => ({ count: s.count + 1 })) }),
+      (set) => ({
+        increment: () => {
+          set((s) => ({ count: s.count + 1 }));
+        },
+      }),
       { persist: { key: PERSIST_KEY, storage } },
     );
 
@@ -171,7 +189,11 @@ describe("createStore persist", () => {
     const storage = memoryStorage();
     const store = createStore(
       { count: 0 },
-      (set) => ({ bump: () => set((s) => ({ count: s.count + 1 })) }),
+      (set) => ({
+        bump: () => {
+          set((s) => ({ count: s.count + 1 }));
+        },
+      }),
       { persist: { key: PERSIST_KEY, storage } },
     );
 
@@ -193,7 +215,9 @@ describe("createStore persist", () => {
 describe("createStore actions", () => {
   it("binds actions once at creation, not per get() call", () => {
     const store = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
 
     expect(store.get().increment).toBe(store.get().increment);
@@ -201,7 +225,9 @@ describe("createStore actions", () => {
 
   it("lets an action read the current state through get", () => {
     const store = createStore({ count: 5 }, (set, get) => ({
-      double: () => set(() => ({ count: get().count * 2 })),
+      double: () => {
+        set(() => ({ count: get().count * 2 }));
+      },
     }));
 
     store.get().double();

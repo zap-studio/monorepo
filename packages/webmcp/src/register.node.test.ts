@@ -17,7 +17,9 @@ describe("registerTool (node/SSR)", () => {
     });
 
     expect(typeof unregister).toBe("function");
-    expect(() => unregister()).not.toThrow();
+    expect(() => {
+      unregister();
+    }).not.toThrow();
   });
 });
 

@@ -21,7 +21,9 @@ describe("derive get", () => {
 
   it("recomputes after a dependency changes", () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
 
@@ -32,7 +34,9 @@ describe("derive get", () => {
 
   it("caches the value: recompute does not run again for an unrelated read", () => {
     const counter = createStore({ count: 1, other: 0 }, (set) => ({
-      bumpOther: () => set((s) => ({ other: s.other + 1 })),
+      bumpOther: () => {
+        set((s) => ({ other: s.other + 1 }));
+      },
     }));
     const compute = vi.fn<(s: { count: number; other: number }) => number>((s) => s.count * 2);
     const double = derive([counter], compute);
@@ -45,7 +49,9 @@ describe("derive get", () => {
 
   it("auto-tracks reads not listed in deps, so recompute stays correct", () => {
     const counter = createStore({ count: 1 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     // `deps` is empty on purpose: fn reads `counter` directly.
     const double = derive([], () => counter.getState().count * 2);
@@ -57,7 +63,9 @@ describe("derive get", () => {
 
   it("supports derive-of-derive", () => {
     const counter = createStore({ count: 2 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
     const quadruple = derive([double], (v) => v * 2);
@@ -69,10 +77,14 @@ describe("derive get", () => {
 
   it("stops listening to a dependency that stops being read", () => {
     const mode = createStore({ useA: true }, (set) => ({
-      toggle: () => set((s) => ({ useA: !s.useA })),
+      toggle: () => {
+        set((s) => ({ useA: !s.useA }));
+      },
     }));
     const a = createStore({ value: 1 }, (set) => ({
-      bump: () => set((s) => ({ value: s.value + 1 })),
+      bump: () => {
+        set((s) => ({ value: s.value + 1 }));
+      },
     }));
     const b = createStore({ value: 100 });
     // `deps` is just `[mode]`; `a`/`b` are read from closures, so only one of
@@ -93,8 +105,12 @@ describe("derive get", () => {
 describe("derive subscribe", () => {
   it("notifies subscribers only when the computed value actually changes", () => {
     const counter = createStore({ count: 0, other: 0 }, (set) => ({
-      bumpOther: () => set((s) => ({ other: s.other + 1 })),
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      bumpOther: () => {
+        set((s) => ({ other: s.other + 1 }));
+      },
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const isEven = derive([counter], (s) => s.count % 2 === 0);
     const listener = vi.fn<(value: boolean) => void>();
@@ -114,7 +130,9 @@ describe("derive subscribe", () => {
 
   it("stops notifying after unsubscribe", () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
     const listener = vi.fn<(value: number) => void>();
@@ -128,7 +146,9 @@ describe("derive subscribe", () => {
 
   it("keeps listening to dependencies when another subscriber remains", () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
     const listenerA = vi.fn<(value: number) => void>();
@@ -146,7 +166,9 @@ describe("derive subscribe", () => {
 
   it("recomputes again after the last subscriber unsubscribes from inside its own listener", () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
 
