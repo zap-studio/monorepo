@@ -21,6 +21,7 @@
   },
   "files": [
     "dist",
+    "skills",
     "src/anti-slop-plugin",
     "CHANGELOG.md",
     "LICENSE",

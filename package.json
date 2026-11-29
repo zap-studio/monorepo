@@ -4,7 +4,7 @@
   "author": "Alexandre Trotel",
   "type": "module",
   "scripts": {
-    "build": "tsdown --config ./tooling/tsdown/tsdown.config.ts",
+    "build": "tsdown --config ./tooling/tsdown/tsdown.config.ts && node tooling/skills/bundle-references.ts",
     "format": "pnpm exec oxfmt",
     "format:check": "pnpm exec oxfmt --check",
     "lint": "pnpm exec oxlint --type-aware --type-check",

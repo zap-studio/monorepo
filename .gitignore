@@ -70,3 +70,5 @@ docs/superpowers/
 # Claude Code local config and skills
 .claude/
 .size.json
+
+packages/*/skills/*/references/
