@@ -84,6 +84,9 @@ const makeControlledOpenRequest = (options: {
         onsuccess?.();
       });
     },
+    get onerror(): null {
+      return null;
+    },
     set onerror(_fn: unknown) {
       // never fires in this fake — open always "succeeds" here
     },
@@ -92,8 +95,8 @@ const makeControlledOpenRequest = (options: {
   return { createObjectStore, request: asTestDouble<IDBOpenDBRequest>(fake) };
 };
 
-const deleteTestDatabase = (): Promise<void> =>
-  new Promise((resolve) => {
+const deleteTestDatabase = async (): Promise<void> => {
+  await new Promise<void>((resolve) => {
     const request = indexedDB.deleteDatabase("zap-studio-react-hooks");
     request.onsuccess = () => {
       resolve();
@@ -105,6 +108,7 @@ const deleteTestDatabase = (): Promise<void> =>
       resolve();
     };
   });
+};
 
 beforeEach(async () => {
   await deleteTestDatabase();

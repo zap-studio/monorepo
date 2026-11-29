@@ -20,24 +20,6 @@ export default defineConfig({
     "anti-slop/no-unknown-returns": "off",
     "anti-slop/no-unsafe-dictionary-type": "off",
     "typescript/no-unsafe-type-assertion": "off",
-    "eslint/accessor-pairs": "off",
-    "eslint/no-await-in-loop": "off",
-    "eslint/no-shadow": "off",
-    "eslint/no-void": "off",
-    "eslint/prefer-const": "off",
-    "typescript/no-deprecated": "off",
-    "typescript/no-dynamic-delete": "off",
-    "typescript/no-extraneous-class": "off",
-    "typescript/no-inferrable-types": "off",
-    "typescript/no-invalid-void-type": "off",
-    "typescript/no-unsafe-argument": "off",
-    "typescript/no-unsafe-assignment": "off",
-    "typescript/no-unsafe-return": "off",
-    "typescript/parameter-properties": "off",
-    "typescript/prefer-nullish-coalescing": "off",
-    "typescript/strict-boolean-expressions": "off",
-    "unicorn/no-array-sort": "off",
-    "unicorn/prefer-dom-node-dataset": "off",
   },
   overrides: [
     {
@@ -57,7 +39,10 @@ export default defineConfig({
       rules: { "typescript/no-unnecessary-type-parameters": "off" },
     },
     {
-      files: ["packages/react-hooks/src/media/_user-media.ts"],
+      files: [
+        "packages/react-hooks/src/media/_user-media.ts",
+        "packages/react-hooks/tests/_react.ts",
+      ],
       rules: { "typescript/no-invalid-void-type": "off" },
     },
     {
@@ -66,11 +51,20 @@ export default defineConfig({
     },
     {
       files: [
+        "packages/fetch/src/index.browser.test.ts",
         "packages/react-hooks/src/network/use-web-transport.ts",
         "packages/retry/src/base-policy.ts",
         "packages/webhooks/src/router.ts",
       ],
       rules: { "eslint/no-await-in-loop": "off", "react-doctor/async-await-in-loop": "off" },
+    },
+    {
+      files: ["packages/react-hooks/src/dom/use-popover.browser.test.ts"],
+      rules: { "typescript/no-extraneous-class": "off" },
+    },
+    {
+      files: ["packages/store/src/derive.browser.test.ts"],
+      rules: { "eslint/prefer-const": "off" },
     },
     {
       files: ["packages/react-hooks/src/sensors/_web-nfc-api.ts"],

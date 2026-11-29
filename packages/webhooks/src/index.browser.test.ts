@@ -388,7 +388,7 @@ describe("Custom schema validator", () => {
 
     const asyncSchema: StandardSchemaV1<unknown, { id: string }> = {
       "~standard": {
-        validate: (value) => Promise.resolve(schema["~standard"].validate(value)),
+        validate: async (value) => await schema["~standard"].validate(value),
         vendor: "test",
         version: 1,
       },
@@ -1425,7 +1425,7 @@ describe("Configurable prefix", () => {
 });
 
 describe("Path normalization", () => {
-  const createRequest = (path: string): Request =>
+  const createPathRequest = (path: string): Request =>
     new Request(new URL(path, REQUEST_BASE_URL), {
       body: JSON.stringify({}),
       method: "POST",
@@ -1436,7 +1436,7 @@ describe("Path normalization", () => {
 
     router.register("/stripe", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest(STRIPE_WEBHOOK_PATH));
+    const response = await router.handle(createPathRequest(STRIPE_WEBHOOK_PATH));
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toBe("ok");
@@ -1450,7 +1450,7 @@ describe("Path normalization", () => {
     // route-key type, because real callers pass "/stripe".
     router.register("stripe/" as "/stripe", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest(STRIPE_WEBHOOK_PATH));
+    const response = await router.handle(createPathRequest(STRIPE_WEBHOOK_PATH));
 
     expect(response.status).toBe(200);
   });
@@ -1460,7 +1460,7 @@ describe("Path normalization", () => {
 
     router.register("/stripe", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest("/webhooks/stripe/"));
+    const response = await router.handle(createPathRequest("/webhooks/stripe/"));
 
     expect(response.status).toBe(200);
   });
@@ -1473,7 +1473,7 @@ describe("Path normalization", () => {
     // type, because real callers pass "/stripe/events".
     router.register("//stripe//events" as "/stripe/events", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest("/webhooks//stripe/events"));
+    const response = await router.handle(createPathRequest("/webhooks//stripe/events"));
 
     expect(response.status).toBe(200);
   });
@@ -1483,7 +1483,7 @@ describe("Path normalization", () => {
 
     router.register("/stripe", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest("/hooksters/stripe"));
+    const response = await router.handle(createPathRequest("/hooksters/stripe"));
 
     expect(response.status).toBe(404);
   });
@@ -1493,7 +1493,7 @@ describe("Path normalization", () => {
 
     router.register("/stripe", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest(STRIPE_WEBHOOK_PATH));
+    const response = await router.handle(createPathRequest(STRIPE_WEBHOOK_PATH));
 
     expect(response.status).toBe(200);
   });
@@ -1503,7 +1503,7 @@ describe("Path normalization", () => {
 
     router.register("/payment", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest("/payment"));
+    const response = await router.handle(createPathRequest("/payment"));
 
     expect(response.status).toBe(200);
   });
@@ -1513,7 +1513,7 @@ describe("Path normalization", () => {
 
     router.register("/payment", () => Response.json("ok"));
 
-    const response = await router.handle(createRequest("/payment"));
+    const response = await router.handle(createPathRequest("/payment"));
 
     expect(response.status).toBe(200);
   });
@@ -1523,8 +1523,8 @@ describe("Path normalization", () => {
 
     router.register("/", () => Response.json("root"));
 
-    const bare = await router.handle(createRequest("/webhooks"));
-    const slashed = await router.handle(createRequest("/webhooks/"));
+    const bare = await router.handle(createPathRequest("/webhooks"));
+    const slashed = await router.handle(createPathRequest("/webhooks/"));
 
     expect(bare.status).toBe(200);
     expect(slashed.status).toBe(200);
@@ -1539,7 +1539,7 @@ describe("Path normalization", () => {
       return undefined;
     });
 
-    await router.handle(createRequest("/webhooks/meta"));
+    await router.handle(createPathRequest("/webhooks/meta"));
 
     expect(observed).toBe("/meta");
   });
@@ -1572,7 +1572,7 @@ describe("@zap-studio/webhooks browser runtime", () => {
 });
 
 describe("logging", () => {
-  const createRequest = (path: string, body?: unknown): Request =>
+  const createLoggedRequest = (path: string, body?: unknown): Request =>
     new Request(new URL(path, REQUEST_BASE_URL), {
       body: body === undefined ? null : JSON.stringify(body),
       method: "POST",
@@ -1582,7 +1582,7 @@ describe("logging", () => {
     const logger = createRecordingLogger();
     const router = createWebhookRouter({ logger }).register("/test", () => undefined);
 
-    await router.handle(createRequest(TEST_WEBHOOK_PATH, { id: "1" }));
+    await router.handle(createLoggedRequest(TEST_WEBHOOK_PATH, { id: "1" }));
 
     expect(logger.calls).toStrictEqual([
       {
@@ -1602,7 +1602,7 @@ describe("logging", () => {
     const logger = createRecordingLogger();
     const router = createWebhookRouter({ logger });
 
-    await router.handle(createRequest(UNKNOWN_WEBHOOK_PATH, { id: "1" }));
+    await router.handle(createLoggedRequest(UNKNOWN_WEBHOOK_PATH, { id: "1" }));
 
     expect(logger.calls).toStrictEqual([
       {
@@ -1630,7 +1630,7 @@ describe("logging", () => {
     });
     router.register("/test", () => undefined);
 
-    await router.handle(createRequest(TEST_WEBHOOK_PATH, { id: "1" }));
+    await router.handle(createLoggedRequest(TEST_WEBHOOK_PATH, { id: "1" }));
 
     const warnCall = logger.calls.find((call) => call.message === "webhook verification failed");
     expect(warnCall).toBeDefined();
@@ -1640,7 +1640,7 @@ describe("logging", () => {
   it("does not log anything when no logger is provided", async () => {
     const router = createWebhookRouter().register("/test", () => undefined);
 
-    const response = await router.handle(createRequest(TEST_WEBHOOK_PATH, { id: "1" }));
+    const response = await router.handle(createLoggedRequest(TEST_WEBHOOK_PATH, { id: "1" }));
 
     expect(response.status).toBe(200);
   });

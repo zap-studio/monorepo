@@ -6,7 +6,7 @@ import { useCookie } from "./use-cookie.ts";
 
 const TestComponent = () => {
   const { supported, value } = useCookie("theme");
-  return `${supported},${value === undefined ? "undefined" : value}`;
+  return `${supported},${value ?? "undefined"}`;
 };
 
 describe("useCookie", () => {

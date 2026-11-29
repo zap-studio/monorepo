@@ -18,7 +18,7 @@ const findPackageRoot = (moduleId: string): string | undefined => {
     return undefined;
   }
   const rest = moduleId.slice(index + marker.length).split(sep);
-  const nameParts = rest[0]?.startsWith("@") ? rest.slice(0, 2) : rest.slice(0, 1);
+  const nameParts = rest[0]?.startsWith("@") === true ? rest.slice(0, 2) : rest.slice(0, 1);
   return join(moduleId.slice(0, index + marker.length), ...nameParts);
 };
 
@@ -59,7 +59,7 @@ const thirdPartyLicenses = (): Rolldown.Plugin => ({
     }
     const packages = [...roots]
       .map((root) => readBundledPackage(root))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .toSorted((a, b) => a.name.localeCompare(b.name));
     if (packages.length === 0) {
       return;
     }

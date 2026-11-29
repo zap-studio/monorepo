@@ -31,11 +31,15 @@ const oxlintVersion = spawnSync(process.execPath, [oxlintBin, "--version"], {
   encoding: "utf-8",
 }).stdout.trim();
 
-const { exports: packageExports } = JSON.parse(
-  readFileSync(join(packageRoot, "package.json"), "utf-8"),
-);
+const toEntries = (value: unknown): [string, unknown][] =>
+  typeof value === "object" && value !== null
+    ? [...new Map<string, unknown>(Object.entries(value))]
+    : [];
 
-const compareFilePaths = (a, b) => {
+const packageJson: unknown = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf-8"));
+const packageExports = new Map(toEntries(packageJson)).get("exports");
+
+const compareFilePaths = (a: string, b: string): number => {
   if (a < b) {
     return -1;
   }
@@ -51,17 +55,20 @@ const compareFilePaths = (a, b) => {
 // themselves a `defineConfig` default export meant to be loaded via `-c`. `.` (the
 // barrel) and `./anti-slop-plugin` (a plugin, not an `OxlintConfig`) are excluded for the same
 // reason — neither is consumed via `oxlint -c`.
-const presetFiles = Object.entries(packageExports)
+const presetFiles = toEntries(packageExports)
   .flatMap(([specifier, file]) =>
-    specifier === "." || specifier === "./anti-slop-plugin" || specifier === "./package.json"
+    typeof file !== "string" ||
+    specifier === "." ||
+    specifier === "./anti-slop-plugin" ||
+    specifier === "./package.json"
       ? []
       : [file],
   )
-  .sort(compareFilePaths);
+  .toSorted(compareFilePaths);
 
 console.log(`Verifying ${presetFiles.length} presets against installed ${oxlintVersion}...\n`);
 
-const failures = [];
+const failures: { file: string; message: string }[] = [];
 
 for (const file of presetFiles) {
   const absolutePath = join(packageRoot, file);

@@ -39,7 +39,9 @@ describe("useMutationObserver", () => {
     const callback = vi.fn<(mutations: MutationRecord[]) => void>();
     const div = await renderObservedDiv(callback);
 
-    div.element?.setAttribute("data-test", "1");
+    if (div.element) {
+      div.element.dataset.test = "1";
+    }
 
     await vi.waitFor(() => {
       expect(callback).toHaveBeenCalled();
@@ -64,7 +66,9 @@ describe("useMutationObserver", () => {
     const { rerender } = await render(createElement(TestComponent, { callback: first }));
 
     await rerender(createElement(TestComponent, { callback: second }));
-    box.current?.setAttribute("data-test", "1");
+    if (box.current) {
+      box.current.dataset.test = "1";
+    }
 
     await vi.waitFor(() => {
       expect(second).toHaveBeenCalled();
@@ -90,7 +94,9 @@ describe("useMutationObserver", () => {
     const element = div.element;
 
     await div.unmount();
-    element?.setAttribute("data-test", "1");
+    if (element) {
+      element.dataset.test = "1";
+    }
 
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(callback).not.toHaveBeenCalled();
@@ -115,7 +121,9 @@ describe("useMutationObserver ref and option tracking", () => {
     const { rerender } = await render(createElement(TestComponent, { show: false }));
 
     await rerender(createElement(TestComponent, { show: true }));
-    captured.element?.setAttribute("data-late", "1");
+    if (captured.element) {
+      captured.element.dataset.late = "1";
+    }
 
     await vi.waitFor(() => {
       expect(callback).toHaveBeenCalled();

@@ -112,4 +112,4 @@ jobs:
         env:
           RELEASED: ${{ needs.plan.outputs.packages }}
         run: |
-          DENO_BIN="$(command -v deno)" node .github/scripts/publish-jsr.mjs
+          DENO_BIN="$(command -v deno)" node .github/scripts/publish-jsr.ts

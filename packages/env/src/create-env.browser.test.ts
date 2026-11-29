@@ -15,7 +15,7 @@ describe("createEnvironment: shared/server/client", () => {
     const env = createEnvironment({
       shared: { NODE_ENV: z.enum(["development", "production"]) },
       server: { DATABASE_URL: DATABASE_URL_SCHEMA },
-      client: { PUBLIC_API_URL: z.string().url() },
+      client: { PUBLIC_API_URL: z.url() },
       clientPrefix: "PUBLIC_",
       runtimeEnv: {
         NODE_ENV: "production",

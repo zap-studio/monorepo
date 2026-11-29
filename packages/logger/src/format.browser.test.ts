@@ -112,7 +112,7 @@ describe("compactFormat", () => {
   });
 
   it("formats undefined and null context values as bare tokens", () => {
-    const record = baseRecord({ context: { a: void 0, b: null } });
+    const record = baseRecord({ context: { a: undefined, b: null } });
     const [line] = compactFormat(record);
     expect(line).toContain("a=undefined");
     expect(line).toContain("b=null");

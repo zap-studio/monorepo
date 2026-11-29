@@ -13,7 +13,7 @@ const makeBeforeInstallPromptEvent = (
 ): BeforeInstallPromptTestEvent => {
   const event = new Event("beforeinstallprompt", { cancelable: true });
   return Object.assign(event, {
-    prompt: vi.fn<() => Promise<void>>(() => Promise.resolve()),
+    prompt: vi.fn<() => Promise<void>>(async () => {}),
     userChoice: Promise.resolve({ outcome, platform: "web" }),
   });
 };
@@ -46,7 +46,7 @@ describe("useInstallPrompt", () => {
       window.dispatchEvent(event);
     });
 
-    let outcome: string = "";
+    let outcome = "";
     await act(async () => {
       outcome = await result.current.promptInstall();
     });
@@ -59,7 +59,7 @@ describe("useInstallPrompt", () => {
   it('promptInstall() returns "unavailable" when no prompt is deferred', async () => {
     const { result } = await renderHook(() => useInstallPrompt());
 
-    let outcome: string = "";
+    let outcome = "";
     await act(async () => {
       outcome = await result.current.promptInstall();
     });
