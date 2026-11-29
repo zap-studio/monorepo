@@ -57,3 +57,11 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
+
+permissions:
+  "@varlock/bumpy":
+    skills: true
+  arktype:
+    skills: true
+  tsdown:
+    skills: true
