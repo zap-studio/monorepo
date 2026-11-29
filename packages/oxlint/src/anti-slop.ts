@@ -3,6 +3,7 @@ import type { DummyRuleMap, ExternalPluginEntry, OxlintConfig } from "oxlint";
 import { defineConfig } from "oxlint";
 
 import { antiSlopSpecifier } from "./_resolve.ts";
+import { testFiles } from "./_test-files.ts";
 
 export const antiSlopJsPlugins: ExternalPluginEntry[] = [
   { name: "anti-slop", specifier: antiSlopSpecifier },
@@ -31,9 +32,22 @@ export const antiSlopRules: DummyRuleMap = {
   "unicorn/prefer-reflect-apply": "off",
 };
 
+export const antiSlopOverrides: NonNullable<OxlintConfig["overrides"]> = [
+  {
+    files: testFiles,
+    rules: {
+      "anti-slop/no-runtime-typeof": "off",
+      "anti-slop/no-unknown-parameters": "off",
+      "anti-slop/no-unknown-returns": "off",
+      "anti-slop/no-unsafe-dictionary-type": "off",
+    },
+  },
+];
+
 const antiSlop: OxlintConfig = defineConfig({
   jsPlugins: antiSlopJsPlugins,
   rules: antiSlopRules,
+  overrides: antiSlopOverrides,
 });
 
 export default antiSlop;

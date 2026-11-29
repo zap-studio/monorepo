@@ -8,6 +8,10 @@ The one exception is `base`.
 
 Assumes no runtime, no framework, no UI library — JS/TS correctness and security rules any project wants, a Node CLI and a React app alike. Built only from oxlint's native plugins, and kept as one preset since there's no meaningful way to want half of it. It also raises oxlint's default `correctness` category from warnings to errors: no preset in this package ever warns, so every enabled rule is an error. Its type-aware rules need `tsrs` installed.
 
+On top of the `correctness` category, `base` lists oxlint's `suspicious` and `perf` rules and the type-aware `pedantic` ones (`no-misused-promises`, the `no-unsafe-*` family, `switch-exhaustiveness-check`, `return-await` set to `always`, …): rules that catch bugs, not matters of taste.
+
+In test files (`*.test.*`, `*.spec.*`, and files under `__tests__/`, `test/` or `tests/`) it turns off the rules that test doubles break on purpose: the `no-unsafe-*` family, `no-unsafe-type-assertion`, `no-explicit-any`, `only-throw-error`/`no-throw-literal`, `strict-void-return`, `unbound-method`, `promise-function-async`, `no-unnecessary-type-parameters`, `no-empty-function`, `no-promise-executor-return`, `promise/param-names`, `consistent-function-scoping` and `prefer-add-event-listener`. It also exports `baseIgnorePatterns` (build output, generated code, coverage, lock files): oxlint doesn't apply `ignorePatterns` from an extended config, so put it in your own, as shown in [Getting Started](getting-started.md#extend-a-preset).
+
 | Preset                    | Adds                                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `@zap-studio/oxlint/base` | `eslint`, `typescript`, `unicorn`, `oxc`, `import`, `promise` |
@@ -19,7 +23,7 @@ Five independent presets. `react` alone gets hooks correctness only — accessib
 | Preset                              | Owns                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `@zap-studio/oxlint/react`          | the `react` plugin — `rules-of-hooks`, `exhaustive-deps`                                                            |
-| `@zap-studio/oxlint/react-a11y`     | the `jsx-a11y` plugin |
+| `@zap-studio/oxlint/react-a11y`     | the `jsx-a11y` plugin                                                                                                  |
 | `@zap-studio/oxlint/react-perf`     | the `react-perf` plugin — the 4 `jsx-no-new-*-as-prop` rules                                                        |
 | `@zap-studio/oxlint/react-doctor`   | `oxlint-plugin-react-doctor`'s framework-agnostic rules — security, hydration, effect-timing, rendering correctness |
 | `@zap-studio/oxlint/react-compiler` | the `react/react-compiler` rule, for projects on the React Compiler                                                 |
@@ -43,6 +47,7 @@ Each of these owns only its own slice of `oxlint-plugin-react-doctor`'s framewor
 
 | Preset                                 | Targets                                                                                                                                                                 |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@zap-studio/oxlint/vue`               | Vue — the `vue` plugin's correctness rules (oxlint's native port)                                                                                                       |
 | `@zap-studio/oxlint/nextjs`            | Next.js — App Router, metadata, route handlers, `Image`/`Script`/`Head`                                                                                                 |
 | `@zap-studio/oxlint/react-router`      | React Router — loaders, actions, middleware, splat and nested routes                                                                                                    |
 | `@zap-studio/oxlint/react-native`      | React Native/Expo — lists, `Pressable`, Reanimated, deprecated modules                                                                                                  |
@@ -69,16 +74,17 @@ Preact and React Native are runtime-ambiguous — pair either with `jsx-runtime-
 
 ## Opt-in Environment Presets
 
-Not every project runs in Node, wants JSDoc type-annotation rules enforced (redundant once a project is on TypeScript, which `base` already assumes), or wants an ESLint plugin's extra rules — kept separate from `base` for that reason:
+Not every project runs in Node, wants JSDoc type-annotation rules enforced (redundant once a project is on TypeScript, which `base` already assumes), or writes enough regular expressions to want a dedicated plugin — kept separate from `base` for that reason:
 
 | Preset                     | Adds                                                        |
 | -------------------------- | ----------------------------------------------------------- |
 | `@zap-studio/oxlint/jsdoc` | the `jsdoc` plugin — for JS (or intentionally-untyped) code |
 | `@zap-studio/oxlint/node`  | the `node` plugin — for code that actually runs under Node  |
 | `@zap-studio/oxlint/regexp` | `eslint-plugin-regexp` — regex correctness, performance, and style |
-| `@zap-studio/oxlint/sonarjs` | `eslint-plugin-sonarjs` — code smells, complexity and bug patterns |
 | `@zap-studio/oxlint/anti-slop` | the [`anti-slop`](anti-slop.md) plugin — type-evidence and fake-implementation checks |
+| `@zap-studio/oxlint/sonarjs` | `eslint-plugin-sonarjs` — code smells, complexity and bug patterns |
 | `@zap-studio/oxlint/github` | `eslint-plugin-github` — GitHub's rules, plus 4 accessibility checks `jsx-a11y` doesn't have |
+| `@zap-studio/oxlint/tsdoc` | requires TSDoc comments on exported API and checks their syntax (`eslint-plugin-jsdoc`, `eslint-plugin-tsdoc`) |
 
 ## Testing
 
@@ -86,7 +92,8 @@ Split by test runner:
 
 | Preset                               | Adds                                                                                                        |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `@zap-studio/oxlint/vitest`          | the `vitest` plugin                                                                                         |
+| `@zap-studio/oxlint/vitest`          | the `vitest` plugin's correctness rules and test-hygiene rules, in test files only                                                 |
+| `@zap-studio/oxlint/jest`            | the `jest` plugin's correctness rules and test-hygiene rules, in test files only                                                   |
 | `@zap-studio/oxlint/playwright`      | `eslint-plugin-playwright`                                                                                  |
 | `@zap-studio/oxlint/cypress`         | `eslint-plugin-cypress`                                                                                     |
 | `@zap-studio/oxlint/testing-library` | `eslint-plugin-testing-library`'s framework-agnostic DOM query/async rules                                  |
