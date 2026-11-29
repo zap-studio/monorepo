@@ -59,7 +59,7 @@ describe("createToolRegistry (browser)", () => {
 
     await registry.mount();
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(2);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(2);
   });
 
   it("unregisters every mounted tool on unmount", async () => {
@@ -69,7 +69,7 @@ describe("createToolRegistry (browser)", () => {
     await registry.mount();
     registry.unmount();
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 
   it("re-mounting after unmount registers again", async () => {
@@ -80,7 +80,7 @@ describe("createToolRegistry (browser)", () => {
     registry.unmount();
     await registry.mount();
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(1);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(1);
   });
 
   it("unregisters already-succeeded tools when another tool fails to register", async () => {
@@ -98,7 +98,7 @@ describe("createToolRegistry (browser)", () => {
     registry.add(likeTool).add(shareTool);
 
     await expect(registry.mount()).rejects.toThrow("boom");
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 
   it("unregisters a registration that resolves after unmount ran while mount was pending", async () => {
@@ -121,6 +121,6 @@ describe("createToolRegistry (browser)", () => {
     resolveRegistration?.();
     await mounting;
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 });

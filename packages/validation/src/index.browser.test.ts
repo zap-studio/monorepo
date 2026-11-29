@@ -22,15 +22,13 @@ const VALIDATION_FAILED_MESSAGE = "Validation failed";
 
 const createMockSchema = <T>(
   validateFn: (input: unknown) => StandardSchemaV1.Result<T> | Promise<StandardSchemaV1.Result<T>>,
-): StandardSchemaV1<unknown, T> => {
-  return {
-    "~standard": {
-      validate: validateFn,
-      vendor: "test",
-      version: 1,
-    },
-  };
-};
+): StandardSchemaV1<unknown, T> => ({
+  "~standard": {
+    validate: validateFn,
+    vendor: "test",
+    version: 1,
+  },
+});
 
 const createMockSchemaFunction = <T>(
   validateFn: (input: unknown) => StandardSchemaV1.Result<T> | Promise<StandardSchemaV1.Result<T>>,

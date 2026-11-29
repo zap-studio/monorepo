@@ -4,9 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { useNavigationType } from "./use-navigation-type.ts";
 
-const TestComponent = () => {
-  return useNavigationType();
-};
+const TestComponent = () => useNavigationType();
 
 describe("useNavigationType", () => {
   it('falls back to "navigate" on the server', () => {

@@ -196,7 +196,7 @@ const isColorSupported = (): boolean => {
   // SAFETY: `process` is not part of the `globalThis` type in browser and edge targets. This reads it as an optional untyped property, and `isNodeProcessLike` below checks it.
   const proc: unknown = (globalThis as GlobalThisWithProcess).process;
   if (isNodeProcessLike(proc)) {
-    return Boolean(proc.stdout?.isTTY) && proc.env?.["NO_COLOR"] === undefined;
+    return Boolean(proc.stdout?.isTTY) && proc.env?.NO_COLOR === undefined;
   }
 
   return !isCloudflareWorkers();

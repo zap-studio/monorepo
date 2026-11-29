@@ -4,9 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { useStandaloneMode } from "./use-standalone-mode.ts";
 
-const TestComponent = () => {
-  return useStandaloneMode() ? "true" : "false";
-};
+const TestComponent = () => (useStandaloneMode() ? "true" : "false");
 
 describe("useStandaloneMode", () => {
   it('renders "false" on the server, before matchMedia can run', () => {

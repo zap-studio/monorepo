@@ -182,6 +182,6 @@ describe("prettyFormat", () => {
     vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     const [prefix] = prettyFormat(baseRecord());
 
-    expect(prefix).not.toContain("\u001b[");
+    expect(prefix).not.toContain("\u001B[");
   });
 });

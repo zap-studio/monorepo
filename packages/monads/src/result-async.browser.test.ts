@@ -6,14 +6,14 @@ import { err, isErr, isOk, ok } from "./result.ts";
 describe("ResultAsync", () => {
   it("is awaitable, resolving to the wrapped Result", async () => {
     const resultAsync = new ResultAsync(Promise.resolve(ok(42)));
-    expect(await resultAsync).toEqual(ok(42));
+    await expect(resultAsync).resolves.toEqual(ok(42));
   });
 
   describe("map", () => {
     it("transforms an eventual Ok", async () => {
       const resultAsync = new ResultAsync(Promise.resolve(ok(2))).map((n) => n * 2);
 
-      expect(await resultAsync).toEqual(ok(4));
+      await expect(resultAsync).resolves.toEqual(ok(4));
     });
 
     it("passes an eventual Err through unchanged", async () => {
@@ -21,7 +21,7 @@ describe("ResultAsync", () => {
         (n) => n * 2,
       );
 
-      expect(await resultAsync).toEqual(err("bad"));
+      await expect(resultAsync).resolves.toEqual(err("bad"));
     });
   });
 
@@ -31,7 +31,7 @@ describe("ResultAsync", () => {
         e.toUpperCase(),
       );
 
-      expect(await resultAsync).toEqual(err("BAD"));
+      await expect(resultAsync).resolves.toEqual(err("BAD"));
     });
   });
 
@@ -41,7 +41,7 @@ describe("ResultAsync", () => {
         n > 0 ? ok(n * 2) : err("negative"),
       );
 
-      expect(await resultAsync).toEqual(ok(4));
+      await expect(resultAsync).resolves.toEqual(ok(4));
     });
 
     it("chains a Promise<Result>-returning function", async () => {
@@ -49,7 +49,7 @@ describe("ResultAsync", () => {
         Promise.resolve(ok(n * 2)),
       );
 
-      expect(await resultAsync).toEqual(ok(4));
+      await expect(resultAsync).resolves.toEqual(ok(4));
     });
 
     it("chains a ResultAsync-returning function", async () => {
@@ -57,7 +57,7 @@ describe("ResultAsync", () => {
         (n) => new ResultAsync(Promise.resolve(ok(n * 2))),
       );
 
-      expect(await resultAsync).toEqual(ok(4));
+      await expect(resultAsync).resolves.toEqual(ok(4));
     });
 
     it("short-circuits on an eventual Err", async () => {
@@ -65,7 +65,7 @@ describe("ResultAsync", () => {
         (n) => ok(n * 2),
       );
 
-      expect(await resultAsync).toEqual(err("bad"));
+      await expect(resultAsync).resolves.toEqual(err("bad"));
     });
   });
 
@@ -77,7 +77,7 @@ describe("ResultAsync", () => {
         return ok(0);
       });
 
-      expect(await resultAsync).toEqual(ok(1));
+      await expect(resultAsync).resolves.toEqual(ok(1));
       expect(called).toBe(false);
     });
 
@@ -86,7 +86,7 @@ describe("ResultAsync", () => {
         ok(e.length),
       );
 
-      expect(await resultAsync).toEqual(ok(3));
+      await expect(resultAsync).resolves.toEqual(ok(3));
     });
 
     it("recovers with a Promise<Result>-returning function", async () => {
@@ -94,7 +94,7 @@ describe("ResultAsync", () => {
         Promise.resolve(ok(e.length)),
       );
 
-      expect(await resultAsync).toEqual(ok(3));
+      await expect(resultAsync).resolves.toEqual(ok(3));
     });
 
     it("recovers with a ResultAsync-returning function", async () => {
@@ -102,7 +102,7 @@ describe("ResultAsync", () => {
         (e) => new ResultAsync(Promise.resolve(ok(e.length))),
       );
 
-      expect(await resultAsync).toEqual(ok(3));
+      await expect(resultAsync).resolves.toEqual(ok(3));
     });
 
     it("can recover into an eventual Err", async () => {
@@ -110,7 +110,7 @@ describe("ResultAsync", () => {
         err(e.toUpperCase()),
       );
 
-      expect(await resultAsync).toEqual(err("BAD"));
+      await expect(resultAsync).resolves.toEqual(err("BAD"));
     });
   });
 

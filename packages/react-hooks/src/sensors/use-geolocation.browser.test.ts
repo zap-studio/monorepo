@@ -3,30 +3,28 @@ import { describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "../../tests/_react.ts";
 import { useGeolocation } from "./use-geolocation.ts";
 
-const createGeolocationMock = () => {
-  return {
-    clearWatch: vi.fn<(watchId: number) => void>(),
-    getCurrentPosition: vi.fn<
-      (
-        successCallback: (position: {
-          coords: {
-            accuracy: number;
-            altitude: number | null;
-            altitudeAccuracy: number | null;
-            heading: number | null;
-            latitude: number;
-            longitude: number;
-            speed: number | null;
-          };
-          timestamp: number;
-        }) => void,
-        errorCallback?: (error: { code: number; message: string }) => void,
-        options?: PositionOptions,
-      ) => void
-    >(),
-    watchPosition: vi.fn<() => number>(() => 1),
-  };
-};
+const createGeolocationMock = () => ({
+  clearWatch: vi.fn<(watchId: number) => void>(),
+  getCurrentPosition: vi.fn<
+    (
+      successCallback: (position: {
+        coords: {
+          accuracy: number;
+          altitude: number | null;
+          altitudeAccuracy: number | null;
+          heading: number | null;
+          latitude: number;
+          longitude: number;
+          speed: number | null;
+        };
+        timestamp: number;
+      }) => void,
+      errorCallback?: (error: { code: number; message: string }) => void,
+      options?: PositionOptions,
+    ) => void
+  >(),
+  watchPosition: vi.fn<() => number>(() => 1),
+});
 
 const setNavigatorGeolocation = (
   geolocation: ReturnType<typeof createGeolocationMock> | undefined,

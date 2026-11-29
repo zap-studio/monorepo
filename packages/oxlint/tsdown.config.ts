@@ -31,14 +31,14 @@ const readManifestField = (manifest: unknown, key: string): string | undefined =
 };
 
 const readBundledPackage = (root: string): BundledPackage => {
-  const manifest: unknown = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const manifest: unknown = JSON.parse(readFileSync(join(root, "package.json"), "utf-8"));
   const licenseFile = readdirSync(root).find((file) => /^(?:licen[cs]e|copying)/iu.test(file));
   return {
     name: readManifestField(manifest, "name") ?? root,
     version: readManifestField(manifest, "version") ?? "0.0.0",
     license: readManifestField(manifest, "license") ?? "UNKNOWN",
     licenseText:
-      licenseFile === undefined ? undefined : readFileSync(join(root, licenseFile), "utf8"),
+      licenseFile === undefined ? undefined : readFileSync(join(root, licenseFile), "utf-8"),
   };
 };
 

@@ -1634,7 +1634,7 @@ describe("logging", () => {
 
     const warnCall = logger.calls.find((call) => call.message === "webhook verification failed");
     expect(warnCall).toBeDefined();
-    expect(warnCall?.context?.["path"]).toBe("/test");
+    expect(warnCall?.context?.path).toBe("/test");
   });
 
   it("does not log anything when no logger is provided", async () => {

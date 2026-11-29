@@ -78,9 +78,7 @@ export interface NDEFReader extends EventTarget {
   ): Promise<void>;
 }
 
-export interface NDEFReaderConstructor {
-  new (): NDEFReader;
-}
+export type NDEFReaderConstructor = new () => NDEFReader;
 
 interface WebNfcWindow {
   NDEFReader?: NDEFReaderConstructor;

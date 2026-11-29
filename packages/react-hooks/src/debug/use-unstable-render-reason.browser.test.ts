@@ -163,12 +163,12 @@ describe("useUnstableRenderReason", () => {
 
     const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
 
-    element["__reactFiber$fake"] = nullPropsFiber;
+    element.__reactFiber$fake = nullPropsFiber;
     result.current.ref.current = asTestDouble<HTMLDivElement>(element);
     await rerender();
     expect(result.current.reason).toBe("mount");
 
-    element["__reactFiber$fake"] = somePropsFiber;
+    element.__reactFiber$fake = somePropsFiber;
     await rerender();
     expect(result.current.reason).toBe("props");
   });

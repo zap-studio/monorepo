@@ -22,7 +22,7 @@ let activeTracker: Set<Trackable> | null = null;
 
 export class ReactiveNode<T> {
   #value: T;
-  #listeners = new Set<Listener>();
+  readonly #listeners = new Set<Listener>();
 
   constructor(initial: T) {
     this.#value = initial;

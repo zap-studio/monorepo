@@ -4,9 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { useDevicePixelRatio } from "./use-device-pixel-ratio.ts";
 
-const TestComponent = () => {
-  return String(useDevicePixelRatio());
-};
+const TestComponent = () => String(useDevicePixelRatio());
 
 describe("useDevicePixelRatio", () => {
   it("renders 1 on the server, before window can be read", () => {

@@ -144,7 +144,7 @@ describe("unwrap", () => {
   });
 
   it("throws for None", () => {
-    expect(() => unwrap(none())).toThrowError("Called unwrap() on a None value");
+    expect(() => unwrap(none())).toThrow("Called unwrap() on a None value");
   });
 });
 

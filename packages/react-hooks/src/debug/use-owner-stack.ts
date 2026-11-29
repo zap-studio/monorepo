@@ -28,10 +28,8 @@ export interface UseOwnerStackResult {
 export const useOwnerStack = (): UseOwnerStackResult => {
   const supported = !isProductionBuild() && typeof captureOwnerStack === "function";
 
-  const capture = useCallback((): string | undefined => {
-    // v8 ignore next -- the `?.` only matters on React below 19, where this import does not exist. This package needs React 19, so we cannot test that case.
-    return captureOwnerStack?.() ?? undefined;
-  }, []);
+  // v8 ignore next -- the `?.` only matters on React below 19, where this import does not exist. This package needs React 19, so we cannot test that case.
+  const capture = useCallback((): string | undefined => captureOwnerStack?.() ?? undefined, []);
 
   return { captureOwnerStack: capture, supported };
 };

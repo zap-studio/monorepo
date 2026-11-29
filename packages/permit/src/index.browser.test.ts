@@ -59,15 +59,13 @@ const createRecordingLogger = (): Logger & {
 };
 
 // Helper to create a mock Standard Schema
-const createSchema = <T>(): StandardSchemaV1<T, T> => {
-  return {
-    "~standard": {
-      validate: (value: unknown) => ({ value: asTestDouble<T>(value) }),
-      vendor: "test",
-      version: 1,
-    },
-  };
-};
+const createSchema = <T>(): StandardSchemaV1<T, T> => ({
+  "~standard": {
+    validate: (value: unknown) => ({ value: asTestDouble<T>(value) }),
+    vendor: "test",
+    version: 1,
+  },
+});
 
 // Test resource types
 interface Post {

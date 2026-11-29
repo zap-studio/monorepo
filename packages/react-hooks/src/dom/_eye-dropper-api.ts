@@ -8,9 +8,9 @@ interface EyeDropperResult {
   sRGBHex: string;
 }
 
-interface EyeDropperConstructor {
-  new (): { open: (options?: EyeDropperOpenOptions) => Promise<EyeDropperResult> };
-}
+type EyeDropperConstructor = new () => {
+  open: (options?: EyeDropperOpenOptions) => Promise<EyeDropperResult>;
+};
 
 interface EyeDropperWindow {
   EyeDropper?: EyeDropperConstructor;

@@ -72,13 +72,13 @@ describe("useWebMCPTool (supported)", () => {
     );
 
     await vi.waitFor(async () => {
-      expect(await testDocument.modelContext?.getTools()).toHaveLength(1);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(1);
     });
 
     await unmount();
 
     await vi.waitFor(async () => {
-      expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
     });
   });
 
@@ -94,7 +94,7 @@ describe("useWebMCPTool (supported)", () => {
     await unmount();
 
     await vi.waitFor(async () => {
-      expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
     });
   });
 
@@ -247,7 +247,7 @@ describe("useWebMCPTool (supported)", () => {
       expect(registered).toBe(true);
     });
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 
   it("does not surface an error if the component unmounts before rejection resolves", async () => {
