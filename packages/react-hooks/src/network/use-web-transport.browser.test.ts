@@ -112,7 +112,9 @@ describe("useWebTransport connection lifecycle", () => {
       MockWebTransport.instances[0]?.open();
     });
 
-    await vi.waitFor(() => expect(result.current.status).toBe("connected"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("connected");
+    });
   });
 
   it('becomes "closed" with an error when `ready` rejects', async () => {
@@ -123,7 +125,9 @@ describe("useWebTransport connection lifecycle", () => {
       MockWebTransport.instances[0]?.failReady(new Error(NO_ROUTE_ERROR));
     });
 
-    await vi.waitFor(() => expect(result.current.status).toBe("closed"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("closed");
+    });
     expect(result.current.error?.message).toBe(NO_ROUTE_ERROR);
   });
 
@@ -135,7 +139,9 @@ describe("useWebTransport connection lifecycle", () => {
       MockWebTransport.instances[0]?.failReady(NO_ROUTE_ERROR);
     });
 
-    await vi.waitFor(() => expect(result.current.error?.message).toBe(NO_ROUTE_ERROR));
+    await vi.waitFor(() => {
+      expect(result.current.error?.message).toBe(NO_ROUTE_ERROR);
+    });
   });
 
   it('becomes "closed" once `closed` resolves', async () => {
@@ -145,13 +151,17 @@ describe("useWebTransport connection lifecycle", () => {
     await act(async () => {
       MockWebTransport.instances[0]?.open();
     });
-    await vi.waitFor(() => expect(result.current.status).toBe("connected"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("connected");
+    });
 
     await act(async () => {
       MockWebTransport.instances[0]?.close();
     });
 
-    await vi.waitFor(() => expect(result.current.status).toBe("closed"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("closed");
+    });
   });
 
   it('becomes "closed" with an error when `closed` rejects', async () => {
@@ -162,7 +172,9 @@ describe("useWebTransport connection lifecycle", () => {
       MockWebTransport.instances[0]?.failClosed(new Error("connection lost"));
     });
 
-    await vi.waitFor(() => expect(result.current.status).toBe("closed"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("closed");
+    });
     expect(result.current.error?.message).toBe("connection lost");
   });
 });
@@ -177,7 +189,9 @@ describe("useWebTransport datagrams", () => {
       transport?.incomingController?.enqueue(new Uint8Array([1, 2, 3]));
     });
 
-    await vi.waitFor(() => expect(result.current.lastDatagram).toEqual(new Uint8Array([1, 2, 3])));
+    await vi.waitFor(() => {
+      expect(result.current.lastDatagram).toEqual(new Uint8Array([1, 2, 3]));
+    });
   });
 
   it("sendDatagram() writes to the outgoing datagram stream", async () => {
@@ -204,7 +218,9 @@ describe("useWebTransport datagrams", () => {
       await expect(result.current.sendDatagram(new Uint8Array([9]))).resolves.toBe(false);
     });
 
-    await vi.waitFor(() => expect(result.current.error?.message).toBe("datagram queue full"));
+    await vi.waitFor(() => {
+      expect(result.current.error?.message).toBe("datagram queue full");
+    });
   });
 });
 
@@ -233,7 +249,9 @@ describe("useWebTransport streams", () => {
       await expect(result.current.createBidirectionalStream()).resolves.toBeUndefined();
     });
 
-    await vi.waitFor(() => expect(result.current.error?.message).toBe(STREAM_REFUSED_ERROR));
+    await vi.waitFor(() => {
+      expect(result.current.error?.message).toBe(STREAM_REFUSED_ERROR);
+    });
   });
 
   it("createUnidirectionalStream() resolves the underlying stream", async () => {
@@ -260,7 +278,9 @@ describe("useWebTransport streams", () => {
       await expect(result.current.createUnidirectionalStream()).resolves.toBeUndefined();
     });
 
-    await vi.waitFor(() => expect(result.current.error?.message).toBe(STREAM_REFUSED_ERROR));
+    await vi.waitFor(() => {
+      expect(result.current.error?.message).toBe(STREAM_REFUSED_ERROR);
+    });
   });
 });
 

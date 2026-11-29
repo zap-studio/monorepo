@@ -158,7 +158,9 @@ describe("useExperimentalIdleDetector", () => {
     await act(async () => {
       await result.current.start();
     });
-    await vi.waitFor(() => expect(result.current.userState).toBe("active"));
+    await vi.waitFor(() => {
+      expect(result.current.userState).toBe("active");
+    });
 
     await act(() => {
       result.current.stop();

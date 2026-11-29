@@ -70,7 +70,7 @@ describe("useWebLock", () => {
 
     let value: number | undefined = 1;
     await act(async () => {
-      value = await result.current.runExclusive(() => {
+      value = await result.current.runExclusive<number>(() => {
         throw new Error("boom");
       });
     });

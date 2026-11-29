@@ -6,16 +6,23 @@ import { useUpdateEffect } from "./use-update-effect.ts";
 describe("useUpdateEffect", () => {
   it("does not call the effect on the mount render", async () => {
     const effect = vi.fn<() => void>();
-    await renderHook(() => useUpdateEffect(effect, []));
+    await renderHook(() => {
+      useUpdateEffect(effect, []);
+    });
 
     expect(effect).not.toHaveBeenCalled();
   });
 
   it("calls the effect on subsequent renders when a dependency changes", async () => {
     const effect = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ value }) => useUpdateEffect(effect, [value]), {
-      initialProps: { value: 1 },
-    });
+    const { rerender } = await renderHook(
+      ({ value }) => {
+        useUpdateEffect(effect, [value]);
+      },
+      {
+        initialProps: { value: 1 },
+      },
+    );
 
     await rerender({ value: 2 });
 
@@ -24,9 +31,14 @@ describe("useUpdateEffect", () => {
 
   it("does not call the effect again when dependencies stay the same", async () => {
     const effect = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ value }) => useUpdateEffect(effect, [value]), {
-      initialProps: { value: 1 },
-    });
+    const { rerender } = await renderHook(
+      ({ value }) => {
+        useUpdateEffect(effect, [value]);
+      },
+      {
+        initialProps: { value: 1 },
+      },
+    );
 
     await rerender({ value: 1 });
 
@@ -37,7 +49,9 @@ describe("useUpdateEffect", () => {
     const cleanup = vi.fn<() => void>();
     const effect = vi.fn<() => () => void>(() => cleanup);
     const { rerender, unmount } = await renderHook(
-      ({ value }) => useUpdateEffect(effect, [value]),
+      ({ value }) => {
+        useUpdateEffect(effect, [value]);
+      },
       {
         initialProps: { value: 1 },
       },

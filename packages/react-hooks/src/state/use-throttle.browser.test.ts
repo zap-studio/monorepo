@@ -70,7 +70,9 @@ describe("useThrottle", () => {
   it("does not throw on unmount when no call was ever made", async () => {
     const { unmount } = await renderHook(() => useThrottle(vi.fn(), 500));
 
-    expect(async () => await unmount()).not.toThrow();
+    expect(async () => {
+      await unmount();
+    }).not.toThrow();
   });
 
   it("clears the cooldown timer on unmount", async () => {

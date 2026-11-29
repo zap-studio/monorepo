@@ -11,7 +11,9 @@ const dispatchMouseOut = (relatedTarget: EventTarget | null) => {
 describe("usePageLeave", () => {
   it("calls the handler when the pointer leaves the viewport", async () => {
     const onPageLeave = vi.fn<() => void>();
-    await renderHook(() => usePageLeave(onPageLeave));
+    await renderHook(() => {
+      usePageLeave(onPageLeave);
+    });
 
     await act(async () => {
       dispatchMouseOut(null);
@@ -22,7 +24,9 @@ describe("usePageLeave", () => {
 
   it("does not call the handler when moving between elements inside the page", async () => {
     const onPageLeave = vi.fn<() => void>();
-    await renderHook(() => usePageLeave(onPageLeave));
+    await renderHook(() => {
+      usePageLeave(onPageLeave);
+    });
 
     await act(async () => {
       dispatchMouseOut(document.body);
@@ -34,9 +38,14 @@ describe("usePageLeave", () => {
   it("always calls the latest handler without re-subscribing", async () => {
     const firstHandler = vi.fn<() => void>();
     const secondHandler = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ handler }) => usePageLeave(handler), {
-      initialProps: { handler: firstHandler },
-    });
+    const { rerender } = await renderHook(
+      ({ handler }) => {
+        usePageLeave(handler);
+      },
+      {
+        initialProps: { handler: firstHandler },
+      },
+    );
 
     await rerender({ handler: secondHandler });
 

@@ -39,7 +39,9 @@ describe("useBroadcastChannel", () => {
       sender.postMessage("hello");
     });
 
-    await vi.waitFor(() => expect(result.current.lastMessage).toBe("hello"));
+    await vi.waitFor(() => {
+      expect(result.current.lastMessage).toBe("hello");
+    });
     sender.close();
   });
 
@@ -59,9 +61,15 @@ describe("useBroadcastChannel", () => {
   it("postMessage() sends to other instances on the same channel", async () => {
     const receiver = new BroadcastChannel(TEST_CHANNEL_NAME);
     const received = new Promise<string>((resolve) => {
-      receiver.addEventListener("message", (event: MessageEvent<string>) => resolve(event.data), {
-        once: true,
-      });
+      receiver.addEventListener(
+        "message",
+        (event: MessageEvent<string>) => {
+          resolve(event.data);
+        },
+        {
+          once: true,
+        },
+      );
     });
     const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
 
@@ -83,7 +91,9 @@ describe("useBroadcastChannel", () => {
     await act(() => {
       senderA.postMessage("a");
     });
-    await vi.waitFor(() => expect(result.current.lastMessage).toBe("a"));
+    await vi.waitFor(() => {
+      expect(result.current.lastMessage).toBe("a");
+    });
     senderA.close();
 
     await rerender({ name: "channel-b" });
@@ -100,7 +110,9 @@ describe("useBroadcastChannel", () => {
     await act(() => {
       senderB.postMessage("b");
     });
-    await vi.waitFor(() => expect(result.current.lastMessage).toBe("b"));
+    await vi.waitFor(() => {
+      expect(result.current.lastMessage).toBe("b");
+    });
     senderB.close();
   });
 

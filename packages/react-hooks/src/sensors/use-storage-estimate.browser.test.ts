@@ -24,9 +24,9 @@ describe("useStorageEstimate", () => {
 
     const { result } = await renderHook(() => useStorageEstimate());
 
-    await vi.waitFor(() =>
-      expect(result.current).toEqual({ quota: 1_000_000, supported: true, usage: 250_000 }),
-    );
+    await vi.waitFor(() => {
+      expect(result.current).toEqual({ quota: 1_000_000, supported: true, usage: 250_000 });
+    });
   });
 
   it("reports unsupported when navigator.storage.estimate is unavailable", async () => {
@@ -62,7 +62,9 @@ describe("useStorageEstimate", () => {
     setNavigatorStorage(estimate);
 
     const { rerender } = await renderHook(() => useStorageEstimate());
-    await vi.waitFor(() => expect(estimate).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => {
+      expect(estimate).toHaveBeenCalledTimes(1);
+    });
 
     await rerender();
 

@@ -14,7 +14,9 @@ afterEach(() => {
 describe("useTimeout", () => {
   it("calls the callback after the delay elapses", async () => {
     const callback = vi.fn<() => void>();
-    await renderHook(() => useTimeout(callback, 1000));
+    await renderHook(() => {
+      useTimeout(callback, 1000);
+    });
 
     await act(() => {
       vi.advanceTimersByTime(999);
@@ -29,7 +31,9 @@ describe("useTimeout", () => {
 
   it("does not schedule when delayMs is null", async () => {
     const callback = vi.fn<() => void>();
-    await renderHook(() => useTimeout(callback, null));
+    await renderHook(() => {
+      useTimeout(callback, null);
+    });
 
     await act(() => {
       vi.advanceTimersByTime(10_000);
@@ -40,9 +44,14 @@ describe("useTimeout", () => {
 
   it("clears the previous timer and reschedules when delayMs changes", async () => {
     const callback = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ delay }) => useTimeout(callback, delay), {
-      initialProps: { delay: 1000 },
-    });
+    const { rerender } = await renderHook(
+      ({ delay }) => {
+        useTimeout(callback, delay);
+      },
+      {
+        initialProps: { delay: 1000 },
+      },
+    );
 
     await act(() => {
       vi.advanceTimersByTime(500);
@@ -63,9 +72,14 @@ describe("useTimeout", () => {
   it("always calls the latest callback without resetting the timer", async () => {
     const firstCallback = vi.fn<() => void>();
     const secondCallback = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ callback }) => useTimeout(callback, 1000), {
-      initialProps: { callback: firstCallback },
-    });
+    const { rerender } = await renderHook(
+      ({ callback }) => {
+        useTimeout(callback, 1000);
+      },
+      {
+        initialProps: { callback: firstCallback },
+      },
+    );
 
     await rerender({ callback: secondCallback });
     await act(() => {
@@ -78,7 +92,9 @@ describe("useTimeout", () => {
 
   it("clears the timer on unmount", async () => {
     const callback = vi.fn<() => void>();
-    const { unmount } = await renderHook(() => useTimeout(callback, 1000));
+    const { unmount } = await renderHook(() => {
+      useTimeout(callback, 1000);
+    });
 
     await unmount();
     await act(() => {
