@@ -68,7 +68,9 @@ todo.json
 docs/superpowers/
 
 # Claude Code local config and skills
-.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/.gitignore
 .size.json
 
 packages/*/skills/*/references/
