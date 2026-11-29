@@ -1,4 +1,6 @@
-import { type DependencyList, type EffectCallback, useEffect, useRef } from "react";
+import type { DependencyList, EffectCallback } from "react";
+
+import { useEffect, useRef } from "react";
 
 /**
  * Works like `useEffect`, but skips the first run on mount. It only runs

@@ -1,9 +1,10 @@
-import {
-  type GenericSensorInstance,
-  type GenericSensorOptions,
-  useGenericSensor,
-  type UseGenericSensorResult,
+import type {
+  GenericSensorInstance,
+  GenericSensorOptions,
+  UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
+
+import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
 

@@ -53,8 +53,6 @@ export default defineConfig({
     "eslint/object-shorthand": "off",
     "eslint/prefer-const": "off",
     "eslint/prefer-promise-reject-errors": "off",
-    "import/consistent-type-specifier-style": "off",
-    "import/no-duplicates": "off",
     "promise/prefer-catch": "off",
     "typescript/dot-notation": "off",
     "typescript/method-signature-style": "off",

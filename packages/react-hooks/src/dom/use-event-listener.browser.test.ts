@@ -1,4 +1,6 @@
-import { type RefObject, useRef } from "react";
+import type { RefObject } from "react";
+
+import { useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderHook } from "../../tests/_react.ts";

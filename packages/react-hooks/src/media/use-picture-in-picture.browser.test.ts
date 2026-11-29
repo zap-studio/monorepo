@@ -2,9 +2,11 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UsePictureInPictureResult } from "./use-picture-in-picture.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import { usePictureInPicture, type UsePictureInPictureResult } from "./use-picture-in-picture.ts";
+import { usePictureInPicture } from "./use-picture-in-picture.ts";
 
 const setPictureInPictureSupport = (supported: boolean) => {
   Object.defineProperty(document, "pictureInPictureEnabled", {

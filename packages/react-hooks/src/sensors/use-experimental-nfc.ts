@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  getNdefReaderConstructor,
-  type NDEFMessageSource,
-  type NDEFReader,
-  type NDEFReadingEvent,
-  type NDEFRecord,
-  type NDEFWriteOptions,
+import type {
+  NDEFMessageSource,
+  NDEFReader,
+  NDEFReadingEvent,
+  NDEFRecord,
+  NDEFWriteOptions,
 } from "./_web-nfc-api.ts";
+
+import { getNdefReaderConstructor } from "./_web-nfc-api.ts";
 
 export type {
   NDEFMessage,

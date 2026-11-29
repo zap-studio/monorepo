@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
+import type { ScreenDetailed, ScreenDetails } from "./_window-management-api.ts";
+
 import {
   getIsExtended,
   getScreenDetailsFn,
   getScreenEventTarget,
-  type ScreenDetailed,
-  type ScreenDetails,
 } from "./_window-management-api.ts";
 
 export type { ScreenDetailed, ScreenDetails } from "./_window-management-api.ts";

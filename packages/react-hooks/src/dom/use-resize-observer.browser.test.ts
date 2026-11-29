@@ -2,9 +2,11 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UseResizeObserverResult } from "./use-resize-observer.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import { useResizeObserver, type UseResizeObserverResult } from "./use-resize-observer.ts";
+import { useResizeObserver } from "./use-resize-observer.ts";
 
 class FakeResizeObserver implements ResizeObserver {
   static readonly instances: FakeResizeObserver[] = [];

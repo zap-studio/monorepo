@@ -1,8 +1,12 @@
-import { type RefObject, useRef, useState } from "react";
+import type { RefObject } from "react";
+
+import { useRef, useState } from "react";
+
+import type { FiberLike } from "./_fiber.ts";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
 import { isProductionBuild } from "./_env.ts";
-import { findOwnerFiber, readHostFiber, type FiberLike } from "./_fiber.ts";
+import { findOwnerFiber, readHostFiber } from "./_fiber.ts";
 
 /** Options accepted by `useUnstableFiber`. */
 export interface UseUnstableFiberOptions {

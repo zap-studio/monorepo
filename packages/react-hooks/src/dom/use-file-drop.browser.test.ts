@@ -2,8 +2,10 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UseFileDropResult } from "./use-file-drop.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
-import { useDropzone, useFileDrop, type UseFileDropResult } from "./use-file-drop.ts";
+import { useDropzone, useFileDrop } from "./use-file-drop.ts";
 
 interface MutableBox {
   current: HTMLDivElement | null;

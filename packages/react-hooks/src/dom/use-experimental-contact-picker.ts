@@ -1,11 +1,8 @@
 import { useCallback, useMemo } from "react";
 
-import {
-  getContactsManager,
-  type ContactInfo,
-  type ContactProperty,
-  type ContactSelectOptions,
-} from "./_contact-picker-api.ts";
+import type { ContactInfo, ContactProperty, ContactSelectOptions } from "./_contact-picker-api.ts";
+
+import { getContactsManager } from "./_contact-picker-api.ts";
 
 export type {
   ContactAddress,

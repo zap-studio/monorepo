@@ -1,4 +1,6 @@
-import { type WebStorageResult, useWebStorage } from "./_web-storage.ts";
+import type { WebStorageResult } from "./_web-storage.ts";
+
+import { useWebStorage } from "./_web-storage.ts";
 
 /** The tuple returned by `useSessionStorage`. */
 export type UseSessionStorageResult<T> = WebStorageResult<T>;

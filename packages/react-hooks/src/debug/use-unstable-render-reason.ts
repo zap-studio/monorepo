@@ -1,4 +1,8 @@
-import { type RefObject, useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
+
+import { useEffect, useRef, useState } from "react";
+
+import type { FiberLike } from "./_fiber.ts";
 
 import { isProductionBuild } from "./_env.ts";
 import {
@@ -8,7 +12,6 @@ import {
   findOwnerFiber,
   propsDiffer,
   readHostFiber,
-  type FiberLike,
 } from "./_fiber.ts";
 
 /** The classification `useUnstableRenderReason` reports. */

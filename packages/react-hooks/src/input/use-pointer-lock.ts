@@ -1,4 +1,6 @@
-import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /** The shape returned by `usePointerLock`. */
 export interface UsePointerLockResult<T extends Element> {

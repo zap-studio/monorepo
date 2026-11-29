@@ -2,8 +2,10 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UsePopoverResult } from "./use-popover.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
-import { usePopover, type UsePopoverResult } from "./use-popover.ts";
+import { usePopover } from "./use-popover.ts";
 
 const renderPopoverDiv = async () => {
   let latest!: UsePopoverResult<HTMLDivElement>;

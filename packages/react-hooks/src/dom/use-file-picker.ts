@@ -1,11 +1,12 @@
 import { useCallback, useMemo } from "react";
 
-import {
-  getFileSystemAccess,
-  type DirectoryPickerOptions,
-  type OpenFilePickerOptions,
-  type SaveFilePickerOptions,
+import type {
+  DirectoryPickerOptions,
+  OpenFilePickerOptions,
+  SaveFilePickerOptions,
 } from "./_file-system-access-api.ts";
+
+import { getFileSystemAccess } from "./_file-system-access-api.ts";
 
 /** The shape returned by `useFilePicker`. */
 export interface UseFilePickerResult {

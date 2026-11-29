@@ -1,6 +1,8 @@
 import { useCallback, useMemo } from "react";
 
-import { getEyeDropperConstructor, type EyeDropperOpenOptions } from "./_eye-dropper-api.ts";
+import type { EyeDropperOpenOptions } from "./_eye-dropper-api.ts";
+
+import { getEyeDropperConstructor } from "./_eye-dropper-api.ts";
 
 /** The shape returned by `useExperimentalEyeDropper`. */
 export interface UseExperimentalEyeDropperResult {

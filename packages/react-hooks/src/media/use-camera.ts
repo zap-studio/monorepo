@@ -1,4 +1,6 @@
-import { type UserMediaResult, useMediaStream } from "./_user-media.ts";
+import type { UserMediaResult } from "./_user-media.ts";
+
+import { useMediaStream } from "./_user-media.ts";
 
 /** Options accepted by `useCamera`. */
 export interface UseCameraOptions {

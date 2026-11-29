@@ -1,4 +1,6 @@
-import { type RefObject, useEffect, useRef } from "react";
+import type { RefObject } from "react";
+
+import { useEffect, useRef } from "react";
 
 /**
  * A ref for a pending `setTimeout` id, cleared automatically on unmount.

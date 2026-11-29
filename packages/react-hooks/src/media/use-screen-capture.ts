@@ -1,4 +1,6 @@
-import { type UserMediaResult, useMediaCapture } from "./_user-media.ts";
+import type { UserMediaResult } from "./_user-media.ts";
+
+import { useMediaCapture } from "./_user-media.ts";
 
 /** Status reported by `useScreenCapture`. */
 export type ScreenCaptureStatus = UserMediaResult["status"];

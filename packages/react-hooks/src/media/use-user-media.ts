@@ -1,4 +1,6 @@
-import { type UserMediaResult, useMediaStream } from "./_user-media.ts";
+import type { UserMediaResult } from "./_user-media.ts";
+
+import { useMediaStream } from "./_user-media.ts";
 
 export type { MediaStreamStatus } from "./_user-media.ts";
 

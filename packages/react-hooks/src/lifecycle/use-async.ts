@@ -1,4 +1,6 @@
-import { type DependencyList, useEffect, useRef, useState } from "react";
+import type { DependencyList } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
 
