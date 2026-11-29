@@ -33,7 +33,9 @@ describe("useTextSelection", () => {
     const { result } = await renderHook(() => useTextSelection());
     selectText(paragraph);
 
-    await vi.waitFor(() => expect(result.current).toBe(SELECTED_TEXT));
+    await vi.waitFor(() => {
+      expect(result.current).toBe(SELECTED_TEXT);
+    });
   });
 
   it("falls back to an empty string when getSelection() returns null", async () => {

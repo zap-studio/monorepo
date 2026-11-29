@@ -49,7 +49,9 @@ describe("usePopover", () => {
       popover.current.show();
     });
 
-    await vi.waitFor(() => expect(popover.current.isOpen).toBe(true));
+    await vi.waitFor(() => {
+      expect(popover.current.isOpen).toBe(true);
+    });
     expect(popover.current.ref.current?.matches(":popover-open")).toBe(true);
   });
 
@@ -59,13 +61,17 @@ describe("usePopover", () => {
     await act(() => {
       popover.current.show();
     });
-    await vi.waitFor(() => expect(popover.current.isOpen).toBe(true));
+    await vi.waitFor(() => {
+      expect(popover.current.isOpen).toBe(true);
+    });
 
     await act(() => {
       popover.current.hide();
     });
 
-    await vi.waitFor(() => expect(popover.current.isOpen).toBe(false));
+    await vi.waitFor(() => {
+      expect(popover.current.isOpen).toBe(false);
+    });
   });
 
   it("toggle() flips the open state", async () => {
@@ -74,12 +80,16 @@ describe("usePopover", () => {
     await act(() => {
       popover.current.toggle();
     });
-    await vi.waitFor(() => expect(popover.current.isOpen).toBe(true));
+    await vi.waitFor(() => {
+      expect(popover.current.isOpen).toBe(true);
+    });
 
     await act(() => {
       popover.current.toggle();
     });
-    await vi.waitFor(() => expect(popover.current.isOpen).toBe(false));
+    await vi.waitFor(() => {
+      expect(popover.current.isOpen).toBe(false);
+    });
   });
 
   it("does not throw when calling show()/hide()/toggle() with no element attached", async () => {
@@ -122,6 +132,8 @@ describe("usePopover ref tracking", () => {
       latest.show();
     });
 
-    await vi.waitFor(() => expect(latest.isOpen).toBe(true));
+    await vi.waitFor(() => {
+      expect(latest.isOpen).toBe(true);
+    });
   });
 });

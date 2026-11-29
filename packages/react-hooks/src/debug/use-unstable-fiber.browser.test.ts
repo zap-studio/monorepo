@@ -27,8 +27,9 @@ const renderFiberDiv = async (props: { label: string }) => {
     get current() {
       return latest;
     },
-    rerender: async (nextProps: { label: string }) =>
-      await rerender(createElement(TestComponent, nextProps)),
+    rerender: async (nextProps: { label: string }) => {
+      await rerender(createElement(TestComponent, nextProps));
+    },
     unmount,
   };
 };
@@ -82,7 +83,9 @@ describe("useUnstableFiber", () => {
     const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
     result.current.ref.current = throwing;
 
-    expect(async () => await rerender()).not.toThrow();
+    expect(async () => {
+      await rerender();
+    }).not.toThrow();
     expect(result.current.fiber).toBeNull();
   });
 

@@ -32,8 +32,9 @@ const renderChild = async (props: { label: string }) => {
     get current() {
       return latest;
     },
-    rerender: async (nextProps: { label: string }) =>
-      await rerender(createElement(Child, nextProps)),
+    rerender: async (nextProps: { label: string }) => {
+      await rerender(createElement(Child, nextProps));
+    },
   };
 };
 
@@ -54,8 +55,9 @@ const renderChildWithContext = async (props: { label: string }, contextValue: st
     get current() {
       return latest;
     },
-    rerender: async (nextProps: { label: string }, nextContextValue: string) =>
-      await rerender(wrap(nextProps, nextContextValue)),
+    rerender: async (nextProps: { label: string }, nextContextValue: string) => {
+      await rerender(wrap(nextProps, nextContextValue));
+    },
   };
 };
 
@@ -125,7 +127,9 @@ describe("useUnstableRenderReason", () => {
     const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
     result.current.ref.current = throwing;
 
-    expect(async () => await rerender()).not.toThrow();
+    expect(async () => {
+      await rerender();
+    }).not.toThrow();
     expect(result.current.reason).toBe("unknown");
   });
 
