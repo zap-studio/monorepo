@@ -6,7 +6,7 @@ import { usePermission } from "./use-permission.ts";
 
 const TestComponent = () => {
   const state = usePermission("geolocation");
-  return state === undefined ? "undefined" : state;
+  return state ?? "undefined";
 };
 
 describe("usePermission", () => {

@@ -6,7 +6,7 @@ import { useBroadcastChannel } from "./use-broadcast-channel.ts";
 
 const TestComponent = () => {
   const { lastMessage } = useBroadcastChannel<string>("test-channel");
-  return lastMessage === undefined ? "undefined" : lastMessage;
+  return lastMessage ?? "undefined";
 };
 
 describe("useBroadcastChannel", () => {

@@ -83,7 +83,7 @@
   "scripts": {
     "prepublishOnly": "pnpm run verify && pnpm -C ../.. run build",
     "typecheck": "tsrs --noEmit",
-    "verify": "node scripts/verify-presets.mjs"
+    "verify": "node scripts/verify-presets.ts"
   },
   "devDependencies": {
     "@oxlint/plugins": "catalog:",

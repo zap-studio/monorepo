@@ -10,8 +10,11 @@ class MockUtterance extends EventTarget {
   rate = 1;
   voice: SpeechSynthesisVoice | null = null;
 
-  constructor(readonly text: string) {
+  readonly text: string;
+
+  constructor(text: string) {
     super();
+    this.text = text;
   }
 }
 
@@ -86,11 +89,10 @@ describe("useSpeechSynthesis", () => {
     const { speak } = installMockSpeechSynthesis();
     const { result } = await renderHook(() => useSpeechSynthesis());
 
-    let utterance: SpeechSynthesisUtterance | undefined;
     await act(async () => {
       result.current.speak("hello");
     });
-    [utterance] = speak.mock.calls[0] ?? [];
+    const [utterance] = speak.mock.calls[0] ?? [];
 
     await act(async () => {
       utterance?.dispatchEvent(new Event("end"));

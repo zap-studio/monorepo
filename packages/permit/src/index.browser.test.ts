@@ -979,7 +979,7 @@ describe("createPolicy - invalid and unknown permission handling", () => {
     await Promise.resolve();
     const undefinedActionListActions = asTestDouble<typeof actions>({
       ...actions,
-      comment: void 0,
+      comment: undefined,
     });
     const policy = createPolicy<TestContext, typeof resources, typeof undefinedActionListActions>({
       actions: undefinedActionListActions,
@@ -1291,7 +1291,7 @@ describe("createPolicy - resource schema validation", () => {
     const asyncResources = {
       post: {
         "~standard": {
-          validate: () => Promise.resolve({ value: {} }),
+          validate: async () => ({ value: {} }),
           vendor: "test",
           version: 1,
         },

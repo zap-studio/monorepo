@@ -41,16 +41,15 @@ export default defineConfig({
   },
   exports: {
     customExports(exports, { pkg }) {
-      if (pkg.name === "@zap-studio/oxlint") {
-        delete exports["./anti-slop-plugin/index"];
-        for (const key of Object.keys(exports)) {
-          if (key.startsWith("./plugins/")) {
-            delete exports[key];
-          }
-        }
-        exports["./anti-slop-plugin"] = "./dist/anti-slop-plugin/index.js";
+      if (pkg.name !== "@zap-studio/oxlint") {
+        return exports;
       }
-      return exports;
+      const publicExports = Object.fromEntries(
+        Object.entries(exports).filter(
+          ([key]) => key !== "./anti-slop-plugin/index" && !key.startsWith("./plugins/"),
+        ),
+      );
+      return { ...publicExports, "./anti-slop-plugin": "./dist/anti-slop-plugin/index.js" };
     },
   },
   platform: "neutral",

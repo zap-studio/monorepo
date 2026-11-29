@@ -38,7 +38,7 @@ describe("useFontsReady", () => {
   });
 
   it("resolves immediately when the CSS Font Loading API is unsupported", async () => {
-    const restoreFonts = stubFonts(void 0);
+    const restoreFonts = stubFonts(undefined);
 
     try {
       const { result } = await renderHook(() => useFontsReady());

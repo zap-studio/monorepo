@@ -18,7 +18,7 @@ npm install --save-dev @zap-studio/oxlint oxlint tsrs
 
 `oxlint` is a peer dependency, not a bundled one — check that your installed version satisfies `peerDependencies.oxlint` in this package's `package.json` before extending a preset. This matters more here than for most peer dependencies: presets built on jsPlugins (`stylex`, `playwright`, `tanstack-query`, ...) resolve a real installed npm package, so version drift there just resolves to whatever you have installed. Presets built on oxlint's _native_ plugins (`jsx-a11y`, `react`, `react-perf`, `typescript`, `unicorn`, `oxc`, `import`, `promise`, `eslint`) reference rules baked into the `oxlint` binary itself — if a referenced rule doesn't exist in your installed `oxlint`, config parsing hard-fails immediately with `Rule '<name>' not found in plugin '<plugin>'`, for the whole config, not just that rule.
 
-Every release of this package is verified against the exact `oxlint` version its own `peerDependencies.oxlint` floor resolves to — `scripts/verify-presets.mjs` runs `oxlint --print-config` against every built preset before publish and fails the release if any preset doesn't parse. If you still hit the error above, your installed `oxlint` is older than this package's declared floor; upgrade `oxlint` to match.
+Every release of this package is verified against the exact `oxlint` version its own `peerDependencies.oxlint` floor resolves to — `scripts/verify-presets.ts` runs `oxlint --print-config` against every built preset before publish and fails the release if any preset doesn't parse. If you still hit the error above, your installed `oxlint` is older than this package's declared floor; upgrade `oxlint` to match.
 
 ## Usage
 
@@ -62,7 +62,7 @@ Both forms load only the plugins of the presets you extend: a preset only stores
 export default defineConfig({
   extends: [base, react],
   rules: {
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "off",
   },
 });
 ```
