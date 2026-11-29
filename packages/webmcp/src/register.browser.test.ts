@@ -88,7 +88,9 @@ describe("registerTool (browser, supported)", () => {
     );
 
     unregister();
-    expect(() => unregister()).not.toThrow();
+    expect(() => {
+      unregister();
+    }).not.toThrow();
     expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
   });
 

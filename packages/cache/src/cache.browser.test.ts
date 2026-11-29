@@ -316,7 +316,9 @@ describe("createCache ttl", () => {
 
     cache.set("a", 1);
 
-    expect(() => cache.set("b", 2)).not.toThrow();
+    expect(() => {
+      cache.set("b", 2);
+    }).not.toThrow();
   });
 });
 

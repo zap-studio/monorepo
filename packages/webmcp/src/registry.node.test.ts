@@ -27,7 +27,9 @@ describe("createToolRegistry (node/SSR)", () => {
 
   it("unmount is a no-op before mount", () => {
     const registry = createToolRegistry();
-    expect(() => registry.unmount()).not.toThrow();
+    expect(() => {
+      registry.unmount();
+    }).not.toThrow();
   });
 
   it("unmount is idempotent", async () => {
@@ -36,6 +38,8 @@ describe("createToolRegistry (node/SSR)", () => {
 
     await registry.mount();
     registry.unmount();
-    expect(() => registry.unmount()).not.toThrow();
+    expect(() => {
+      registry.unmount();
+    }).not.toThrow();
   });
 });

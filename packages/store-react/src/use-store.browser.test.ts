@@ -14,7 +14,9 @@ describe("useStore without a selector", () => {
 
   it("re-renders when the store changes", async () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const { act, result } = await renderHook(() => useStore(counter));
 
@@ -27,7 +29,9 @@ describe("useStore without a selector", () => {
 
   it("stays in sync with a derive value", async () => {
     const counter = createStore({ count: 1 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const double = derive([counter], (s) => s.count * 2);
     const { act, result } = await renderHook(() => useStore(double));
@@ -45,7 +49,9 @@ describe("useStore without a selector", () => {
 describe("useStore with a selector", () => {
   it("returns only the selected value", async () => {
     const counter = createStore({ count: 0, other: 0 }, (set) => ({
-      bumpOther: () => set((s) => ({ other: s.other + 1 })),
+      bumpOther: () => {
+        set((s) => ({ other: s.other + 1 }));
+      },
     }));
     const { result } = await renderHook(() => useStore(counter, (s) => s.count));
 
@@ -54,7 +60,9 @@ describe("useStore with a selector", () => {
 
   it("re-renders when the selected value changes", async () => {
     const counter = createStore({ count: 0 }, (set) => ({
-      increment: () => set((s) => ({ count: s.count + 1 })),
+      increment: () => {
+        set((s) => ({ count: s.count + 1 }));
+      },
     }));
     const { act, result } = await renderHook(() => useStore(counter, (s) => s.count));
 
@@ -67,7 +75,9 @@ describe("useStore with a selector", () => {
 
   it("does not re-render when an unrelated field changes", async () => {
     const counter = createStore({ count: 0, other: 0 }, (set) => ({
-      bumpOther: () => set((s) => ({ other: s.other + 1 })),
+      bumpOther: () => {
+        set((s) => ({ other: s.other + 1 }));
+      },
     }));
     let renders = 0;
     const { act, result } = await renderHook(() => {
