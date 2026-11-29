@@ -147,7 +147,9 @@ describe("useLocalStorage", () => {
   it("removes the storage listener on unmount", async () => {
     const { unmount } = await renderHook(() => useLocalStorage("count", 0));
 
-    expect(async () => await unmount()).not.toThrow();
+    expect(async () => {
+      await unmount();
+    }).not.toThrow();
   });
 });
 

@@ -14,7 +14,9 @@ afterEach(() => {
 describe("useInterval", () => {
   it("calls the callback every delay", async () => {
     const callback = vi.fn<() => void>();
-    await renderHook(() => useInterval(callback, 1000));
+    await renderHook(() => {
+      useInterval(callback, 1000);
+    });
 
     await act(() => {
       vi.advanceTimersByTime(3000);
@@ -25,7 +27,9 @@ describe("useInterval", () => {
 
   it("does not schedule when delayMs is null", async () => {
     const callback = vi.fn<() => void>();
-    await renderHook(() => useInterval(callback, null));
+    await renderHook(() => {
+      useInterval(callback, null);
+    });
 
     await act(() => {
       vi.advanceTimersByTime(10_000);
@@ -36,9 +40,14 @@ describe("useInterval", () => {
 
   it("restarts the interval when delayMs changes", async () => {
     const callback = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ delay }) => useInterval(callback, delay), {
-      initialProps: { delay: 1000 },
-    });
+    const { rerender } = await renderHook(
+      ({ delay }) => {
+        useInterval(callback, delay);
+      },
+      {
+        initialProps: { delay: 1000 },
+      },
+    );
 
     await act(() => {
       vi.advanceTimersByTime(500);
@@ -59,9 +68,14 @@ describe("useInterval", () => {
   it("always calls the latest callback without resetting the interval", async () => {
     const firstCallback = vi.fn<() => void>();
     const secondCallback = vi.fn<() => void>();
-    const { rerender } = await renderHook(({ callback }) => useInterval(callback, 1000), {
-      initialProps: { callback: firstCallback },
-    });
+    const { rerender } = await renderHook(
+      ({ callback }) => {
+        useInterval(callback, 1000);
+      },
+      {
+        initialProps: { callback: firstCallback },
+      },
+    );
 
     await rerender({ callback: secondCallback });
     await act(() => {
@@ -74,7 +88,9 @@ describe("useInterval", () => {
 
   it("clears the interval on unmount", async () => {
     const callback = vi.fn<() => void>();
-    const { unmount } = await renderHook(() => useInterval(callback, 1000));
+    const { unmount } = await renderHook(() => {
+      useInterval(callback, 1000);
+    });
 
     await unmount();
     await act(() => {

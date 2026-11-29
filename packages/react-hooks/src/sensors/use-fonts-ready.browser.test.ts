@@ -32,7 +32,9 @@ describe("useFontsReady", () => {
   it("becomes true once document.fonts.ready resolves", async () => {
     const { result } = await renderHook(() => useFontsReady());
 
-    await vi.waitFor(() => expect(result.current).toBe(true));
+    await vi.waitFor(() => {
+      expect(result.current).toBe(true);
+    });
   });
 
   it("resolves immediately when the CSS Font Loading API is unsupported", async () => {
@@ -41,7 +43,9 @@ describe("useFontsReady", () => {
     try {
       const { result } = await renderHook(() => useFontsReady());
 
-      await vi.waitFor(() => expect(result.current).toBe(true));
+      await vi.waitFor(() => {
+        expect(result.current).toBe(true);
+      });
     } finally {
       restoreFonts();
     }

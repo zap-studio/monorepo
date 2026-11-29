@@ -93,7 +93,9 @@ describe("useExperimentalWindowManagement", () => {
       details.dispatchEvent(new Event("screenschange"));
     });
 
-    await vi.waitFor(() => expect(result.current.screens).toEqual([primary, secondary]));
+    await vi.waitFor(() => {
+      expect(result.current.screens).toEqual([primary, secondary]);
+    });
   });
 
   it("updates currentScreen on a currentscreenchange event", async () => {
@@ -112,7 +114,9 @@ describe("useExperimentalWindowManagement", () => {
       details.dispatchEvent(new Event("currentscreenchange"));
     });
 
-    await vi.waitFor(() => expect(result.current.currentScreen).toEqual(secondary));
+    await vi.waitFor(() => {
+      expect(result.current.currentScreen).toEqual(secondary);
+    });
   });
 
   it("resolves false from requestPermission when the user denies the prompt", async () => {

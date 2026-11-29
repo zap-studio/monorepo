@@ -95,9 +95,15 @@ const makeControlledOpenRequest = (options: {
 const deleteTestDatabase = (): Promise<void> => {
   return new Promise((resolve) => {
     const request = indexedDB.deleteDatabase("zap-studio-react-hooks");
-    request.onsuccess = () => resolve();
-    request.onerror = () => resolve();
-    request.onblocked = () => resolve();
+    request.onsuccess = () => {
+      resolve();
+    };
+    request.onerror = () => {
+      resolve();
+    };
+    request.onblocked = () => {
+      resolve();
+    };
   });
 };
 
@@ -121,14 +127,18 @@ describe("useIndexedDB", () => {
   it('becomes "ready" with the initial value when nothing is stored', async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
 
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     expect(result.current.value).toBe(0);
   });
 
   it("setValue() writes through and is read back on the next mount", async () => {
     const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     await act(async () => {
       await result.current.setValue(5);
@@ -138,13 +148,17 @@ describe("useIndexedDB", () => {
     await unmount();
 
     const { result: second } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(second.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(second.current.status).toBe("ready");
+    });
     expect(second.current.value).toBe(5);
   });
 
   it("setValue() accepts a functional updater based on the latest value", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     await act(async () => {
       await result.current.setValue((prev) => prev + 1);
@@ -158,7 +172,9 @@ describe("useIndexedDB", () => {
 
   it("remove() clears the stored value and resets to the initial value", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     await act(async () => {
       await result.current.setValue(5);
@@ -199,7 +215,9 @@ describe("useIndexedDB", () => {
     vi.spyOn(indexedDB, "open").mockReturnValue(request);
 
     const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(settleRead).toBeDefined());
+    await vi.waitFor(() => {
+      expect(settleRead).toBeDefined();
+    });
 
     await unmount();
 
@@ -225,7 +243,9 @@ describe("useIndexedDB", () => {
     vi.spyOn(indexedDB, "open").mockReturnValue(request);
 
     const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(settleRead).toBeDefined());
+    await vi.waitFor(() => {
+      expect(settleRead).toBeDefined();
+    });
 
     await unmount();
 
@@ -240,8 +260,12 @@ describe("useIndexedDB", () => {
   it("keeps separate values per key", async () => {
     const { result: a } = await renderHook(() => useIndexedDB("a", "x"));
     const { result: b } = await renderHook(() => useIndexedDB("b", "y"));
-    await vi.waitFor(() => expect(a.current.status).toBe("ready"));
-    await vi.waitFor(() => expect(b.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(a.current.status).toBe("ready");
+    });
+    await vi.waitFor(() => {
+      expect(b.current.status).toBe("ready");
+    });
 
     await act(async () => {
       await a.current.setValue("changed");
@@ -259,7 +283,9 @@ describe("useIndexedDB errors", () => {
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("error"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
 
     expect(result.current.error?.message).toBe("open boom");
   });
@@ -270,7 +296,9 @@ describe("useIndexedDB errors", () => {
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("error"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
 
     expect(result.current.error?.message).toBe("read boom");
   });
@@ -281,7 +309,9 @@ describe("useIndexedDB errors", () => {
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("error"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
 
     expect(result.current.error?.message).toBe("The IndexedDB request failed.");
   });
@@ -292,14 +322,18 @@ describe("useIndexedDB errors", () => {
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("error"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
 
     expect(result.current.error?.message).toBe("The IndexedDB request failed.");
   });
 
   it("setValue() sets an error when the write transaction fails", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
       makeFailingTransaction("write boom"),
@@ -315,7 +349,9 @@ describe("useIndexedDB errors", () => {
 
   it("setValue() passes through a real Error thrown by the transaction as-is", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
       makeFailingTransaction(new Error("write boom (real)")),
@@ -330,7 +366,9 @@ describe("useIndexedDB errors", () => {
 
   it("remove() passes through a real Error thrown by the transaction as-is", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
       makeFailingTransaction(new Error("delete boom (real)")),
@@ -345,7 +383,9 @@ describe("useIndexedDB errors", () => {
 
   it("remove() sets an error when the delete transaction fails", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
       makeFailingTransaction("delete boom"),
@@ -361,7 +401,9 @@ describe("useIndexedDB errors", () => {
 
   it("falls back to a default message when the write transaction fails without an `error`", async () => {
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("ready"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("ready");
+    });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
       makeFailingTransaction(undefined),
@@ -379,7 +421,9 @@ describe("useIndexedDB errors", () => {
     Reflect.deleteProperty(window, "indexedDB");
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
-    await vi.waitFor(() => expect(result.current.status).toBe("error"));
+    await vi.waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
 
     expect(result.current.error).toBeInstanceOf(Error);
 

@@ -48,7 +48,9 @@ describe("usePermission", () => {
 
     const { result } = await renderHook(() => usePermission("geolocation"));
 
-    await vi.waitFor(() => expect(result.current).toBe("prompt"));
+    await vi.waitFor(() => {
+      expect(result.current).toBe("prompt");
+    });
   });
 
   it("updates when the permission state changes", async () => {
@@ -56,7 +58,9 @@ describe("usePermission", () => {
     setNavigatorPermissions(() => Promise.resolve(status));
 
     const { result } = await renderHook(() => usePermission("geolocation"));
-    await vi.waitFor(() => expect(result.current).toBe("prompt"));
+    await vi.waitFor(() => {
+      expect(result.current).toBe("prompt");
+    });
 
     await act(async () => {
       setState("granted");
@@ -75,11 +79,15 @@ describe("usePermission", () => {
     const initialProps: PermissionNameProps = { name: "geolocation" };
     const { rerender } = await renderHook(({ name }) => usePermission(name), { initialProps });
 
-    await vi.waitFor(() => expect(query).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => {
+      expect(query).toHaveBeenCalledTimes(1);
+    });
 
     await rerender({ name: "camera" });
 
-    await vi.waitFor(() => expect(query).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => {
+      expect(query).toHaveBeenCalledTimes(2);
+    });
     expect(query.mock.calls[1]?.[0]).toEqual({ name: "camera" });
   });
 

@@ -76,7 +76,9 @@ describe("useBattery", () => {
     setNavigatorGetBattery(() => Promise.resolve(battery));
 
     const { result } = await renderHook(() => useBattery());
-    await vi.waitFor(() => expect(result.current.supported).toBe(true));
+    await vi.waitFor(() => {
+      expect(result.current.supported).toBe(true);
+    });
 
     await act(async () => {
       setState({ level: 0.5 });

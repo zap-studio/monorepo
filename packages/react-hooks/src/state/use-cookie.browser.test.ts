@@ -71,7 +71,9 @@ describe("useCookie", () => {
 
     const { result } = await renderHook(() => useCookie("theme"));
 
-    await vi.waitFor(() => expect(result.current.value).toBe("dark"));
+    await vi.waitFor(() => {
+      expect(result.current.value).toBe("dark");
+    });
     expect(result.current.supported).toBe(true);
   });
 
@@ -80,7 +82,9 @@ describe("useCookie", () => {
 
     const { result } = await renderHook(() => useCookie("missing"));
 
-    await vi.waitFor(() => expect(result.current.supported).toBe(true));
+    await vi.waitFor(() => {
+      expect(result.current.supported).toBe(true);
+    });
     expect(result.current.value).toBeUndefined();
   });
 
@@ -89,7 +93,9 @@ describe("useCookie", () => {
     setCookieStore(store);
 
     const { result } = await renderHook(() => useCookie("theme"));
-    await vi.waitFor(() => expect(result.current.supported).toBe(true));
+    await vi.waitFor(() => {
+      expect(result.current.supported).toBe(true);
+    });
 
     await act(async () => {
       await result.current.set("dark", { path: "/" });
@@ -104,7 +110,9 @@ describe("useCookie", () => {
     setCookieStore(store);
 
     const { result } = await renderHook(() => useCookie("theme"));
-    await vi.waitFor(() => expect(result.current.value).toBe("dark"));
+    await vi.waitFor(() => {
+      expect(result.current.value).toBe("dark");
+    });
 
     await act(async () => {
       await result.current.remove();
@@ -119,7 +127,9 @@ describe("useCookie", () => {
     setCookieStore(store);
 
     const { result } = await renderHook(() => useCookie("theme"));
-    await vi.waitFor(() => expect(result.current.value).toBe("dark"));
+    await vi.waitFor(() => {
+      expect(result.current.value).toBe("dark");
+    });
 
     await act(async () => {
       dispatchChange([cookieItem("other", "x")], []);
@@ -173,7 +183,9 @@ describe("useCookie", () => {
     setCookieStore(store);
 
     const { result, unmount } = await renderHook(() => useCookie("theme"));
-    await vi.waitFor(() => expect(result.current.value).toBe("dark"));
+    await vi.waitFor(() => {
+      expect(result.current.value).toBe("dark");
+    });
     await unmount();
 
     await act(async () => {
