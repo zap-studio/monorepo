@@ -1,6 +1,21 @@
 # Anti-Slop Plugin
 
-`anti-slop` is bundled directly in `oxlint`, not wrapped from an upstream ESLint plugin. It's included in [`base`](presets.md) — and therefore every preset built on it — and catches patterns that lose type evidence or swap a real implementation for something that only looks like one.
+`anti-slop` ships inside `@zap-studio/oxlint`, not wrapped from an upstream ESLint plugin. It's opt-in: `base` doesn't include it. It catches patterns that lose type evidence or swap a real implementation for something that only looks like one.
+
+## Usage
+
+The plugin is bundled, so there's nothing extra to install. Add the `anti-slop` preset to `extends`:
+
+```ts
+import { defineConfig } from "oxlint";
+import { antiSlop, base } from "@zap-studio/oxlint";
+
+export default defineConfig({
+  extends: [base, antiSlop],
+});
+```
+
+The preset enables every rule below except `no-unknown-parameters`, `no-unknown-returns` and `no-unsafe-dictionary-type`. To turn those on, or to build your own rule set, register the plugin itself, exported as `@zap-studio/oxlint/anti-slop-plugin`.
 
 ## Rules
 
@@ -23,4 +38,4 @@
 
 ## License
 
-`anti-slop` ships under its own MIT license, bundled at [`src/anti-slop/LICENSE`](https://github.com/zap-studio/monorepo/blob/main/packages/oxlint/src/anti-slop/LICENSE) inside the package.
+`anti-slop` ships under its own MIT license, bundled at [`src/anti-slop-plugin/LICENSE`](https://github.com/zap-studio/monorepo/blob/main/packages/oxlint/src/anti-slop-plugin/LICENSE) inside the package.

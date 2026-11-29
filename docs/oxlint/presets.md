@@ -6,11 +6,11 @@ The one exception is `base`.
 
 ## `base`
 
-Assumes no runtime, no framework, no UI library — JS/TS correctness and security rules any project wants, a Node CLI and a React app alike. The only bundled preset in the package, since there's no meaningful way to want half of it. It also raises oxlint's default `correctness` category from warnings to errors: no preset in this package ever warns, so every enabled rule is an error.
+Assumes no runtime, no framework, no UI library — JS/TS correctness and security rules any project wants, a Node CLI and a React app alike. Built only from oxlint's native plugins, and kept as one preset since there's no meaningful way to want half of it. It also raises oxlint's default `correctness` category from warnings to errors: no preset in this package ever warns, so every enabled rule is an error. Its type-aware rules need `tsrs` installed.
 
 | Preset                    | Adds                                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@zap-studio/oxlint/base` | `eslint`, `typescript`, `unicorn`, `oxc`, `import`, `promise`, plus the bundled [`anti-slop`](anti-slop.md) plugin |
+| `@zap-studio/oxlint/base` | `eslint`, `typescript`, `unicorn`, `oxc`, `import`, `promise` |
 
 ## React
 
@@ -77,6 +77,7 @@ Not every project runs in Node, wants JSDoc type-annotation rules enforced (redu
 | `@zap-studio/oxlint/node`  | the `node` plugin — for code that actually runs under Node  |
 | `@zap-studio/oxlint/regexp` | `eslint-plugin-regexp` — regex correctness, performance, and style |
 | `@zap-studio/oxlint/sonarjs` | `eslint-plugin-sonarjs` — code smells, complexity and bug patterns |
+| `@zap-studio/oxlint/anti-slop` | the [`anti-slop`](anti-slop.md) plugin — type-evidence and fake-implementation checks |
 | `@zap-studio/oxlint/github` | `eslint-plugin-github` — GitHub's rules, plus 4 accessibility checks `jsx-a11y` doesn't have |
 
 ## Testing

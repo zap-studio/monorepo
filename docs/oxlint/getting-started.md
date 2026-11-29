@@ -6,22 +6,44 @@ Install @zap-studio/oxlint, extend a preset, and override a single rule without 
 
 ```bash
 # npm
-npm install --save-dev @zap-studio/oxlint oxlint
+npm install --save-dev @zap-studio/oxlint oxlint tsrs
 # yarn
-yarn add -D @zap-studio/oxlint oxlint
+yarn add -D @zap-studio/oxlint oxlint tsrs
 # pnpm
-pnpm add -D @zap-studio/oxlint oxlint
+pnpm add -D @zap-studio/oxlint oxlint tsrs
 # bun
-bun add -D @zap-studio/oxlint oxlint
+bun add -D @zap-studio/oxlint oxlint tsrs
 # deno
-deno add -D npm:@zap-studio/oxlint npm:oxlint
+deno add -D npm:@zap-studio/oxlint npm:oxlint npm:tsrs
 ```
 
-`oxlint` is a peer dependency — install the version you want to run. If you use the `typeAware`/`typeCheck` options from `base` (on by default), also install `oxlint-tsgolint`.
+`oxlint` is the only required peer dependency. What else you need depends on the presets you extend, and nothing is downloaded or loaded for a preset you don't use:
+
+- **Bundled plugins.** `anti-slop`, `regexp`, `playwright`, `cypress`, `solid` and `stylex` ship their ESLint plugin inside this package. Install nothing extra; oxlint loads the plugin file only when the preset is in `extends`.
+- **Optional peer plugins.** The rest need a plugin you install yourself, because those plugins depend on your project's own `typescript` or `tailwindcss`, or ship native binaries, and can't be bundled. Versions must satisfy this package's `peerDependencies`.
+
+| Preset                                                                                                                                                                                                       | Also install                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `base`                                                                                                                                                                                                       | `tsrs` (powers `base`'s `typeAware`/`typeCheck` options)      |
+| `react`, `react-a11y`, `react-perf`, `react-compiler`, `jsx-runtime-automatic`, `jsx-runtime-classic`, `node`, `jsdoc`, `vitest`                                                                             | nothing — oxlint's native plugins                             |
+| `anti-slop`, `regexp`, `playwright`, `cypress`, `solid`, `stylex`                                                                                                                                            | nothing — bundled                                             |
+| `react-doctor` and its leaves (`nextjs`, `preact`, `react-native`, `react-router`, `tanstack-start`, `redux`, `zustand`, `jotai`, `valtio`, `mobx`, `motion`, `three`, `r3f`, `remotion`, `ink`, `styled-components`) | `oxlint-plugin-react-doctor`                                  |
+| `tanstack-query`                                                                                                                                                                                             | `@tanstack/eslint-plugin-query`, `oxlint-plugin-react-doctor` |
+| `tanstack-router`                                                                                                                                                                                            | `@tanstack/eslint-plugin-router`                              |
+| `tailwindcss`                                                                                                                                                                                                | `eslint-plugin-tailwindcss`                                   |
+| `testing-library`                                                                                                                                                                                            | `eslint-plugin-testing-library`                               |
+| `jest-dom`                                                                                                                                                                                                   | `eslint-plugin-jest-dom`                                      |
+| `storybook`                                                                                                                                                                                                  | `eslint-plugin-storybook`                                     |
+| `sonarjs`                                                                                                                                                                                                    | `eslint-plugin-sonarjs`                                       |
+| `github`                                                                                                                                                                                                     | `eslint-plugin-github`                                        |
+
+Importing a preset whose plugin isn't installed is safe, including through the package root. If you then extend it, oxlint stops with `Failed to load JS plugin: <name>` until you install that plugin.
+
+`base` turns on oxlint's type-aware rules and type checking. oxlint 1.92.0 and later uses `tsrs-lint` from the `tsrs` package as its type-aware backend whenever `tsrs` is installed, so `oxlint-tsgolint` isn't needed.
 
 ## Extend a Preset
 
-Start with `base` — it's the one bundled preset, and the only one every project wants regardless of framework. Import it by name from the package root:
+Start with `base` — the only preset every project wants regardless of framework. It uses oxlint's native plugins only. Import it by name from the package root:
 
 ```ts
 import { defineConfig } from "oxlint";
@@ -76,13 +98,13 @@ import { react } from "@zap-studio/oxlint";
 export default defineConfig({
   extends: [react],
   rules: {
-    "react/exhaustive-deps": "off",
+    "react/exhaustive-deps": "warn",
   },
 });
 ```
 
 > [!NOTE]
-> Rule names from wrapped plugins are prefixed with the plugin's name (`regexp/...`, `sonarjs/...`, `github/...`, `react-doctor/...`), matching how they're registered as `jsPlugins`.
+> Rule names from wrapped plugins are prefixed with the plugin's name (`regexp/...`, `react-doctor/...`), matching how they're registered as `jsPlugins`.
 
 ## Cherry-Pick Pieces
 
@@ -90,12 +112,12 @@ Every preset is already just `plugins`/`jsPlugins`/`rules` under the hood — ea
 
 ```ts
 import { defineConfig } from "oxlint";
-import { basePlugins, baseJsPlugins, baseRules } from "@zap-studio/oxlint/base";
+import { basePlugins, baseRules } from "@zap-studio/oxlint/base";
 import { reactDoctorJsPlugins, reactDoctorRulesFinal } from "@zap-studio/oxlint/react-doctor";
 
 export default defineConfig({
   plugins: basePlugins,
-  jsPlugins: [...baseJsPlugins, ...reactDoctorJsPlugins],
+  jsPlugins: reactDoctorJsPlugins,
   rules: { ...baseRules, ...reactDoctorRulesFinal, "react-doctor/no-barrel-import": "off" },
 });
 ```

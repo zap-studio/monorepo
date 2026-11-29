@@ -21,7 +21,7 @@
   },
   "files": [
     "dist",
-    "src/anti-slop",
+    "src/anti-slop-plugin",
     "CHANGELOG.md",
     "LICENSE",
     "README.md"
@@ -30,7 +30,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./dist/index.js",
-    "./anti-slop": "./dist/anti-slop/index.js",
+    "./anti-slop": "./dist/anti-slop.js",
+    "./anti-slop-plugin": "./dist/anti-slop-plugin/index.js",
     "./base": "./dist/base.js",
     "./cypress": "./dist/cypress.js",
     "./github": "./dist/github.js",
@@ -81,10 +82,13 @@
     "typecheck": "tsrs --noEmit",
     "verify": "node scripts/verify-presets.mjs"
   },
-  "dependencies": {
+  "devDependencies": {
+    "@oxlint/plugins": "catalog:",
     "@stylexjs/eslint-plugin": "catalog:",
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/eslint-plugin-router": "catalog:",
+    "@types/node": "catalog:",
+    "@zap-studio/typescript": "workspace:^",
     "eslint-plugin-cypress": "catalog:",
     "eslint-plugin-github": "catalog:",
     "eslint-plugin-jest-dom": "catalog:",
@@ -95,23 +99,93 @@
     "eslint-plugin-storybook": "catalog:",
     "eslint-plugin-tailwindcss": "catalog:",
     "eslint-plugin-testing-library": "catalog:",
-    "oxlint-plugin-react-doctor": "catalog:"
-  },
-  "devDependencies": {
-    "@oxlint/plugins": "catalog:",
-    "@types/node": "catalog:",
-    "@zap-studio/typescript": "workspace:^",
     "oxlint": "catalog:",
-    "oxlint-tsgolint": "catalog:",
+    "oxlint-plugin-react-doctor": "catalog:",
     "tsdown": "catalog:",
     "tsrs": "catalog:"
   },
   "peerDependencies": {
-    "@oxlint/plugins": "catalog:",
+    "@tanstack/eslint-plugin-query": "catalog:",
+    "@tanstack/eslint-plugin-router": "catalog:",
+    "eslint-plugin-github": "catalog:",
+    "eslint-plugin-jest-dom": "catalog:",
+    "eslint-plugin-sonarjs": "catalog:",
+    "eslint-plugin-storybook": "catalog:",
+    "eslint-plugin-tailwindcss": "catalog:",
+    "eslint-plugin-testing-library": "catalog:",
     "oxlint": "catalog:",
-    "oxlint-tsgolint": "catalog:"
+    "oxlint-plugin-react-doctor": "catalog:",
+    "tsrs": ">=7.1.0-beta.tsrs5"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/eslint-plugin-query": {
+      "optional": true
+    },
+    "@tanstack/eslint-plugin-router": {
+      "optional": true
+    },
+    "eslint-plugin-github": {
+      "optional": true
+    },
+    "eslint-plugin-jest-dom": {
+      "optional": true
+    },
+    "eslint-plugin-sonarjs": {
+      "optional": true
+    },
+    "eslint-plugin-storybook": {
+      "optional": true
+    },
+    "eslint-plugin-tailwindcss": {
+      "optional": true
+    },
+    "eslint-plugin-testing-library": {
+      "optional": true
+    },
+    "oxlint-plugin-react-doctor": {
+      "optional": true
+    },
+    "tsrs": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=20.19.0"
+  },
+  "inlinedDependencies": {
+    "@csstools/css-tokenizer": "3.0.4",
+    "@eslint-community/eslint-utils": "4.10.1",
+    "@eslint-community/regexpp": "4.12.4",
+    "@oxlint/plugins": "1.95.0",
+    "@stylexjs/eslint-plugin": "0.19.2",
+    "@stylexjs/shared": "0.19.2",
+    "braces": "3.0.3",
+    "comment-parser": "1.4.11",
+    "entities": "6.0.1",
+    "eslint-plugin-cypress": "7.2.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-solid": "0.20.1",
+    "eslint-visitor-keys": "3.4.3",
+    "estraverse": "5.3.0",
+    "fill-range": "7.1.1",
+    "globals": "17.14.0",
+    "html-tags": "3.3.1",
+    "inline-style-parser": "0.2.7",
+    "is-html": "2.0.0",
+    "is-number": "7.0.0",
+    "jsdoc-type-pratt-parser": "9.5.0",
+    "kebab-case": "1.0.2",
+    "known-css-properties": "0.30.0",
+    "micromatch": "4.0.8",
+    "parse5": "7.3.0",
+    "picomatch": "2.3.2",
+    "postcss-value-parser": "4.2.0",
+    "refa": "0.12.1",
+    "regexp-ast-analysis": "0.7.1",
+    "scslre": "0.3.0",
+    "style-to-object": "1.0.14",
+    "to-regex-range": "5.0.1",
+    "validate-html-nesting": "1.2.4"
   }
 }

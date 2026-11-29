@@ -45,11 +45,11 @@ const compareFilePaths = (a, b) => {
 // `index.ts`'s tree-shakeable barrel can split shared code into internal chunk files
 // (e.g. `base-XXXXXXXX.js`) that sit alongside the public presets in `dist` but aren't
 // themselves a `defineConfig` default export meant to be loaded via `-c`. `.` (the
-// barrel) and `./anti-slop` (a plugin, not an `OxlintConfig`) are excluded for the same
+// barrel) and `./anti-slop-plugin` (a plugin, not an `OxlintConfig`) are excluded for the same
 // reason — neither is consumed via `oxlint -c`.
 const presetFiles = Object.entries(packageExports)
   .flatMap(([specifier, file]) =>
-    specifier === "." || specifier === "./anti-slop" || specifier === "./package.json"
+    specifier === "." || specifier === "./anti-slop-plugin" || specifier === "./package.json"
       ? []
       : [file],
   )
