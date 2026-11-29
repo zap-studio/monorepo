@@ -64,9 +64,13 @@ export const useMutationObserver = <T extends Element = HTMLElement>(
       return undefined;
     }
 
-    const observer = new MutationObserver((mutations) => callbackRef.current(mutations));
+    const observer = new MutationObserver((mutations) => {
+      callbackRef.current(mutations);
+    });
     observer.observe(element, optionsRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [
     element,
     attributeFilterKey,

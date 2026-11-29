@@ -10,7 +10,9 @@ export const useMediaQueryMatch = (query: string): boolean => {
     (onStoreChange: () => void) => {
       const mediaQueryList = window.matchMedia(query);
       mediaQueryList.addEventListener("change", onStoreChange);
-      return () => mediaQueryList.removeEventListener("change", onStoreChange);
+      return () => {
+        mediaQueryList.removeEventListener("change", onStoreChange);
+      };
     },
     [query],
   );

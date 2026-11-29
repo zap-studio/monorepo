@@ -26,8 +26,12 @@ const openDatabase = (): Promise<IDBDatabase> =>
         request.result.createObjectStore(STORE_NAME);
       }
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error(REQUEST_FAILED));
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+    request.onerror = () => {
+      reject(request.error ?? new Error(REQUEST_FAILED));
+    };
   });
 
 const getValue = async <T>(key: string, initialValue: T): Promise<T> => {
@@ -35,10 +39,13 @@ const getValue = async <T>(key: string, initialValue: T): Promise<T> => {
   try {
     return await new Promise<T>((resolve, reject) => {
       const request = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key);
-      // SAFETY: only this hook writes to this key (with putValue below), so a stored entry is always a T. If there is no entry (undefined), we use initialValue instead.
-      request.onsuccess = () =>
+      request.onsuccess = () => {
+        // SAFETY: only this hook writes to this key (with putValue below), so a stored entry is always a T. If there is no entry (undefined), we use initialValue instead.
         resolve(request.result === undefined ? initialValue : (request.result as T));
-      request.onerror = () => reject(request.error ?? new Error(REQUEST_FAILED));
+      };
+      request.onerror = () => {
+        reject(request.error ?? new Error(REQUEST_FAILED));
+      };
     });
   } finally {
     db.close();
@@ -51,8 +58,12 @@ const write = async (mutate: (store: IDBObjectStore) => void): Promise<void> => 
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
       mutate(tx.objectStore(STORE_NAME));
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error(TRANSACTION_FAILED));
+      tx.oncomplete = () => {
+        resolve();
+      };
+      tx.onerror = () => {
+        reject(tx.error ?? new Error(TRANSACTION_FAILED));
+      };
     });
   } finally {
     db.close();

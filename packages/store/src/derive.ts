@@ -102,7 +102,9 @@ export const derive = <const Deps extends readonly Dependency[], T>(
     },
     subscribe(listener: (value: T) => void): () => void {
       const activeNode = ensureNode();
-      const unsubscribe = activeNode.subscribe(() => listener(activeNode.peek()));
+      const unsubscribe = activeNode.subscribe(() => {
+        listener(activeNode.peek());
+      });
       return () => {
         unsubscribe();
         if (activeNode.listenerCount === 0) {

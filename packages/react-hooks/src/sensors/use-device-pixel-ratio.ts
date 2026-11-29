@@ -30,7 +30,9 @@ export const useDevicePixelRatio = (): number => {
     };
 
     mediaQueryList.addEventListener("change", handleChange);
-    return () => mediaQueryList.removeEventListener("change", handleChange);
+    return () => {
+      mediaQueryList.removeEventListener("change", handleChange);
+    };
   }, []);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

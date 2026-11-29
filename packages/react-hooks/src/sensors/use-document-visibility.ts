@@ -6,7 +6,9 @@ const getServerSnapshot = (): DocumentVisibilityState => "visible";
 
 const subscribe = (onStoreChange: () => void) => {
   document.addEventListener("visibilitychange", onStoreChange);
-  return () => document.removeEventListener("visibilitychange", onStoreChange);
+  return () => {
+    document.removeEventListener("visibilitychange", onStoreChange);
+  };
 };
 
 /**

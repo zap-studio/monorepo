@@ -40,7 +40,9 @@ export const useIdle = (timeoutMs: number = DEFAULT_TIMEOUT_MS): boolean => {
 
   useEffect(() => {
     scheduleTimeout();
-    return () => clearTimeout(timerRef.current);
+    return () => {
+      clearTimeout(timerRef.current);
+    };
   }, [scheduleTimeout]);
 
   useEffect(() => {

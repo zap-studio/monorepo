@@ -70,7 +70,9 @@ export const useNavigationBlocker = (
     };
 
     nav.addEventListener("navigate", handleNavigate);
-    return () => nav.removeEventListener("navigate", handleNavigate);
+    return () => {
+      nav.removeEventListener("navigate", handleNavigate);
+    };
   }, []);
 
   const proceed = useCallback((): void => {

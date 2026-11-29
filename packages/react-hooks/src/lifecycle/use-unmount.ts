@@ -17,5 +17,10 @@ export const useUnmount = (cleanup: () => void): void => {
     cleanupRef.current = cleanup;
   });
 
-  useEffect(() => () => cleanupRef.current(), []);
+  useEffect(
+    () => () => {
+      cleanupRef.current();
+    },
+    [],
+  );
 };

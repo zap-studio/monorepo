@@ -124,7 +124,12 @@ export const useGenericSensor = <TSensor extends GenericSensorInstance, TReading
     return true;
   }, [constructorName, frequency, readReading, stop]);
 
-  useEffect(() => () => stop(), [stop]);
+  useEffect(
+    () => () => {
+      stop();
+    },
+    [stop],
+  );
 
   return useMemo(
     () => ({ activated, error, reading, start, stop, supported }),

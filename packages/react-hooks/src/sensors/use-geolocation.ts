@@ -103,7 +103,9 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): Geolocation
         handleError,
         positionOptions,
       );
-      return () => navigator.geolocation.clearWatch(watchId);
+      return () => {
+        navigator.geolocation.clearWatch(watchId);
+      };
     }
 
     navigator.geolocation.getCurrentPosition(handleSuccess, handleError, positionOptions);

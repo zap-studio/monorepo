@@ -8,7 +8,9 @@ const getServerSnapshot = (): string => FALLBACK_TEXT;
 
 const subscribe = (onStoreChange: () => void) => {
   document.addEventListener("selectionchange", onStoreChange);
-  return () => document.removeEventListener("selectionchange", onStoreChange);
+  return () => {
+    document.removeEventListener("selectionchange", onStoreChange);
+  };
 };
 
 /**

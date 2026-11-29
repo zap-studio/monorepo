@@ -30,9 +30,13 @@ export const useHashState = (): [string, SetHash] => {
   });
 
   useEffect(() => {
-    const handleHashChange = () => setHashState(readHash());
+    const handleHashChange = () => {
+      setHashState(readHash());
+    };
     window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   }, []);
 
   const setHash = useCallback<SetHash>((next) => {

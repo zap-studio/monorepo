@@ -21,7 +21,11 @@ export const useInterval = (callback: () => void, delayMs: number | null): void 
     if (delayMs === null) {
       return undefined;
     }
-    const id = setInterval(() => callbackRef.current(), delayMs);
-    return () => clearInterval(id);
+    const id = setInterval(() => {
+      callbackRef.current();
+    }, delayMs);
+    return () => {
+      clearInterval(id);
+    };
   }, [callbackRef, delayMs]);
 };

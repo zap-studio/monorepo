@@ -64,8 +64,12 @@ export const usePictureInPicture = <
       return undefined;
     }
 
-    const handleEnter = () => setActive(true);
-    const handleLeave = () => setActive(false);
+    const handleEnter = () => {
+      setActive(true);
+    };
+    const handleLeave = () => {
+      setActive(false);
+    };
 
     element.addEventListener("enterpictureinpicture", handleEnter);
     element.addEventListener("leavepictureinpicture", handleLeave);

@@ -35,6 +35,8 @@ export const usePageLeave = (onPageLeave: () => void): void => {
     };
 
     document.addEventListener("mouseout", handleMouseOut);
-    return () => document.removeEventListener("mouseout", handleMouseOut);
+    return () => {
+      document.removeEventListener("mouseout", handleMouseOut);
+    };
   }, []);
 };

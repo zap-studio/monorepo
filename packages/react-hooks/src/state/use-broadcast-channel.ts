@@ -38,7 +38,9 @@ export const useBroadcastChannel = <T>(name: string): UseBroadcastChannelResult<
     const channel = new BroadcastChannel(name);
     channelRef.current = channel;
 
-    const handleMessage = (event: MessageEvent<T>) => setLastMessage(event.data);
+    const handleMessage = (event: MessageEvent<T>) => {
+      setLastMessage(event.data);
+    };
     channel.addEventListener("message", handleMessage);
 
     return () => {

@@ -61,7 +61,9 @@ export const usePointerLock = <T extends Element = HTMLElement>(): UsePointerLoc
     };
 
     document.addEventListener("pointerlockchange", handlePointerLockChange);
-    return () => document.removeEventListener("pointerlockchange", handlePointerLockChange);
+    return () => {
+      document.removeEventListener("pointerlockchange", handlePointerLockChange);
+    };
   }, []);
 
   return { exit, locked, ref, request, supported };

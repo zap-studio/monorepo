@@ -46,9 +46,13 @@ export const usePerformanceObserver = (
     if (!isSupported()) {
       return undefined;
     }
-    const observer = new PerformanceObserver((list, obs) => callbackRef.current(list, obs));
+    const observer = new PerformanceObserver((list, obs) => {
+      callbackRef.current(list, obs);
+    });
     observer.observe(optionsRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [buffered, entryTypesKey, type]);
 
   return { supported };

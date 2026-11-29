@@ -84,7 +84,9 @@ export const useWebStorage = <T>(
     };
 
     window.addEventListener("storage", handleStorageEvent);
-    return () => window.removeEventListener("storage", handleStorageEvent);
+    return () => {
+      window.removeEventListener("storage", handleStorageEvent);
+    };
   }, [key, getStorage]);
 
   return [value, setValue, remove, error];

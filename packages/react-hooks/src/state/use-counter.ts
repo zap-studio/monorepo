@@ -45,10 +45,27 @@ export const useCounter = (initialValue = 0, options: UseCounterOptions = {}): U
 
   const [count, setCount] = useState(() => clamp(initialValue));
 
-  const increment = useCallback((step = 1) => setCount((prev) => clamp(prev + step)), [clamp]);
-  const decrement = useCallback((step = 1) => setCount((prev) => clamp(prev - step)), [clamp]);
-  const set = useCallback((value: number) => setCount(clamp(value)), [clamp]);
-  const reset = useCallback(() => setCount(clamp(initialValue)), [clamp, initialValue]);
+  const increment = useCallback(
+    (step = 1) => {
+      setCount((prev) => clamp(prev + step));
+    },
+    [clamp],
+  );
+  const decrement = useCallback(
+    (step = 1) => {
+      setCount((prev) => clamp(prev - step));
+    },
+    [clamp],
+  );
+  const set = useCallback(
+    (value: number) => {
+      setCount(clamp(value));
+    },
+    [clamp],
+  );
+  const reset = useCallback(() => {
+    setCount(clamp(initialValue));
+  }, [clamp, initialValue]);
 
   return { count, decrement, increment, reset, set };
 };

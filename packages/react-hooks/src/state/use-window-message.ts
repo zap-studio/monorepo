@@ -49,7 +49,9 @@ export const useWindowMessage = <T = unknown>(originFilter?: string): UseWindowM
       }
       setLastMessage({ data: event.data, origin: event.origin, source: event.source });
     };
-    const handleMessageError = (event: MessageEvent) => setLastError(event);
+    const handleMessageError = (event: MessageEvent) => {
+      setLastError(event);
+    };
 
     window.addEventListener("message", handleMessage);
     window.addEventListener("messageerror", handleMessageError);

@@ -85,6 +85,8 @@ export const useHotkeys = (bindings: HotkeyBindings, options: UseHotkeysOptions 
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [enabled, preventDefault]);
 };

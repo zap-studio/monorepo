@@ -22,7 +22,11 @@ export const useTimeout = (callback: () => void, delayMs: number | null): void =
     if (delayMs === null) {
       return undefined;
     }
-    const id = setTimeout(() => callbackRef.current(), delayMs);
-    return () => clearTimeout(id);
+    const id = setTimeout(() => {
+      callbackRef.current();
+    }, delayMs);
+    return () => {
+      clearTimeout(id);
+    };
   }, [callbackRef, delayMs]);
 };

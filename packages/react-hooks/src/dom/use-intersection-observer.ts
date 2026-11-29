@@ -65,7 +65,9 @@ export const useIntersectionObserver = <T extends Element = HTMLElement>(
     }, optionsRef.current);
 
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [element, root, rootMargin, thresholdKey]);
 
   return { entry, inView: entry?.isIntersecting ?? false, ref };

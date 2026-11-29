@@ -9,10 +9,9 @@ const requestIdle = (callback: IdleRequestCallback, options?: IdleRequestOptions
   if (isSupported()) {
     return requestIdleCallback(callback, options);
   }
-  return window.setTimeout(
-    () => callback({ didTimeout: false, timeRemaining: () => FALLBACK_TIME_REMAINING_MS }),
-    FALLBACK_TIMEOUT_MS,
-  );
+  return window.setTimeout(() => {
+    callback({ didTimeout: false, timeRemaining: () => FALLBACK_TIME_REMAINING_MS });
+  }, FALLBACK_TIMEOUT_MS);
 };
 
 const cancelIdle = (handle: number): void => {
@@ -56,9 +55,13 @@ export const useIdleCallback = (
       return undefined;
     }
     const handle = requestIdle(
-      (deadline) => callbackRef.current(deadline),
+      (deadline) => {
+        callbackRef.current(deadline);
+      },
       timeout === undefined ? undefined : { timeout },
     );
-    return () => cancelIdle(handle);
+    return () => {
+      cancelIdle(handle);
+    };
   }, [enabled, timeout]);
 };
