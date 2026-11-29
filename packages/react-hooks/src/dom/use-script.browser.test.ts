@@ -9,10 +9,9 @@ const uniqueSrc = (): string => {
   return `https://example.com/script-${counter}.js`;
 };
 
-const scriptFor = (src: string): HTMLScriptElement | null => {
+const scriptFor = (src: string): HTMLScriptElement | null =>
   // oxlint-disable-next-line testing-library/no-node-access -- a <script> tag has no ARIA role and never renders visible content, so no Testing Library query can reach it. Direct DOM access is the only way to assert it exists.
-  return document.querySelector(`script[src="${src}"]`);
-};
+  document.querySelector(`script[src="${src}"]`);
 
 describe("useScript", () => {
   it("starts with status: loading and appends a <script> tag", async () => {

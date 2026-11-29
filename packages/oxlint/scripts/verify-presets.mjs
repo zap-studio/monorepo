@@ -23,21 +23,25 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const packageRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const packageRoot = dirname(import.meta.dirname);
 
 const oxlintPackageJson = fileURLToPath(import.meta.resolve("oxlint/package.json"));
 const oxlintBin = join(dirname(oxlintPackageJson), "bin", "oxlint");
 const oxlintVersion = spawnSync(process.execPath, [oxlintBin, "--version"], {
-  encoding: "utf8",
+  encoding: "utf-8",
 }).stdout.trim();
 
 const { exports: packageExports } = JSON.parse(
-  readFileSync(join(packageRoot, "package.json"), "utf8"),
+  readFileSync(join(packageRoot, "package.json"), "utf-8"),
 );
 
 const compareFilePaths = (a, b) => {
-  if (a < b) return -1;
-  if (a > b) return 1;
+  if (a < b) {
+    return -1;
+  }
+  if (a > b) {
+    return 1;
+  }
   return 0;
 };
 
@@ -62,7 +66,7 @@ const failures = [];
 for (const file of presetFiles) {
   const absolutePath = join(packageRoot, file);
   const result = spawnSync(process.execPath, [oxlintBin, "-c", absolutePath, "--print-config"], {
-    encoding: "utf8",
+    encoding: "utf-8",
   });
 
   if (result.status !== 0) {

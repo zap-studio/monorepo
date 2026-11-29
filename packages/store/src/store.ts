@@ -64,7 +64,7 @@ export function createStore<S extends object>(
   initialState: S,
   actionsFactory?: undefined,
   options?: StoreOptions,
-): Store<S, Record<string, never>>;
+): Store<S>;
 
 /**
  * Creates a store: state plus actions bound once at creation, not redefined

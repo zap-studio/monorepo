@@ -2506,7 +2506,7 @@ describe("logging", () => {
 
     const errorCall = logger.calls.find((call) => call.level === "error");
     expect(errorCall?.message).toBe("fetch validation failed");
-    expect(errorCall?.context?.["url"]).toBe(USER_1_URL);
+    expect(errorCall?.context?.url).toBe(USER_1_URL);
   });
 
   it("logs a validation failure at error when throwOnValidationError is false", async () => {

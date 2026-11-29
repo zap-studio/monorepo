@@ -69,7 +69,7 @@ describe("retry OpenTelemetry", () => {
     await runWithActiveSpan(() => runRetryPolicy(policy, execute));
 
     const event = getCallerSpan()?.events.find((e) => e.name === "retry.scheduled");
-    expect(event?.attributes?.["attempt"]).toBe(1);
+    expect(event?.attributes?.attempt).toBe(1);
     expect(event?.attributes?.["retry.reason"]).toBe("retry");
   });
 
@@ -95,7 +95,7 @@ describe("retry OpenTelemetry", () => {
     await runWithActiveSpan(() => runRetryPolicy(policy, execute, { throwOnExhausted: false }));
 
     const event = getCallerSpan()?.events.find((e) => e.name === "retry.exhausted");
-    expect(event?.attributes?.["attempt"]).toBe(1);
+    expect(event?.attributes?.attempt).toBe(1);
     expect(event?.attributes?.["retry.reason"]).toBe(MAX_ATTEMPTS_REASON);
   });
 
@@ -143,7 +143,7 @@ describe("retry OpenTelemetry", () => {
     await runRetryPolicy(policy, execute, { throwOnExhausted: false });
     const after = await readAttemptCounts();
 
-    expect((after["retry"] ?? 0) - (before["retry"] ?? 0)).toBe(1);
-    expect((after["exhausted"] ?? 0) - (before["exhausted"] ?? 0)).toBe(1);
+    expect((after.retry ?? 0) - (before.retry ?? 0)).toBe(1);
+    expect((after.exhausted ?? 0) - (before.exhausted ?? 0)).toBe(1);
   });
 });

@@ -39,9 +39,8 @@ const setWindowNavigation = (nav: Navigation | undefined) => {
   });
 };
 
-const fakeEntry = (url: string): NavigationHistoryEntry => {
-  return asTestDouble<NavigationHistoryEntry>({ url });
-};
+const fakeEntry = (url: string): NavigationHistoryEntry =>
+  asTestDouble<NavigationHistoryEntry>({ url });
 
 describe("useNavigation", () => {
   it("reports the current navigation state", async () => {

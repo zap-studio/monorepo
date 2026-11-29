@@ -726,7 +726,7 @@ describe("test helpers", () => {
     });
 
     it("fails the test when given a success result", () => {
-      expect(() => expectFailureResult({ ok: true, value: "done" })).toThrowError(
+      expect(() => expectFailureResult({ ok: true, value: "done" })).toThrow(
         "Expected failure result",
       );
     });

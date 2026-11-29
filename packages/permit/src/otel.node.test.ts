@@ -17,15 +17,13 @@ import { allow, createPolicy, mergePoliciesOr } from "./index.ts";
 // fully match. This keeps `as unknown as X` chains out of the test body.
 const asTestDouble = <T>(value: unknown): T => value as T;
 
-const createSchema = <T>(): StandardSchemaV1<T, T> => {
-  return {
-    "~standard": {
-      validate: (value: unknown) => ({ value: asTestDouble<T>(value) }),
-      vendor: "test",
-      version: 1,
-    },
-  };
-};
+const createSchema = <T>(): StandardSchemaV1<T, T> => ({
+  "~standard": {
+    validate: (value: unknown) => ({ value: asTestDouble<T>(value) }),
+    vendor: "test",
+    version: 1,
+  },
+});
 
 interface Post {
   authorId: string;

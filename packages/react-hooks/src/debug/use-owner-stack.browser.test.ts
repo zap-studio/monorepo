@@ -38,9 +38,7 @@ describe("useOwnerStack", () => {
       });
       return null;
     };
-    const Parent = () => {
-      return createElement(Child);
-    };
+    const Parent = () => createElement(Child);
 
     await render(createElement(Parent));
 

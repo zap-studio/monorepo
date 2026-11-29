@@ -36,7 +36,7 @@ describe("presets", () => {
       isServer: true,
     });
 
-    expect(env["VERCEL"]).toBeUndefined();
+    expect(env.VERCEL).toBeUndefined();
   });
 
   it("passes through the value when the platform var is present", () => {
@@ -83,7 +83,7 @@ describe("presets", () => {
       isServer: true,
     });
 
-    expect(env["DENO_DEPLOYMENT_ID"]).toBe("dep_123");
+    expect(env.DENO_DEPLOYMENT_ID).toBe("dep_123");
     expect(env.APP_NAME).toBe("my-app");
   });
 });

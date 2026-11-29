@@ -4,9 +4,7 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
 import { useCookie } from "./use-cookie.ts";
 
-const cookieItem = (name: string, value: string): CookieListItem => {
-  return { name, value };
-};
+const cookieItem = (name: string, value: string): CookieListItem => ({ name, value });
 
 const createCookieStoreMock = (initial: Record<string, string> = {}) => {
   const target = new EventTarget();

@@ -99,7 +99,7 @@ describe("useUnstableFiber", () => {
       type: "div",
     };
     const element = asTestDouble<Record<string, unknown>>(document.createElement("div"));
-    element["__reactFiber$fake"] = fakeFiber;
+    element.__reactFiber$fake = fakeFiber;
 
     const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
     result.current.ref.current = asTestDouble<HTMLDivElement>(element);

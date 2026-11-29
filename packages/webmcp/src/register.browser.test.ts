@@ -71,11 +71,11 @@ describe("registerTool (browser, supported)", () => {
       }),
     );
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(1);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(1);
 
     unregister();
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 
   it("is idempotent: calling unregister twice does not throw", async () => {
@@ -91,7 +91,7 @@ describe("registerTool (browser, supported)", () => {
     expect(() => {
       unregister();
     }).not.toThrow();
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 
   it("combines a caller-provided signal with its own", async () => {
@@ -105,7 +105,7 @@ describe("registerTool (browser, supported)", () => {
     await registerTool(tool, { signal: controller.signal });
     controller.abort();
 
-    expect(await testDocument.modelContext?.getTools()).toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
   });
 });
 

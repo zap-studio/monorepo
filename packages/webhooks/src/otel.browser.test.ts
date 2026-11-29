@@ -45,7 +45,7 @@ describe("WebhookRouter OpenTelemetry", () => {
 
   beforeAll(() => {
     const provider = new TracerProvider({
-      spanProcessors: [new SimpleSpanProcessor({ exporter: exporter })],
+      spanProcessors: [new SimpleSpanProcessor({ exporter })],
     });
     trace.setGlobalTracerProvider(provider);
     propagation.setGlobalPropagator(new W3CTraceContextPropagator());

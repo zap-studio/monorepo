@@ -3,9 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "../../tests/_react.ts";
 import { useHotkeys } from "./use-hotkeys.ts";
 
-const dispatchKeyDown = (init: KeyboardEventInit) => {
-  return window.dispatchEvent(new KeyboardEvent("keydown", { cancelable: true, ...init }));
-};
+const dispatchKeyDown = (init: KeyboardEventInit) =>
+  window.dispatchEvent(new KeyboardEvent("keydown", { cancelable: true, ...init }));
 
 describe("useHotkeys", () => {
   it("calls the handler when a plain key combo matches", async () => {

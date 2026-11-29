@@ -25,7 +25,7 @@ const setPictureInPictureElement = (element: Element | null) => {
 const renderPipVideo = async () => {
   let latest!: UsePictureInPictureResult<HTMLVideoElement>;
   const TestComponent = () => {
-    latest = usePictureInPicture<HTMLVideoElement>();
+    latest = usePictureInPicture();
     return createElement("video", { ref: latest.ref });
   };
   const { unmount } = await render(createElement(TestComponent));
@@ -65,7 +65,7 @@ describe("usePictureInPicture", () => {
     const requestPictureInPicture = vi.fn<() => Promise<void>>(() => Promise.resolve());
     const element = asTestDouble<HTMLVideoElement>({ requestPictureInPicture });
 
-    const { result } = await renderHook(() => usePictureInPicture<HTMLVideoElement>());
+    const { result } = await renderHook(() => usePictureInPicture());
     result.current.ref.current = element;
 
     await act(async () => {
@@ -119,7 +119,7 @@ describe("usePictureInPicture", () => {
       value: exitPictureInPicture,
     });
 
-    const { result } = await renderHook(() => usePictureInPicture<HTMLVideoElement>());
+    const { result } = await renderHook(() => usePictureInPicture());
     result.current.ref.current = element;
     setPictureInPictureElement(element);
 
@@ -140,7 +140,7 @@ describe("usePictureInPicture", () => {
       value: exitPictureInPicture,
     });
 
-    const { result } = await renderHook(() => usePictureInPicture<HTMLVideoElement>());
+    const { result } = await renderHook(() => usePictureInPicture());
     result.current.ref.current = element;
     setPictureInPictureElement(other);
 
@@ -155,7 +155,7 @@ describe("usePictureInPicture", () => {
     setPictureInPictureSupport(false);
     const element = document.createElement("video");
 
-    const { result } = await renderHook(() => usePictureInPicture<HTMLVideoElement>());
+    const { result } = await renderHook(() => usePictureInPicture());
     result.current.ref.current = element;
 
     await act(async () => {
