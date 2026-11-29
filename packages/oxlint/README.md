@@ -1,6 +1,6 @@
 # @zap-studio/oxlint
 
-Zap Studio's [oxlint](https://oxc.rs/docs/guide/usage/linter.html) preset — exclusive, single-owner rule sets built from vetted ESLint plugins, plus a bundled `anti-slop` plugin.
+Zap Studio's [oxlint](https://oxc.rs/docs/guide/usage/linter.html) preset — exclusive, single-owner rule sets built from vetted ESLint plugins, plus an opt-in `anti-slop` plugin.
 
 Full documentation: [docs/oxlint](https://github.com/zap-studio/monorepo/tree/main/docs/oxlint)
 
@@ -9,10 +9,10 @@ Full documentation: [docs/oxlint](https://github.com/zap-studio/monorepo/tree/ma
 ## Installation
 
 ```bash
-npm install --save-dev @zap-studio/oxlint oxlint
+npm install --save-dev @zap-studio/oxlint oxlint tsrs
 ```
 
-`oxlint` is a peer dependency — install the version you want to run. If you use `base`'s `typeAware`/`typeCheck` options, also install `oxlint-tsgolint`.
+`oxlint` is the only required peer dependency. `base` turns on type-aware rules, which oxlint runs through `tsrs` (oxlint 1.92.0+ uses `tsrs-lint` automatically when `tsrs` is installed). The `anti-slop`, `regexp`, `playwright`, `cypress`, `solid` and `stylex` presets bundle their plugin, so they need nothing else. The other plugin presets need their ESLint plugin installed — for example `oxlint-plugin-react-doctor` for `react-doctor` and its framework leaves; those plugins depend on your own `typescript` or `tailwindcss`, or ship native binaries, so they can't be bundled. The full preset-to-plugin table is in [Getting Started](https://github.com/zap-studio/monorepo/blob/main/docs/oxlint/getting-started.md#installation).
 
 ## Compatibility
 
@@ -40,7 +40,7 @@ export default defineConfig({
 });
 ```
 
-This is more imports than a bundled "one big preset" would need — that's the tradeoff for never getting rules you didn't ask for. `base` is the one exception: it's the JS/TS correctness and security baseline every project wants regardless of framework, so it stays a single preset instead of splitting into a dozen one-plugin imports.
+This is more imports than a bundled "one big preset" would need — that's the tradeoff for never getting rules you didn't ask for. `base` is the one exception: it's the JS/TS correctness and security baseline every project wants regardless of framework, built only from oxlint's native plugins, so it stays a single preset instead of splitting into a handful of one-plugin imports.
 
 Every preset is also reachable by its own subpath, if you'd rather import one preset per line instead of destructuring the root:
 
@@ -54,7 +54,7 @@ export default defineConfig({
 });
 ```
 
-This is the same code as the named root import — named ESM exports either way, so bundlers tree-shake away whatever preset you didn't import.
+Both forms load only the plugins of the presets you extend: a preset only stores its plugin's path, and oxlint loads a plugin when a preset that uses it is in `extends`. A subpath import also skips evaluating the other preset modules.
 
 `extends` merges `rules` key-by-key and unions `plugins`/`jsPlugins`, so anything you add to your own `rules` after `extends` overrides a preset — no need to fork it to change or disable a single rule:
 
@@ -62,11 +62,11 @@ This is the same code as the named root import — named ESM exports either way,
 export default defineConfig({
   extends: [base, react],
   rules: {
-    "react/exhaustive-deps": "off",
+    "react/exhaustive-deps": "warn",
   },
 });
 ```
 
 ## License
 
-MIT. The bundled `anti-slop` plugin (`@zap-studio/oxlint/anti-slop`) ships under its own MIT license — see [`src/anti-slop/LICENSE`](./src/anti-slop/LICENSE).
+MIT. The `anti-slop` plugin (`@zap-studio/oxlint/anti-slop-plugin`, enabled by the `@zap-studio/oxlint/anti-slop` preset) ships under its own MIT license — see [`src/anti-slop-plugin/LICENSE`](./src/anti-slop-plugin/LICENSE).

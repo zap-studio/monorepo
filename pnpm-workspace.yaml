@@ -43,7 +43,6 @@ catalog:
   oxfmt: ^0.80.0
   oxlint: ^1.95.0
   oxlint-plugin-react-doctor: ^0.9.23
-  oxlint-tsgolint: ^7.0.2009
   playwright: ^1.65.1
   publint: ^0.3.25
   react: ^19.3.1

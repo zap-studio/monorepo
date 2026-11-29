@@ -3,11 +3,11 @@ import type { DummyRuleMap, ExternalPluginEntry, OxlintConfig } from "oxlint";
 import { defineConfig } from "oxlint";
 
 import { prefixed } from "./_prefixed.ts";
-import { resolvePlugin } from "./_resolve.ts";
+import { bundledPlugin } from "./_resolve.ts";
 import { regexpRules } from "./_rules-regexp.ts";
 
 export const regexpJsPlugins: ExternalPluginEntry[] = [
-  { name: "regexp", specifier: resolvePlugin("eslint-plugin-regexp") },
+  { name: "regexp", specifier: bundledPlugin("regexp") },
 ];
 
 export const regexpRulesFinal: DummyRuleMap = prefixed("regexp", regexpRules);

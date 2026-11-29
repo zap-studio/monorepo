@@ -25,9 +25,9 @@ The two tooling packages are dev dependencies, since they only run at lint or fo
 
 ```bash
 # npm
-npm install --save-dev @zap-studio/oxlint oxlint
+npm install --save-dev @zap-studio/oxlint oxlint tsrs
 # pnpm
-pnpm add -D @zap-studio/oxlint oxlint
+pnpm add -D @zap-studio/oxlint oxlint tsrs
 ```
 
 ## Peer Dependencies
@@ -39,7 +39,7 @@ A peer dependency is a package you install yourself, so you control its version.
 | `env`, `logger`                                    | `@opentelemetry/api`                           | —                    |
 | `fetch`, `permit`, `retry`, `webhooks`             | `@opentelemetry/api`                           | `@zap-studio/logger` |
 | `oxfmt`                                            | `oxfmt`                                        | —                    |
-| `oxlint`                                           | `oxlint`, `@oxlint/plugins`, `oxlint-tsgolint` | —                    |
+| `oxlint`                                           | `oxlint`                                       | `tsrs`, and the ESLint plugin of some presets ([which ones](oxlint/getting-started.md#installation)) |
 | `react-hooks`                                      | `react`                                        | —                    |
 | `cache`, `monads`, `store`, `validation`, `webmcp` | —                                              | —                    |
 

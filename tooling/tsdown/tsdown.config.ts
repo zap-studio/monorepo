@@ -12,8 +12,8 @@ export default defineConfig({
   entry: [
     "src/**/*.ts",
     "!src/**/_*.ts",
-    "!src/anti-slop/rules/**",
-    "!src/anti-slop/shared/**",
+    "!src/anti-slop-plugin/rules/**",
+    "!src/anti-slop-plugin/shared/**",
     "!**/*.test.ts",
     "!**/*.spec.ts",
   ],
@@ -41,7 +41,13 @@ export default defineConfig({
   exports: {
     customExports(exports, { pkg }) {
       if (pkg.name === "@zap-studio/oxlint") {
-        exports["./anti-slop"] = "./dist/anti-slop/index.js";
+        delete exports["./anti-slop-plugin/index"];
+        for (const key of Object.keys(exports)) {
+          if (key.startsWith("./plugins/")) {
+            delete exports[key];
+          }
+        }
+        exports["./anti-slop-plugin"] = "./dist/anti-slop-plugin/index.js";
       }
       return exports;
     },
@@ -49,7 +55,7 @@ export default defineConfig({
   platform: "neutral",
   publint: true,
   unused: {
-    ignore: ["@oxlint/plugins", "oxlint-tsgolint"],
+    ignore: ["@oxlint/plugins", "tsrs"],
   },
   workspace: { include: [`${repoRoot}packages/*`] },
 });

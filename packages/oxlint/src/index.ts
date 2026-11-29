@@ -1,3 +1,4 @@
+export { default as antiSlop } from "./anti-slop.ts";
 export { default as base } from "./base.ts";
 export { default as cypress } from "./cypress.ts";
 export { default as github } from "./github.ts";

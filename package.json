@@ -29,7 +29,6 @@
     "lefthook": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
-    "oxlint-tsgolint": "catalog:",
     "playwright": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
