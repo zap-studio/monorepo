@@ -186,9 +186,6 @@ catalogs:
     '@arethetypeswrong/core':
       specifier: ^0.18.5
       version: 0.18.5
-    '@e18e/eslint-plugin':
-      specifier: ^0.8.1
-      version: 0.8.1
     '@opentelemetry/api':
       specifier: ^1.10.0
       version: 1.10.0
@@ -535,9 +532,6 @@ importers:
 
   packages/oxlint:
     dependencies:
-      '@e18e/eslint-plugin':
-        specifier: 'catalog:'
-        version: 0.8.1(eslint@10.16.0(jiti@2.7.0))(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
       '@stylexjs/eslint-plugin':
         specifier: 'catalog:'
         version: 0.19.2
@@ -907,17 +901,6 @@ packages:
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
-
-  '@e18e/eslint-plugin@0.8.1':
-    resolution: {integrity: sha512-OV3T7l0r52/IglskdAuoO+BJyzsCs7AcIHpwpBMlIMO0+3RHskM2h5MuHdLuesIhSRhwCURGMKtp/XwnfXrfxg==}
-    peerDependencies:
-      eslint: ^9.0.0 || ^10.0.0
-      oxlint: ^1.72.0
-    peerDependenciesMeta:
-      eslint:
-        optional: true
-      oxlint:
-        optional: true
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -3023,9 +3006,6 @@ packages:
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
 
-  module-replacements@3.4.0:
-    resolution: {integrity: sha512-NKBNFM/uAUvSs+LOYfSly4EwrC9bgMoFuEnqNNjcDb910W+5IgS2KMB2ERLm5YZZm7R187jx1dMA9pOPvqbSbw==}
-
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
     engines: {node: '>=4'}
@@ -3662,10 +3642,6 @@ packages:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  verkit@0.4.1:
-    resolution: {integrity: sha512-mMVzj0TXExtVdlDEq+Mzp0eyOuyznNpFobNM3uAqe3HVm/Ps2c+u17BligMkZjZCA6EiXpoon8iRTer3iu40SQ==}
-    engines: {node: '>=18.12.0'}
-
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
@@ -3889,15 +3865,6 @@ snapshots:
   '@csstools/css-tokenizer@3.0.4': {}
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
-
-  '@e18e/eslint-plugin@0.8.1(eslint@10.16.0(jiti@2.7.0))(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))':
-    dependencies:
-      empathic: 2.1.0
-      module-replacements: 3.4.0
-      verkit: 0.4.1
-    optionalDependencies:
-      eslint: 10.16.0(jiti@2.7.0)
-      oxlint: 1.95.0(oxlint-tsgolint@7.0.2009)
 
   '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0(jiti@2.7.0))':
     dependencies:
@@ -5831,8 +5798,6 @@ snapshots:
       pkg-types: 1.3.1
       ufo: 1.6.4
 
-  module-replacements@3.4.0: {}
-
   mri@1.2.0: {}
 
   mrmime@2.0.1: {}
@@ -6567,8 +6532,6 @@ snapshots:
   validate-html-nesting@1.2.4: {}
 
   validate-npm-package-name@5.0.1: {}
-
-  verkit@0.4.1: {}
 
   verkit@0.5.0: {}
 

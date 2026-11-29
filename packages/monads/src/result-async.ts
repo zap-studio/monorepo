@@ -50,7 +50,6 @@ export class ResultAsync<T, E> implements PromiseLike<Result<T, E>> {
     onfulfilled?: ((value: Result<T, E>) => PromiseLike<TResult1> | TResult1) | null,
     onrejected?: ((reason: unknown) => PromiseLike<TResult2> | TResult2) | null,
   ): PromiseLike<TResult1 | TResult2> {
-    // oxlint-disable-next-line github/no-then -- this implements PromiseLike. Calling the native `.then` is the right code here, not a place for async/await.
     return this.promise.then(onfulfilled, onrejected);
   }
 
