@@ -38,6 +38,15 @@ export const vueRules: DummyRuleMap = {
   "vue/valid-define-options": "error",
   "vue/valid-define-props": "error",
   "vue/valid-next-tick": "error",
+  "vue/component-definition-name-casing": "error",
+  "vue/define-emits-declaration": "error",
+  "vue/define-props-declaration": "error",
+  "vue/no-import-compiler-macros": "error",
+  "vue/no-multiple-slot-args": "error",
+  "vue/prop-name-casing": "error",
+  "vue/require-direct-export": "error",
+  "vue/require-prop-types": "error",
+  "vue/require-typed-ref": "error",
 };
 
 const vue: OxlintConfig = defineConfig({
