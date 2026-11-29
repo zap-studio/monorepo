@@ -25,7 +25,6 @@ const optionalString = (): StandardSchemaV1<string | undefined, string | undefin
   "~standard": {
     validate: (value: unknown) => {
       if (value === undefined) {
-        // oxlint-disable-next-line sonarjs/no-undefined-assignment -- Standard Schema's `SuccessResult.value` has the schema's `Output` type (here `string | undefined`). `undefined` is a valid "absent" output here, not a mistake.
         return { value: undefined };
       }
       if (typeof value === "boolean" || typeof value === "number" || typeof value === "string") {

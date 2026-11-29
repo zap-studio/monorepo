@@ -62,7 +62,7 @@ This is the same code as the named root import — named ESM exports either way,
 export default defineConfig({
   extends: [base, react],
   rules: {
-    "sonarjs/cognitive-complexity": "off",
+    "react/exhaustive-deps": "off",
   },
 });
 ```

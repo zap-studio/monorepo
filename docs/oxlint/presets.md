@@ -10,7 +10,7 @@ Assumes no runtime, no framework, no UI library — JS/TS correctness and securi
 
 | Preset                    | Adds                                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@zap-studio/oxlint/base` | `eslint`, `typescript`, `unicorn`, `oxc`, `import`, `promise`, plus `regexp`, `sonarjs`, `github`, `e18e`, and the bundled [`anti-slop`](anti-slop.md) plugin |
+| `@zap-studio/oxlint/base` | `eslint`, `typescript`, `unicorn`, `oxc`, `import`, `promise`, plus the bundled [`anti-slop`](anti-slop.md) plugin |
 
 ## React
 
@@ -19,7 +19,7 @@ Five independent presets. `react` alone gets hooks correctness only — accessib
 | Preset                              | Owns                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `@zap-studio/oxlint/react`          | the `react` plugin — `rules-of-hooks`, `exhaustive-deps`                                                            |
-| `@zap-studio/oxlint/react-a11y`     | the `jsx-a11y` plugin, plus 4 accessibility checks from `eslint-plugin-github` with no jsx-a11y equivalent          |
+| `@zap-studio/oxlint/react-a11y`     | the `jsx-a11y` plugin |
 | `@zap-studio/oxlint/react-perf`     | the `react-perf` plugin — the 4 `jsx-no-new-*-as-prop` rules                                                        |
 | `@zap-studio/oxlint/react-doctor`   | `oxlint-plugin-react-doctor`'s framework-agnostic rules — security, hydration, effect-timing, rendering correctness |
 | `@zap-studio/oxlint/react-compiler` | the `react/react-compiler` rule, for projects on the React Compiler                                                 |
@@ -69,12 +69,15 @@ Preact and React Native are runtime-ambiguous — pair either with `jsx-runtime-
 
 ## Opt-in Environment Presets
 
-Not every project runs in Node or wants JSDoc type-annotation rules enforced (redundant once a project is on TypeScript, which `base` already assumes) — kept separate from `base` for that reason:
+Not every project runs in Node, wants JSDoc type-annotation rules enforced (redundant once a project is on TypeScript, which `base` already assumes), or wants an ESLint plugin's extra rules — kept separate from `base` for that reason:
 
 | Preset                     | Adds                                                        |
 | -------------------------- | ----------------------------------------------------------- |
 | `@zap-studio/oxlint/jsdoc` | the `jsdoc` plugin — for JS (or intentionally-untyped) code |
 | `@zap-studio/oxlint/node`  | the `node` plugin — for code that actually runs under Node  |
+| `@zap-studio/oxlint/regexp` | `eslint-plugin-regexp` — regex correctness, performance, and style |
+| `@zap-studio/oxlint/sonarjs` | `eslint-plugin-sonarjs` — code smells, complexity and bug patterns |
+| `@zap-studio/oxlint/github` | `eslint-plugin-github` — GitHub's rules, plus 4 accessibility checks `jsx-a11y` doesn't have |
 
 ## Testing
 

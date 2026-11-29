@@ -29,7 +29,6 @@ const getOrCreateEntry = (src: string, async: boolean | undefined): ScriptEntry 
     return existing;
   }
 
-  // oxlint-disable-next-line github/no-dynamic-script-tag -- loading a script on demand is what this hook does. The caller gives the src, like any other URL we fetch.
   const script = document.createElement("script");
   script.src = src;
   script.async = async ?? true;

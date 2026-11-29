@@ -22,7 +22,6 @@ const isPromiseLike = (value: unknown): value is PromiseLike<unknown> =>
   typeof value === "object" &&
   value !== null &&
   "then" in value &&
-  // oxlint-disable-next-line github/no-then -- checking for a thenable value here, not chaining a Promise.
   typeof value.then === "function";
 
 /**

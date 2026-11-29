@@ -33,6 +33,7 @@
     "./anti-slop": "./dist/anti-slop/index.js",
     "./base": "./dist/base.js",
     "./cypress": "./dist/cypress.js",
+    "./github": "./dist/github.js",
     "./ink": "./dist/ink.js",
     "./jest-dom": "./dist/jest-dom.js",
     "./jotai": "./dist/jotai.js",
@@ -54,8 +55,10 @@
     "./react-perf": "./dist/react-perf.js",
     "./react-router": "./dist/react-router.js",
     "./redux": "./dist/redux.js",
+    "./regexp": "./dist/regexp.js",
     "./remotion": "./dist/remotion.js",
     "./solid": "./dist/solid.js",
+    "./sonarjs": "./dist/sonarjs.js",
     "./storybook": "./dist/storybook.js",
     "./styled-components": "./dist/styled-components.js",
     "./stylex": "./dist/stylex.js",
@@ -79,7 +82,6 @@
     "verify": "node scripts/verify-presets.mjs"
   },
   "dependencies": {
-    "@e18e/eslint-plugin": "catalog:",
     "@stylexjs/eslint-plugin": "catalog:",
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/eslint-plugin-router": "catalog:",

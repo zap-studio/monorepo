@@ -76,13 +76,13 @@ import { react } from "@zap-studio/oxlint";
 export default defineConfig({
   extends: [react],
   rules: {
-    "sonarjs/cognitive-complexity": "off",
+    "react/exhaustive-deps": "off",
   },
 });
 ```
 
 > [!NOTE]
-> Rule names from wrapped plugins are prefixed with the plugin's name (`sonarjs/...`, `regexp/...`, `github/...`, `e18e/...`, `react-doctor/...`), matching how they're registered as `jsPlugins`.
+> Rule names from wrapped plugins are prefixed with the plugin's name (`regexp/...`, `sonarjs/...`, `github/...`, `react-doctor/...`), matching how they're registered as `jsPlugins`.
 
 ## Cherry-Pick Pieces
 

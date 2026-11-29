@@ -48,7 +48,6 @@ describe("createCache capacity and eviction", () => {
 
     cache.set("a", 1);
     cache.set("b", 2);
-    // oxlint-disable-next-line sonarjs/no-element-overwrite -- deliberate: re-setting "a" is what this test verifies (an update must not evict).
     cache.set("a", 10);
 
     expect(cache.size).toBe(2);

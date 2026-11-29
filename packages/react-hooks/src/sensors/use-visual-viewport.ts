@@ -48,9 +48,7 @@ const viewportsEqual = (a: VisualViewportState, b: VisualViewportState): boolean
 const getServerSnapshot = (): VisualViewportState => FALLBACK_VIEWPORT;
 
 const subscribe = (onStoreChange: () => void) => {
-  // oxlint-disable-next-line github/prefer-observers -- VisualViewport is not an element, so ResizeObserver and IntersectionObserver cannot watch it. Its resize and scroll events are the only way to see changes.
   window.visualViewport?.addEventListener("resize", onStoreChange);
-  // oxlint-disable-next-line github/prefer-observers -- same VisualViewport target as above. There is no element to watch.
   window.visualViewport?.addEventListener("scroll", onStoreChange);
   return () => {
     window.visualViewport?.removeEventListener("resize", onStoreChange);

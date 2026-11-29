@@ -2,7 +2,6 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { html } from "../../tests/_html.ts";
 import { useUnstableFiber } from "./use-unstable-fiber.ts";
 
 const TestComponent = () => {
@@ -18,7 +17,7 @@ describe("useUnstableFiber", () => {
   it("renders null on the server, before any ref can attach", () => {
     const output = renderToString(createElement(TestComponent));
 
-    expect(output).toBe(html`<div>null</div>`);
+    expect(output).toBe("<div>null</div>");
   });
 
   it("no-ops (fiber: null) in production builds", () => {
@@ -26,6 +25,6 @@ describe("useUnstableFiber", () => {
 
     const output = renderToString(createElement(TestComponent));
 
-    expect(output).toBe(html`<div>null</div>`);
+    expect(output).toBe("<div>null</div>");
   });
 });

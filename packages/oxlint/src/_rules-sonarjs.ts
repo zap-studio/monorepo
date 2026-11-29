@@ -118,7 +118,7 @@ export const sonarjsRules: RuleMap = {
   "no-empty-character-class": "error",
   "no-empty-collection": "error",
   "no-empty-group": "error",
-  "no-empty-test-file": "error",
+  "no-empty-test-file": "off",
   "no-empty-test-title": "error",
   "no-equals-in-for-termination": "error",
   "no-exclusive-tests": "error",
