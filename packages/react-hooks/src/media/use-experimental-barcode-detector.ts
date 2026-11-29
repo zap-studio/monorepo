@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef } from "react";
 
-import {
-  getBarcodeDetectorConstructor,
-  type BarcodeDetectorSource,
-  type BarcodeFormat,
-  type DetectedBarcode,
+import type {
+  BarcodeDetectorSource,
+  BarcodeFormat,
+  DetectedBarcode,
 } from "./_barcode-detection-api.ts";
+
+import { getBarcodeDetectorConstructor } from "./_barcode-detection-api.ts";
 
 export type {
   BarcodeDetectorSource,

@@ -2,9 +2,11 @@ import { createContext, createElement, useContext, useRef, useState } from "reac
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { RenderReason } from "./use-unstable-render-reason.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import { useUnstableRenderReason, type RenderReason } from "./use-unstable-render-reason.ts";
+import { useUnstableRenderReason } from "./use-unstable-render-reason.ts";
 
 const TestContext = createContext("default");
 

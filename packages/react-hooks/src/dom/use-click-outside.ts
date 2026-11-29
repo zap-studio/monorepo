@@ -1,4 +1,6 @@
-import { type RefObject, useRef } from "react";
+import type { RefObject } from "react";
+
+import { useRef } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
 

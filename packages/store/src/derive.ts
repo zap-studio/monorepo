@@ -5,9 +5,10 @@
  * @module @zap-studio/store/derive
  */
 
+import type { Trackable } from "./_reactive.ts";
 import type { Readable } from "./types.ts";
 
-import { ReactiveNode, track, type Trackable } from "./_reactive.ts";
+import { ReactiveNode, track } from "./_reactive.ts";
 
 interface Dependency<T = unknown> {
   readonly getState?: () => T;

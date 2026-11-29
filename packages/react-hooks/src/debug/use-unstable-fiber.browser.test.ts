@@ -2,9 +2,11 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UseUnstableFiberResult } from "./use-unstable-fiber.ts";
+
 import { renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import { useUnstableFiber, type UseUnstableFiberResult } from "./use-unstable-fiber.ts";
+import { useUnstableFiber } from "./use-unstable-fiber.ts";
 
 /**
  * `fiber` reflects the DOM ref from the *previous* commit (documented,

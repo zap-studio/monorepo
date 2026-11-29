@@ -1,4 +1,6 @@
-import { useCallback, useRef, useState, type ProfilerOnRenderCallback } from "react";
+import type { ProfilerOnRenderCallback } from "react";
+
+import { useCallback, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
 import { isProductionBuild } from "./_env.ts";

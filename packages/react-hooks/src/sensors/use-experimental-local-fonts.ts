@@ -1,10 +1,8 @@
 import { useCallback, useMemo } from "react";
 
-import {
-  getQueryLocalFonts,
-  type LocalFontData,
-  type QueryLocalFontsOptions,
-} from "./_local-font-access-api.ts";
+import type { LocalFontData, QueryLocalFontsOptions } from "./_local-font-access-api.ts";
+
+import { getQueryLocalFonts } from "./_local-font-access-api.ts";
 
 export type { LocalFontData, QueryLocalFontsOptions } from "./_local-font-access-api.ts";
 

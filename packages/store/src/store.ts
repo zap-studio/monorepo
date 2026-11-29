@@ -6,8 +6,14 @@
  * @module @zap-studio/store/store
  */
 
-import type { ActionsFactory, GetState, SetState, Store, StoreOptions } from "./types.ts";
-import type { StorageLike } from "./types.ts";
+import type {
+  ActionsFactory,
+  GetState,
+  SetState,
+  Store,
+  StoreOptions,
+  StorageLike,
+} from "./types.ts";
 
 import { ReactiveNode } from "./_reactive.ts";
 

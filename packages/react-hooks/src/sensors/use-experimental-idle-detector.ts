@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import {
-  getIdleDetectorConstructor,
-  type IdleDetectorStartOptions,
-  type IdleScreenState,
-  type IdleUserState,
+import type {
+  IdleDetectorStartOptions,
+  IdleScreenState,
+  IdleUserState,
 } from "./_idle-detection-api.ts";
+
+import { getIdleDetectorConstructor } from "./_idle-detection-api.ts";
 
 export type {
   IdleDetectorStartOptions,

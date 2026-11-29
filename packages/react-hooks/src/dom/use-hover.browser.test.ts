@@ -2,8 +2,10 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UseHoverResult } from "./use-hover.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
-import { useHover, type UseHoverResult } from "./use-hover.ts";
+import { useHover } from "./use-hover.ts";
 
 const renderHoverDiv = async () => {
   let latest!: UseHoverResult<HTMLDivElement>;

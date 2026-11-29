@@ -2,13 +2,11 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
+import type { UseIntersectionObserverResult } from "./use-intersection-observer.ts";
+
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import {
-  useIntersectionObserver,
-  useInView,
-  type UseIntersectionObserverResult,
-} from "./use-intersection-observer.ts";
+import { useIntersectionObserver, useInView } from "./use-intersection-observer.ts";
 
 class FakeIntersectionObserver implements IntersectionObserver {
   static readonly instances: FakeIntersectionObserver[] = [];
