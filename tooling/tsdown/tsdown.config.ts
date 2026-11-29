@@ -14,6 +14,7 @@ export default defineConfig({
     "!src/**/_*.ts",
     "!src/anti-slop-plugin/rules/**",
     "!src/anti-slop-plugin/shared/**",
+    "!src/anti-slop-plugin/vendor/**",
     "!**/*.test.ts",
     "!**/*.spec.ts",
   ],

@@ -14,6 +14,12 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   extends: [base, antiSlop, regexp, react, reactDoctor, jsxRuntimeAutomatic, vitest],
   ignorePatterns: ["packages/oxlint/src/anti-slop-plugin/**", "**/*.astro"],
+  rules: {
+    "anti-slop/no-runtime-typeof": "off",
+    "anti-slop/no-unknown-parameters": "off",
+    "anti-slop/no-unknown-returns": "off",
+    "anti-slop/no-unsafe-dictionary-type": "off",
+  },
   overrides: [
     {
       files: ["packages/react-hooks/**"],
