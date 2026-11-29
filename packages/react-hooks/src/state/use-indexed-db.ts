@@ -18,8 +18,8 @@ const isSupported = (): boolean => typeof indexedDB !== "undefined";
 
 const UNSUPPORTED_ERROR = new Error("IndexedDB is not supported by this browser.");
 
-const openDatabase = (): Promise<IDBDatabase> =>
-  new Promise((resolve, reject) => {
+const openDatabase = async (): Promise<IDBDatabase> =>
+  await new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(STORE_NAME)) {
@@ -70,15 +70,17 @@ const write = async (mutate: (store: IDBObjectStore) => void): Promise<void> => 
   }
 };
 
-const putValue = <T>(key: string, value: T): Promise<void> =>
-  write((store) => {
+const putValue = async <T>(key: string, value: T): Promise<void> => {
+  await write((store) => {
     store.put(value, key);
   });
+};
 
-const deleteValue = (key: string): Promise<void> =>
-  write((store) => {
+const deleteValue = async (key: string): Promise<void> => {
+  await write((store) => {
     store.delete(key);
   });
+};
 
 /** Status reported by `useIndexedDB`. */
 export type IndexedDBStatus = "error" | "loading" | "ready";

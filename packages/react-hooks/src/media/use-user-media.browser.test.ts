@@ -71,7 +71,9 @@ describe("useUserMedia", () => {
   });
 
   it("wraps a non-Error rejection", async () => {
-    setGetUserMedia(() => Promise.reject("denied"));
+    setGetUserMedia(async () => {
+      throw "denied";
+    });
 
     const { result } = await renderHook(() => useUserMedia({ video: true }));
 

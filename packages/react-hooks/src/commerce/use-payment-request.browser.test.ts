@@ -114,7 +114,9 @@ describe("usePaymentRequest", () => {
 
   it("wraps a non-Error rejection", async () => {
     installMockPaymentRequest();
-    MockPaymentRequest.state.nextShow = () => Promise.reject("cancelled");
+    MockPaymentRequest.state.nextShow = async () => {
+      throw "cancelled";
+    };
     const { result } = await renderHook(() => usePaymentRequest());
 
     await act(async () => {

@@ -81,7 +81,9 @@ describe("useWebLock", () => {
   });
 
   it("wraps a non-Error rejection", async () => {
-    setLocksSupport(() => Promise.reject("boom"));
+    setLocksSupport(async () => {
+      throw "boom";
+    });
     const { result } = await renderHook(() => useWebLock("my-lock"));
 
     await act(async () => {

@@ -41,7 +41,7 @@ describe("useViewTransition", () => {
     >((update: () => Promise<void> | void) => {
       const finished = (async () => {
         await Promise.resolve();
-        return update();
+        await update();
       })();
       return { finished };
     });

@@ -72,7 +72,9 @@ describe("useCopyToClipboard", () => {
   });
 
   it("wraps a non-Error rejection", async () => {
-    setClipboardSupport(() => Promise.reject("denied"));
+    setClipboardSupport(async () => {
+      throw "denied";
+    });
     const { result } = await renderHook(() => useCopyToClipboard());
 
     await act(async () => {

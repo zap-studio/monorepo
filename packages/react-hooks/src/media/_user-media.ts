@@ -114,7 +114,8 @@ export const useMediaCapture = <Args>({
 export const useMediaStream = (constraints: MediaStreamConstraints): UserMediaResult =>
   useMediaCapture({
     args: constraints,
-    capture: (currentConstraints) => navigator.mediaDevices.getUserMedia(currentConstraints),
+    capture: async (currentConstraints) =>
+      await navigator.mediaDevices.getUserMedia(currentConstraints),
     supported: isSupported,
     unsupportedMessage: "getUserMedia is not supported by this browser.",
   });

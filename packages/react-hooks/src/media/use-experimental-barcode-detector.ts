@@ -56,14 +56,14 @@ export const useExperimentalBarcodeDetector = (
       const detector = new BarcodeDetectorCtor(
         currentFormats ? { formats: currentFormats } : undefined,
       );
-      return detector.detect(image);
+      return await detector.detect(image);
     },
     [],
   );
 
   const getSupportedFormats = useCallback(async (): Promise<BarcodeFormat[] | undefined> => {
     const BarcodeDetectorCtor = getBarcodeDetectorConstructor();
-    return BarcodeDetectorCtor ? BarcodeDetectorCtor.getSupportedFormats() : undefined;
+    return BarcodeDetectorCtor ? await BarcodeDetectorCtor.getSupportedFormats() : undefined;
   }, []);
 
   return { detect, getSupportedFormats, supported };

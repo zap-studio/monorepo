@@ -148,7 +148,11 @@ describe("useExperimentalNfc", () => {
   });
 
   it("normalizes a non-Error rejection", async () => {
-    const reader = createReaderMock({ scan: () => Promise.reject("nope") });
+    const reader = createReaderMock({
+      scan: async () => {
+        throw "nope";
+      },
+    });
     stubNdefReader(reader);
 
     const { result } = await renderHook(() => useExperimentalNfc());

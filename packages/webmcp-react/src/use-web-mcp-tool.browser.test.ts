@@ -195,7 +195,9 @@ describe("useWebMCPTool (supported)", () => {
   it("wraps a non-Error rejection from registerTool in an Error", async () => {
     testDocument.modelContext = {
       ...createFakeModelContext(),
-      registerTool: vi.fn<ModelContext["registerTool"]>(() => Promise.reject("boom")),
+      registerTool: vi.fn<ModelContext["registerTool"]>(async () => {
+        throw "boom";
+      }),
     };
 
     const { result } = await renderHook(() =>
@@ -254,12 +256,11 @@ describe("useWebMCPTool (supported)", () => {
     let rejectRegisterTool: (reason: Error) => void = (_reason: Error) => undefined;
     testDocument.modelContext = {
       ...createFakeModelContext(),
-      registerTool: vi.fn<ModelContext["registerTool"]>(
-        async () =>
-          new Promise<undefined>((_resolve, reject) => {
-            rejectRegisterTool = reject;
-          }),
-      ),
+      registerTool: vi.fn<ModelContext["registerTool"]>(async () => {
+        await new Promise<undefined>((_resolve, reject) => {
+          rejectRegisterTool = reject;
+        });
+      }),
     };
 
     const { result, unmount } = await renderHook(() =>

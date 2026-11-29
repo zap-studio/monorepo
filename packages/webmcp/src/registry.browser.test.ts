@@ -90,7 +90,7 @@ describe("createToolRegistry (browser)", () => {
       if (tool.name === shareTool.name) {
         throw new Error("boom");
       }
-      return register(tool, options);
+      await register(tool, options);
     });
     testDocument.modelContext = modelContext;
 
@@ -109,7 +109,7 @@ describe("createToolRegistry (browser)", () => {
       await new Promise<void>((resolve) => {
         resolveRegistration = resolve;
       });
-      return register(tool, options);
+      await register(tool, options);
     });
     testDocument.modelContext = modelContext;
 
