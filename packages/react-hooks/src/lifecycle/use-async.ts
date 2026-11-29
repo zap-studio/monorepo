@@ -2,6 +2,10 @@ import { type DependencyList, useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
 
+const depsChanged = (previous: DependencyList, next: DependencyList): boolean =>
+  previous.length !== next.length ||
+  previous.some((value, index) => !Object.is(value, next[index]));
+
 /** The shape returned by `useAsync`. */
 export interface UseAsyncState<T> {
   data?: T;
@@ -35,7 +39,10 @@ export const useAsync = <T>(
   asyncFn: () => Promise<T>,
   deps: DependencyList = [],
 ): UseAsyncState<T> => {
-  const [state, setState] = useState<UseAsyncState<T>>({ loading: true });
+  const [state, setState] = useState<{ deps: DependencyList; value: UseAsyncState<T> }>({
+    deps,
+    value: { loading: true },
+  });
   const asyncFnRef = useRef(asyncFn);
   useIsomorphicLayoutEffect(() => {
     asyncFnRef.current = asyncFn;
@@ -44,19 +51,26 @@ export const useAsync = <T>(
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- `deps` comes from the caller, like the dependency array of useEffect. This hook cannot know what is inside it.
   useEffect(() => {
     let cancelled = false;
-    setState({ loading: true });
 
     const run = async () => {
+      setState((current) =>
+        current.deps === deps && current.value.loading
+          ? current
+          : { deps, value: { loading: true } },
+      );
       try {
         const data = await asyncFnRef.current();
         if (!cancelled) {
-          setState({ data, loading: false });
+          setState({ deps, value: { data, loading: false } });
         }
       } catch (caught) {
         if (!cancelled) {
           setState({
-            error: caught instanceof Error ? caught : new Error(String(caught)),
-            loading: false,
+            deps,
+            value: {
+              error: caught instanceof Error ? caught : new Error(String(caught)),
+              loading: false,
+            },
           });
         }
       }
@@ -70,5 +84,5 @@ export const useAsync = <T>(
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- same pass-through `deps` as above; the rule cannot verify a non-literal dependency list.
   }, deps);
 
-  return state;
+  return depsChanged(state.deps, deps) ? { loading: true } : state.value;
 };

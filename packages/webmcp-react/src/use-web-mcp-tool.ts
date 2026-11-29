@@ -11,6 +11,10 @@ import type { DependencyList } from "react";
 import { registerTool } from "@zap-studio/webmcp";
 import { useEffect, useState } from "react";
 
+const depsChanged = (previous: DependencyList, next: DependencyList): boolean =>
+  previous.length !== next.length ||
+  previous.some((value, index) => !Object.is(value, next[index]));
+
 /** The shape returned by `useWebMCPTool`. */
 export interface UseWebMCPToolResult {
   /**
@@ -61,13 +65,15 @@ export const useWebMCPTool = <TInput = unknown>(
   tool: ModelContextTool<TInput>,
   deps: DependencyList = [],
 ): UseWebMCPToolResult => {
-  const [error, setError] = useState<Error | null>(null);
+  const [failure, setFailure] = useState<{ deps: DependencyList; error: Error | null }>({
+    deps,
+    error: null,
+  });
 
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- `deps` comes from the caller, like the dependency array of useEffect. This hook cannot know what is inside it.
   useEffect(() => {
     let cancelled = false;
     let cleanup = (): void => {};
-    setError(null);
 
     const run = async () => {
       try {
@@ -77,9 +83,10 @@ export const useWebMCPTool = <TInput = unknown>(
           return;
         }
         cleanup = unregisterTool;
+        setFailure((current) => (current.error === null ? current : { deps, error: null }));
       } catch (caught) {
         if (!cancelled) {
-          setError(caught instanceof Error ? caught : new Error(String(caught)));
+          setFailure({ deps, error: caught instanceof Error ? caught : new Error(String(caught)) });
         }
       }
     };
@@ -93,5 +100,5 @@ export const useWebMCPTool = <TInput = unknown>(
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- same pass-through `deps` as above; the rule cannot verify a non-literal dependency list.
   }, deps);
 
-  return { error };
+  return { error: depsChanged(failure.deps, deps) ? null : failure.error };
 };

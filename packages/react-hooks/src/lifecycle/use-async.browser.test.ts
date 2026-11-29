@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { act, renderHook } from "../../tests/_react.ts";
@@ -142,5 +143,40 @@ describe("useAsync", () => {
     });
 
     expect(result.current.loading).toBe(true);
+  });
+
+  it("never renders the new deps with the previous run's data", async () => {
+    const renders: string[] = [];
+    const settle = new Map<string, (value: string) => void>();
+    const { result, rerender } = await renderHook(
+      ({ id }: { id: string }) => {
+        const state = useAsync(
+          () =>
+            new Promise<string>((resolve) => {
+              settle.set(id, resolve);
+            }),
+          [id],
+        );
+        const committed = `${id}:${String(state.loading)}:${state.data ?? "-"}`;
+        useLayoutEffect(() => {
+          renders.push(committed);
+        });
+        return state;
+      },
+      { initialProps: { id: "a" } },
+    );
+
+    await act(async () => {
+      settle.get("a")?.("A");
+    });
+    expect(result.current.data).toBe("A");
+
+    renders.length = 0;
+    await act(async () => {
+      await rerender({ id: "b" });
+    });
+
+    expect(renders).not.toContain("b:false:A");
+    expect(result.current).toEqual({ loading: true });
   });
 });
