@@ -12,17 +12,17 @@ export const storybookRules: RuleMap = {
   "use-storybook-testing-library": "error",
 
   // component-declaration convention, opt-in beyond baseline `recommended`
-  "csf-component": "warn",
+  "csf-component": "error",
   // naming convention, not a broken story
-  "hierarchy-separator": "warn",
+  "hierarchy-separator": "error",
   // opt-in analyzability convention, upstream ships it excluded from every bundled config
-  "meta-inline-properties": "warn",
+  "meta-inline-properties": "error",
   // TS style preference, autofixable, upstream ships it excluded from every bundled config
-  "meta-satisfies-type": "warn",
+  "meta-satisfies-type": "error",
   // naming convention, not a broken story
-  "no-redundant-story-name": "warn",
+  "no-redundant-story-name": "error",
   // discouraged in CSF3 but harmless, autofixable
-  "no-title-property-in-meta": "warn",
+  "no-title-property-in-meta": "error",
   // naming convention, not a broken story
-  "prefer-pascal-case": "warn",
+  "prefer-pascal-case": "error",
 };

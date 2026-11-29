@@ -17,12 +17,9 @@ export const testingLibraryRules: RuleMap = {
   "prefer-query-by-disappearance": "error",
   "prefer-screen-queries": "error",
 
-  // upstream's own `dom` config sets this to warn, not error
-  "no-debugging-utils": "warn",
-  // userEvent simulates real interaction sequences fireEvent skips; not force-enabled
-  // upstream, but a valuable nudge — not enabled in any upstream config
-  "prefer-user-event": "warn",
-  "prefer-user-event-setup": "warn",
+  "no-debugging-utils": "error",
+  "prefer-user-event": "error",
+  "prefer-user-event-setup": "error",
 
   // needs a project-specific regex/allowlist to mean anything
   "consistent-data-testid": "off",

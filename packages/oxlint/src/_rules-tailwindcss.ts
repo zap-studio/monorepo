@@ -4,11 +4,11 @@ export const tailwindcssRules: RuleMap = {
   "no-contradicting-classname": "error",
 
   // consistency preferences, all autofixable
-  "classnames-order": "warn",
-  "enforces-negative-arbitrary-values": "warn",
-  "enforces-shorthand": "warn",
-  "important-modifier-suffix": "warn",
-  "no-unnecessary-arbitrary-value": "warn",
+  "classnames-order": "error",
+  "enforces-negative-arbitrary-values": "error",
+  "enforces-shorthand": "error",
+  "important-modifier-suffix": "error",
+  "no-unnecessary-arbitrary-value": "error",
 
   // blanket-disallows all arbitrary values, too opinionated/disruptive as a shared default
   "no-arbitrary-value": "off",

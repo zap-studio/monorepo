@@ -15,12 +15,11 @@ export const cypressRules: RuleMap = {
   "unsafe-to-chain-command": "error",
 
   // race condition between screenshot and assertion timing, not always wrong
-  "assertion-before-screenshot": "warn",
+  "assertion-before-screenshot": "error",
   // stylistic alias of `.should()`, autofixable, no correctness difference
-  "no-and": "warn",
-  "no-chained-get": "warn",
-  // sometimes legitimate for covered/animated elements; flag, don't block
-  "no-force": "warn",
+  "no-and": "error",
+  "no-chained-get": "error",
+  "no-force": "error",
 
   // targets cy.xpath(), a command removed from core Cypress; deprecated upstream
   "no-xpath": "off",

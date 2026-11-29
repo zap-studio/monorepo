@@ -6,7 +6,7 @@ The one exception is `base`.
 
 ## `base`
 
-Assumes no runtime, no framework, no UI library — JS/TS correctness and security rules any project wants, a Node CLI and a React app alike. The only bundled preset in the package, since there's no meaningful way to want half of it.
+Assumes no runtime, no framework, no UI library — JS/TS correctness and security rules any project wants, a Node CLI and a React app alike. The only bundled preset in the package, since there's no meaningful way to want half of it. It also raises oxlint's default `correctness` category from warnings to errors: no preset in this package ever warns, so every enabled rule is an error.
 
 | Preset                    | Adds                                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ Five independent presets. `react` alone gets hooks correctness only — accessib
 | Preset                                     | Sets                                                                                                                             |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | `@zap-studio/oxlint/jsx-runtime-automatic` | `react/react-in-jsx-scope: "off"` — for `jsx: "react-jsx"` (the default in modern React/Next.js/Vite/Preact/React Native setups) |
-| `@zap-studio/oxlint/jsx-runtime-classic`   | `react/react-in-jsx-scope: "warn"` — for projects still on the classic transform                                                 |
+| `@zap-studio/oxlint/jsx-runtime-classic`   | `react/react-in-jsx-scope: "error"` — for projects still on the classic transform                                                 |
 
 Pick exactly one.
 

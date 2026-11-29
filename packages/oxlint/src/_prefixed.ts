@@ -1,4 +1,4 @@
-export type Severity = "error" | "warn" | "off";
+export type Severity = "error" | "off";
 export type RuleMap = Record<string, Severity>;
 
 export const prefixed = (pluginName: string, rules: RuleMap): RuleMap =>

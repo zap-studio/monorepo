@@ -1,21 +1,21 @@
 import type { RuleMap } from "./_prefixed.ts";
 
 export const solidRules: RuleMap = {
-  "components-return-once": "warn",
-  "event-handlers": "warn",
-  imports: "warn",
+  "components-return-once": "error",
+  "event-handlers": "error",
+  imports: "error",
   "jsx-no-duplicate-props": "error",
   "jsx-no-script-url": "error",
   "jsx-no-undef": "error",
   "jsx-uses-vars": "error",
   "no-destructure": "error",
   "no-innerhtml": "error",
-  "no-react-deps": "warn",
-  "no-react-specific-props": "warn",
+  "no-react-deps": "error",
+  "no-react-specific-props": "error",
   "prefer-for": "error",
-  reactivity: "warn",
-  "self-closing-comp": "warn",
-  "style-prop": "warn",
+  reactivity: "error",
+  "self-closing-comp": "error",
+  "style-prop": "error",
 
   // TypeScript's own JSX namespace checking already covers this
   "no-unknown-namespaces": "off",
