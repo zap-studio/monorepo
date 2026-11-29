@@ -127,9 +127,7 @@ describe("useUnstableRenderReason", () => {
     const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
     result.current.ref.current = throwing;
 
-    expect(async () => {
-      await rerender();
-    }).not.toThrow();
+    await expect(rerender()).resolves.not.toThrow();
     expect(result.current.reason).toBe("unknown");
   });
 

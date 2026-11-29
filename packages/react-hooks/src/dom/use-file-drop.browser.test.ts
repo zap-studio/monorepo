@@ -131,10 +131,8 @@ describe("useFileDrop", () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
-  it("does not attach listeners when no element is attached to the ref", () => {
-    expect(async () => {
-      await renderHook(() => useFileDrop(() => {}));
-    }).not.toThrow();
+  it("does not attach listeners when no element is attached to the ref", async () => {
+    await expect(renderHook(() => useFileDrop(() => {}))).resolves.not.toThrow();
   });
 
   it("removes listeners on unmount", async () => {

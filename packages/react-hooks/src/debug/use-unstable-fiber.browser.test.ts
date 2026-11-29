@@ -83,9 +83,7 @@ describe("useUnstableFiber", () => {
     const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
     result.current.ref.current = throwing;
 
-    expect(async () => {
-      await rerender();
-    }).not.toThrow();
+    await expect(rerender()).resolves.not.toThrow();
     expect(result.current.fiber).toBeNull();
   });
 

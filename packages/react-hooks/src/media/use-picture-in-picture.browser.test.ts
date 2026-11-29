@@ -166,12 +166,10 @@ describe("usePictureInPicture", () => {
     expect(result.current.active).toBe(false);
   });
 
-  it("does not attach event listeners when no element is attached to the ref", () => {
+  it("does not attach event listeners when no element is attached to the ref", async () => {
     setPictureInPictureSupport(true);
 
-    expect(async () => {
-      await renderHook(() => usePictureInPicture());
-    }).not.toThrow();
+    await expect(renderHook(() => usePictureInPicture())).resolves.not.toThrow();
   });
 
   it("removes listeners on unmount", async () => {

@@ -11,29 +11,8 @@ import {
 import vitest from "@zap-studio/oxlint/vitest";
 import { defineConfig } from "oxlint";
 
-const pendingVitestAdoption = defineConfig({
-  overrides: [
-    {
-      files: ["**/*.test.ts"],
-      plugins: ["vitest"],
-      rules: {
-        "vitest/no-unneeded-async-expect-function": "off",
-      },
-    },
-  ],
-});
-
 export default defineConfig({
-  extends: [
-    base,
-    antiSlop,
-    regexp,
-    react,
-    reactDoctor,
-    jsxRuntimeAutomatic,
-    vitest,
-    pendingVitestAdoption,
-  ],
+  extends: [base, antiSlop, regexp, react, reactDoctor, jsxRuntimeAutomatic, vitest],
   ignorePatterns: [...baseIgnorePatterns, "packages/oxlint/src/anti-slop-plugin/**", "**/*.astro"],
   rules: {
     "anti-slop/no-runtime-typeof": "off",
