@@ -25,7 +25,7 @@ deno add -D npm:@zap-studio/oxlint npm:oxlint npm:tsrs
 | Preset                                                                                                                                                                                                       | Also install                                                  |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
 | `base`                                                                                                                                                                                                       | `tsrs` (powers `base`'s `typeAware`/`typeCheck` options)      |
-| `react`, `react-a11y`, `react-perf`, `react-compiler`, `jsx-runtime-automatic`, `jsx-runtime-classic`, `node`, `jsdoc`, `vitest`                                                                             | nothing — oxlint's native plugins                             |
+| `react`, `react-a11y`, `react-perf`, `react-compiler`, `jsx-runtime-automatic`, `jsx-runtime-classic`, `node`, `jsdoc`, `vitest`, `jest`, `vue`                                                             | nothing — oxlint's native plugins                             |
 | `anti-slop`, `regexp`, `playwright`, `cypress`, `solid`, `stylex`                                                                                                                                            | nothing — bundled                                             |
 | `react-doctor` and its leaves (`nextjs`, `preact`, `react-native`, `react-router`, `tanstack-start`, `redux`, `zustand`, `jotai`, `valtio`, `mobx`, `motion`, `three`, `r3f`, `remotion`, `ink`, `styled-components`) | `oxlint-plugin-react-doctor`                                  |
 | `tanstack-query`                                                                                                                                                                                             | `@tanstack/eslint-plugin-query`, `oxlint-plugin-react-doctor` |
@@ -36,6 +36,7 @@ deno add -D npm:@zap-studio/oxlint npm:oxlint npm:tsrs
 | `storybook`                                                                                                                                                                                                  | `eslint-plugin-storybook`                                     |
 | `sonarjs`                                                                                                                                                                                                    | `eslint-plugin-sonarjs`                                       |
 | `github`                                                                                                                                                                                                     | `eslint-plugin-github`                                        |
+| `tsdoc`                                                                                                                                                                                                      | `eslint-plugin-jsdoc`, `eslint-plugin-tsdoc`                  |
 
 Importing a preset whose plugin isn't installed is safe, including through the package root. If you then extend it, oxlint stops with `Failed to load JS plugin: <name>` until you install that plugin.
 
@@ -48,11 +49,15 @@ Start with `base` — the only preset every project wants regardless of framewor
 ```ts
 import { defineConfig } from "oxlint";
 import { base } from "@zap-studio/oxlint";
+import { baseIgnorePatterns } from "@zap-studio/oxlint/base";
 
 export default defineConfig({
   extends: [base],
+  ignorePatterns: baseIgnorePatterns,
 });
 ```
+
+`ignorePatterns` skips build output, generated code, coverage and lock files. oxlint doesn't apply `ignorePatterns` from an extended config, so it goes in your own.
 
 ## Combine Presets
 
@@ -98,7 +103,7 @@ import { react } from "@zap-studio/oxlint";
 export default defineConfig({
   extends: [react],
   rules: {
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "off",
   },
 });
 ```

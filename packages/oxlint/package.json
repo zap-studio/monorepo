@@ -36,6 +36,7 @@
     "./cypress": "./dist/cypress.js",
     "./github": "./dist/github.js",
     "./ink": "./dist/ink.js",
+    "./jest": "./dist/jest.js",
     "./jest-dom": "./dist/jest-dom.js",
     "./jotai": "./dist/jotai.js",
     "./jsdoc": "./dist/jsdoc.js",
@@ -69,8 +70,10 @@
     "./tanstack-start": "./dist/tanstack-start.js",
     "./testing-library": "./dist/testing-library.js",
     "./three": "./dist/three.js",
+    "./tsdoc": "./dist/tsdoc.js",
     "./valtio": "./dist/valtio.js",
     "./vitest": "./dist/vitest.js",
+    "./vue": "./dist/vue.js",
     "./zustand": "./dist/zustand.js",
     "./package.json": "./package.json"
   },
@@ -92,6 +95,7 @@
     "eslint-plugin-cypress": "catalog:",
     "eslint-plugin-github": "catalog:",
     "eslint-plugin-jest-dom": "catalog:",
+    "eslint-plugin-jsdoc": "catalog:",
     "eslint-plugin-playwright": "catalog:",
     "eslint-plugin-regexp": "catalog:",
     "eslint-plugin-solid": "catalog:",
@@ -99,6 +103,7 @@
     "eslint-plugin-storybook": "catalog:",
     "eslint-plugin-tailwindcss": "catalog:",
     "eslint-plugin-testing-library": "catalog:",
+    "eslint-plugin-tsdoc": "catalog:",
     "oxlint": "catalog:",
     "oxlint-plugin-react-doctor": "catalog:",
     "tsdown": "catalog:",
@@ -109,10 +114,12 @@
     "@tanstack/eslint-plugin-router": "catalog:",
     "eslint-plugin-github": "catalog:",
     "eslint-plugin-jest-dom": "catalog:",
+    "eslint-plugin-jsdoc": "catalog:",
     "eslint-plugin-sonarjs": "catalog:",
     "eslint-plugin-storybook": "catalog:",
     "eslint-plugin-tailwindcss": "catalog:",
     "eslint-plugin-testing-library": "catalog:",
+    "eslint-plugin-tsdoc": "catalog:",
     "oxlint": "catalog:",
     "oxlint-plugin-react-doctor": "catalog:",
     "tsrs": ">=7.1.0-beta.tsrs5"
@@ -130,6 +137,9 @@
     "eslint-plugin-jest-dom": {
       "optional": true
     },
+    "eslint-plugin-jsdoc": {
+      "optional": true
+    },
     "eslint-plugin-sonarjs": {
       "optional": true
     },
@@ -140,6 +150,9 @@
       "optional": true
     },
     "eslint-plugin-testing-library": {
+      "optional": true
+    },
+    "eslint-plugin-tsdoc": {
       "optional": true
     },
     "oxlint-plugin-react-doctor": {

@@ -15,7 +15,7 @@ export default defineConfig({
 });
 ```
 
-The preset enables every rule below except `require-readable-spacing`, a formatting rule about blank lines between statements. It also turns off three native rules that contradict anti-slop's (`typescript/consistent-indexed-object-style`, `unicorn/no-immediate-mutation`, `unicorn/prefer-reflect-apply`). To turn on `require-readable-spacing`, or to build your own rule set, register the plugin itself, exported as `@zap-studio/oxlint/anti-slop-plugin`. The rules are synced from [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop).
+The preset enables every rule below except `require-readable-spacing`, a formatting rule about blank lines between statements. It also turns off three native rules that contradict anti-slop's (`typescript/consistent-indexed-object-style`, `unicorn/no-immediate-mutation`, `unicorn/prefer-reflect-apply`). In test files it turns off `no-runtime-typeof`, `no-unknown-parameters`, `no-unknown-returns` and `no-unsafe-dictionary-type`, since test doubles stand in for external values on purpose. To turn on `require-readable-spacing`, or to build your own rule set, register the plugin itself, exported as `@zap-studio/oxlint/anti-slop-plugin`. The rules are synced from [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop).
 
 ## Rules
 
