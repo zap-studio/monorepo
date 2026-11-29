@@ -27,8 +27,6 @@ Deno 1.42 is the first release that installs packages from JSR, which is how Den
 
 `react-hooks` runs wherever React runs. Individual hooks wrap browser APIs of varying maturity, and each one fails closed — a hook reports `supported: false` instead of throwing when its API is missing. The `useExperimental*` prefix marks those.
 
-`oxfmt` and `oxlint` are configuration presets. They run in your linter or formatter, not in your application, so the table above does not apply to them.
-
 ## Server Rendering
 
 Nothing touches `window`, `document` or `navigator` at module scope, so importing any package on the server is safe. The two browser-facing packages go further:

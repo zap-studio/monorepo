@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { defineConfig } from "tsdown";
@@ -9,15 +9,7 @@ const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 export default defineConfig({
   attw: { profile: "esm-only" },
   dts: true,
-  entry: [
-    "src/**/*.ts",
-    "!src/**/_*.ts",
-    "!src/anti-slop-plugin/rules/**",
-    "!src/anti-slop-plugin/shared/**",
-    "!src/anti-slop-plugin/vendor/**",
-    "!**/*.test.ts",
-    "!**/*.spec.ts",
-  ],
+  entry: ["src/**/*.ts", "!src/**/_*.ts", "!**/*.test.ts", "!**/*.spec.ts"],
   deps: { neverBundle: [/^node:/u] },
   hooks: {
     "build:done": ({ chunks }) => {
@@ -36,26 +28,14 @@ export default defineConfig({
         ]),
       );
 
-      writeFileSync(resolve(outDir, "../.size.json"), `${JSON.stringify(sizes, null, 2)}\n`);
+      writeFileSync(path.resolve(outDir, "../.size.json"), `${JSON.stringify(sizes, null, 2)}\n`);
     },
   },
-  exports: {
-    customExports(exports, { pkg }) {
-      if (pkg.name !== "@zap-studio/oxlint") {
-        return exports;
-      }
-      const publicExports = Object.fromEntries(
-        Object.entries(exports).filter(
-          ([key]) => key !== "./anti-slop-plugin/index" && !key.startsWith("./plugins/"),
-        ),
-      );
-      return { ...publicExports, "./anti-slop-plugin": "./dist/anti-slop-plugin/index.js" };
-    },
-  },
+  exports: true,
   platform: "neutral",
   publint: true,
   unused: {
-    ignore: ["@oxlint/plugins", "tsrs"],
+    ignore: ["tsrs"],
   },
   workspace: { include: [`${repoRoot}packages/*`] },
 });

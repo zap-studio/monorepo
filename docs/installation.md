@@ -21,15 +21,6 @@ deno add jsr:@zap-studio/fetch
 
 npm, yarn, pnpm and bun install from npm. Deno installs from [JSR](https://jsr.io/@zap-studio), where every package is published in parallel under the same name and version.
 
-The two tooling packages are dev dependencies, since they only run at lint or format time:
-
-```bash
-# npm
-npm install --save-dev @zap-studio/oxlint oxlint tsrs
-# pnpm
-pnpm add -D @zap-studio/oxlint oxlint tsrs
-```
-
 ## Peer Dependencies
 
 A peer dependency is a package you install yourself, so you control its version. Most packages have none.
@@ -38,8 +29,6 @@ A peer dependency is a package you install yourself, so you control its version.
 | -------------------------------------------------- | ---------------------------------------------- | -------------------- |
 | `env`, `logger`                                    | `@opentelemetry/api`                           | —                    |
 | `fetch`, `permit`, `retry`, `webhooks`             | `@opentelemetry/api`                           | `@zap-studio/logger` |
-| `oxfmt`                                            | `oxfmt`                                        | —                    |
-| `oxlint`                                           | `oxlint`                                       | `tsrs`, and the ESLint plugin of some presets ([which ones](oxlint/getting-started.md#installation)) |
 | `react-hooks`                                      | `react`                                        | —                    |
 | `cache`, `monads`, `store`, `validation`, `webmcp` | —                                              | —                    |
 
