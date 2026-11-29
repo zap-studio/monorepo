@@ -14,5 +14,5 @@ export const jestDomRules: RuleMap = {
   "prefer-to-have-value": "error",
 
   // not yet in upstream's own recommended config (planned for their next major)
-  "prefer-pressed": "warn",
+  "prefer-pressed": "error",
 };

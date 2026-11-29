@@ -52,8 +52,13 @@ export const baseOptions: NonNullable<OxlintConfig["options"]> = {
   typeCheck: true,
 };
 
+export const baseCategories: NonNullable<OxlintConfig["categories"]> = {
+  correctness: "error",
+};
+
 const base: OxlintConfig = defineConfig({
   plugins: basePlugins,
+  categories: baseCategories,
   jsPlugins: baseJsPlugins,
   rules: baseRules,
   options: baseOptions,
