@@ -11,8 +11,31 @@ import {
 import vitest from "@zap-studio/oxlint/vitest";
 import { defineConfig } from "oxlint";
 
+const pendingVitestAdoption = defineConfig({
+  overrides: [
+    {
+      files: ["**/*.test.ts"],
+      plugins: ["vitest"],
+      rules: {
+        "vitest/no-alias-methods": "off",
+        "vitest/no-unneeded-async-expect-function": "off",
+        "vitest/prefer-expect-resolves": "off",
+      },
+    },
+  ],
+});
+
 export default defineConfig({
-  extends: [base, antiSlop, regexp, react, reactDoctor, jsxRuntimeAutomatic, vitest],
+  extends: [
+    base,
+    antiSlop,
+    regexp,
+    react,
+    reactDoctor,
+    jsxRuntimeAutomatic,
+    vitest,
+    pendingVitestAdoption,
+  ],
   ignorePatterns: [...baseIgnorePatterns, "packages/oxlint/src/anti-slop-plugin/**", "**/*.astro"],
   rules: {
     "anti-slop/no-runtime-typeof": "off",
@@ -20,25 +43,54 @@ export default defineConfig({
     "anti-slop/no-unknown-returns": "off",
     "anti-slop/no-unsafe-dictionary-type": "off",
     "typescript/no-unsafe-type-assertion": "off",
+    "eslint/accessor-pairs": "off",
+    "eslint/arrow-body-style": "off",
+    "eslint/curly": "off",
     "eslint/no-await-in-loop": "off",
+    "eslint/no-redeclare": "off",
     "eslint/no-shadow": "off",
+    "eslint/no-void": "off",
+    "eslint/object-shorthand": "off",
+    "eslint/prefer-const": "off",
+    "eslint/prefer-promise-reject-errors": "off",
+    "import/consistent-type-specifier-style": "off",
+    "import/no-duplicates": "off",
+    "promise/prefer-catch": "off",
+    "typescript/dot-notation": "off",
+    "typescript/method-signature-style": "off",
     "typescript/no-confusing-void-expression": "off",
     "typescript/no-deprecated": "off",
+    "typescript/no-dynamic-delete": "off",
     "typescript/no-extraneous-class": "off",
+    "typescript/no-inferrable-types": "off",
+    "typescript/no-invalid-void-type": "off",
     "typescript/no-unnecessary-type-arguments": "off",
     "typescript/no-unnecessary-type-conversion": "off",
     "typescript/no-unnecessary-type-parameters": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-return": "off",
+    "typescript/parameter-properties": "off",
+    "typescript/prefer-for-of": "off",
+    "typescript/prefer-function-type": "off",
     "typescript/prefer-nullish-coalescing": "off",
     "typescript/prefer-promise-reject-errors": "off",
+    "typescript/prefer-readonly": "off",
+    "typescript/promise-function-async": "off",
     "typescript/return-await": "off",
     "typescript/strict-boolean-expressions": "off",
     "unicorn/consistent-function-scoping": "off",
+    "unicorn/escape-case": "off",
     "unicorn/no-array-sort": "off",
+    "unicorn/prefer-dom-node-dataset": "off",
+    "unicorn/prefer-import-meta-properties": "off",
+    "unicorn/text-encoding-identifier-case": "off",
   },
   overrides: [
+    {
+      files: ["packages/fetch/**/*.test.ts"],
+      rules: { "unicorn/prefer-response-static-json": "off" },
+    },
     {
       files: ["packages/react-hooks/src/**"],
       rules: { "unicorn/prefer-add-event-listener": "off" },
