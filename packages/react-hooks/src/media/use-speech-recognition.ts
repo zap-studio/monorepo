@@ -79,8 +79,8 @@ export const useSpeechRecognition = (
     }
     recognition.onresult = (event) => {
       let combined = "";
-      for (let index = 0; index < event.results.length; index += 1) {
-        combined += event.results[index]?.[0]?.transcript ?? "";
+      for (const result of Array.from(event.results)) {
+        combined += result[0]?.transcript ?? "";
       }
       setTranscript(combined);
     };

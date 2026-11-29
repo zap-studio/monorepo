@@ -11,7 +11,8 @@ const subscribe = () => () => {};
 
 const detectEngine = (): BrowserEngine => {
   // SAFETY: userAgentData (User-Agent Client Hints) is not declared on Navigator. Only its presence identifies Blink here, not what is inside it.
-  if ((navigator as NavigatorWithUserAgentData).userAgentData) {
+  const { userAgentData } = navigator as NavigatorWithUserAgentData;
+  if (userAgentData !== undefined && userAgentData !== null) {
     return "blink";
   }
   // Blink is ruled out above, so -moz- support left standing means Firefox.

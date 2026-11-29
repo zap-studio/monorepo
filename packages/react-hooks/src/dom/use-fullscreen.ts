@@ -12,8 +12,10 @@ export interface UseFullscreenResult<T extends Element> {
   toggle: () => Promise<void>;
 }
 
+const isTrue = (value: boolean | undefined): boolean => value === true;
+
 const isSupported = (): boolean =>
-  typeof document !== "undefined" && Boolean(document.fullscreenEnabled);
+  typeof document !== "undefined" && isTrue(document.fullscreenEnabled);
 
 /**
  * Wraps the Fullscreen API for a single element. Attach `ref` to the

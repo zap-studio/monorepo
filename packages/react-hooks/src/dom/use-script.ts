@@ -96,7 +96,7 @@ export const useScript = (src: string, options?: UseScriptOptions): UseScriptRes
 
     return () => {
       entry.refCount -= 1;
-      if (entry.refCount <= 0 && removeOnUnmount) {
+      if (entry.refCount <= 0 && removeOnUnmount === true) {
         entry.script.remove();
         registry.delete(src);
       }

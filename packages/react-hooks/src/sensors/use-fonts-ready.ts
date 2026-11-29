@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 import { useIsClient } from "./use-is-client.ts";
 
+const isPresent = (value: FontFaceSet | undefined): boolean => value !== undefined;
+
 /**
  * `true` once `document.fonts.ready` resolves, meaning custom web fonts
  * have finished loading. Starts as `false` (also the safe default for
@@ -17,7 +19,7 @@ import { useIsClient } from "./use-is-client.ts";
  */
 export const useFontsReady = (): boolean => {
   const isClient = useIsClient();
-  const supported = isClient && typeof document !== "undefined" && !!document.fonts;
+  const supported = isClient && typeof document !== "undefined" && isPresent(document.fonts);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {

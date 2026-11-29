@@ -59,7 +59,7 @@ export const useSearchParams = (): [URLSearchParams, SetSearchParams] => {
       const resolvedInit = isUpdaterFunction(next) ? next(searchParams) : next;
       const nextParams = new URLSearchParams(resolvedInit);
       const url = buildUrl(nextParams);
-      if (options?.replace) {
+      if (options?.replace === true) {
         history.replaceState(history.state, "", url);
       } else {
         history.pushState(history.state, "", url);

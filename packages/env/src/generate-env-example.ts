@@ -87,7 +87,8 @@ export const generateEnvironmentExample = (
   options: EnvironmentSchema & { readonly extends?: readonly EnvironmentSchema[] },
 ): string => {
   const merged = mergeEnvironmentSchemas([...(options.extends ?? []), options]);
-  const entries = [...merged.entries()].sort((a, b) => keyCollator.compare(a[0], b[0]));
+  const entries = [...merged.entries()];
+  entries.sort((a, b) => keyCollator.compare(a[0], b[0]));
 
   if (entries.length === 0) {
     return "";

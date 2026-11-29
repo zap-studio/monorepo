@@ -18,7 +18,7 @@ export const useToggle = (initialValue = false): UseToggleResult => {
   const [value, setValue] = useState(initialValue);
 
   const toggle = useCallback((next?: boolean): void => {
-    setValue((prev) => (next === undefined ? !prev : next));
+    setValue((prev) => next ?? !prev);
   }, []);
 
   return [value, toggle];

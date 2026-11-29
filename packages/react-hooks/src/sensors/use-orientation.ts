@@ -9,8 +9,11 @@ export interface Orientation {
 const FALLBACK_ORIENTATION: Orientation = { angle: 0 };
 
 const readOrientation = (): Orientation => {
-  const info = screen.orientation;
-  return info ? { angle: info.angle, type: info.type } : FALLBACK_ORIENTATION;
+  const info: ScreenOrientation | undefined = screen.orientation;
+  if (info === undefined) {
+    return FALLBACK_ORIENTATION;
+  }
+  return { angle: info.angle, type: info.type };
 };
 
 const orientationsEqual = (a: Orientation, b: Orientation): boolean =>

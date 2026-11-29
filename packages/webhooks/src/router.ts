@@ -80,7 +80,6 @@ const runBeforeHooks = async (ctx: WebhookContext, hooks?: BeforeHook[]): Promis
   }
 
   for (const hook of hooks) {
-    // oxlint-disable-next-line react-doctor/async-await-in-loop -- false positive: before-hooks must run in the order they were added, because a later hook can depend on an earlier one. A throw must also stop the hooks that are left. Promise.all would run them at the same time and lose both rules.
     await hook(ctx);
   }
 };
@@ -96,7 +95,6 @@ const runAfterHooks = async (
   }
 
   for (const hook of hooks) {
-    // oxlint-disable-next-line react-doctor/async-await-in-loop -- false positive: same rules as runBeforeHooks above. After-hooks must run in the order they were added, and a throw must stop the hooks that are left.
     await hook(ctx, response);
   }
 };

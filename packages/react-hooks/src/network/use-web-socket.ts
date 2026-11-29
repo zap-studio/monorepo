@@ -25,12 +25,14 @@ export interface UseWebSocketResult {
  * ```
  */
 export const useWebSocket = (url: string | undefined): UseWebSocketResult => {
-  const [status, setStatus] = useState<WebSocketStatus>(url ? "connecting" : "closed");
+  const [status, setStatus] = useState<WebSocketStatus>(
+    url === undefined || url === "" ? "closed" : "connecting",
+  );
   const [lastMessage, setLastMessage] = useState<MessageEvent | undefined>(undefined);
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    if (!url) {
+    if (url === undefined || url === "") {
       // oxlint-disable-next-line react/set-state-in-effect -- we need this when `url` changes from a value to `undefined` after mount. It closes a socket that was open. On mount with no `url`, this call does nothing, because the state is already "closed".
       setStatus("closed");
       return undefined;

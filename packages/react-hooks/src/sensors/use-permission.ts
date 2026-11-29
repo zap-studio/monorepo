@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 import { useIsClient } from "./use-is-client.ts";
 
+const isPresent = (value: Permissions | undefined): boolean => value !== undefined;
+
 /**
  * Gives you the state of a browser permission (`"granted"`, `"denied"`, or
  * `"prompt"`) using `navigator.permissions.query({ name })`. It updates
@@ -16,7 +18,8 @@ import { useIsClient } from "./use-is-client.ts";
  */
 export const usePermission = (name: PermissionName): PermissionState | undefined => {
   const isClient = useIsClient();
-  const supported = isClient && typeof navigator !== "undefined" && !!navigator.permissions;
+  const supported =
+    isClient && typeof navigator !== "undefined" && isPresent(navigator.permissions);
 
   const [state, setState] = useState<PermissionState | undefined>(undefined);
   const [status, setStatus] = useState<PermissionStatus | undefined>(undefined);
