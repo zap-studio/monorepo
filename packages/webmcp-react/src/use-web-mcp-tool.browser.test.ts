@@ -1,5 +1,6 @@
 import type { ModelContext, RegisteredTool, WebMCPDocument } from "@zap-studio/webmcp";
 
+import { useLayoutEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
@@ -121,6 +122,36 @@ describe("useWebMCPTool (supported)", () => {
     });
   });
 
+  it("never renders the new deps with the previous registration's error", async () => {
+    vi.mocked(testDocument.modelContext?.registerTool)?.mockRejectedValueOnce(new Error("boom"));
+    const errors: (string | null)[] = [];
+    const initialProps = { id: "a" };
+    const { result, rerender } = await renderHook(
+      ({ id }: { id: string } = initialProps) => {
+        const state = useWebMCPTool(
+          { name: "posts_pin", description: "Pin a post by ID", execute: async () => ({ id }) },
+          [id],
+        );
+        const committed = `${id}:${state.error?.message ?? "none"}`;
+        useLayoutEffect(() => {
+          errors.push(committed);
+        });
+        return state;
+      },
+      { initialProps },
+    );
+
+    await vi.waitFor(() => {
+      expect(result.current.error?.message).toBe("boom");
+    });
+
+    errors.length = 0;
+    await rerender({ id: "b" });
+
+    expect(errors).not.toContain("b:boom");
+    expect(result.current.error).toBeNull();
+  });
+
   it("does not re-register when deps stay the same across renders", async () => {
     const { rerender } = await renderHook(() =>
       useWebMCPTool(
@@ -140,6 +171,25 @@ describe("useWebMCPTool (supported)", () => {
     await rerender();
 
     expect(testDocument.modelContext?.registerTool).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps rendering when deps hold an object created during render", async () => {
+    const { result, rerender } = await renderHook(() => {
+      const tool = {
+        name: "posts_share",
+        description: "Share a post by ID",
+        execute: async () => ({ shared: true }),
+      };
+      return useWebMCPTool(tool, [tool]);
+    });
+
+    await vi.waitFor(() => {
+      expect(testDocument.modelContext?.registerTool).toHaveBeenCalled();
+    });
+    await rerender();
+    await rerender();
+
+    expect(result.current.error).toBeNull();
   });
 
   it("wraps a non-Error rejection from registerTool in an Error", async () => {
