@@ -11,6 +11,7 @@
     "tooling/tsdown/tsdown.config.ts",
     ".github/scripts/publish-jsr.ts",
     "packages/oxlint/scripts/verify-presets.ts",
-    "packages/oxlint/tsdown.config.ts"
+    "packages/oxlint/tsdown.config.ts",
+    "tooling/skills/bundle-references.ts"
   ]
 }

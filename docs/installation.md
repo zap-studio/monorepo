@@ -76,3 +76,15 @@ Every package ships standard ESM with its own type declarations. There is no Com
 
 - [Runtimes](runtimes.md) — Minimum Node, Bun, Deno, Workers and browser versions, per package.
 - [Getting Started](getting-started.md) — Make your first typed call in five minutes.
+
+## Agent Skills
+
+Every package ships an agent skill: a `skills/zap-studio-<package>/SKILL.md` file with the package's API at a glance, its pitfalls, and this documentation bundled as reference pages. Coding agents such as Claude Code read it to use the package correctly.
+
+pnpm 12 and later links the skills of installed packages into your project once you approve them:
+
+```bash
+pnpm approve
+```
+
+Other package managers install the files too; point your agent at `node_modules/@zap-studio/<package>/skills/`.
