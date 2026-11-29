@@ -67,7 +67,9 @@ export const useFullscreen = <T extends Element = HTMLElement>(): UseFullscreenR
     };
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);
-    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
   }, []);
 
   return { enter, exit, isFullscreen, ref, supported, toggle };

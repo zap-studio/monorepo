@@ -38,9 +38,15 @@ export const useEventSource = (url: string | undefined): UseEventSourceResult =>
     sourceRef.current = source;
     setStatus("connecting");
 
-    const handleOpen = () => setStatus("open");
-    const handleMessage = (event: MessageEvent<string>) => setData(event.data);
-    const handleError = () => setStatus("closed");
+    const handleOpen = () => {
+      setStatus("open");
+    };
+    const handleMessage = (event: MessageEvent<string>) => {
+      setData(event.data);
+    };
+    const handleError = () => {
+      setStatus("closed");
+    };
 
     source.addEventListener("open", handleOpen);
     source.addEventListener("message", handleMessage);

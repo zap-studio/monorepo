@@ -34,8 +34,12 @@ export const useBeforeUnload = (
       return undefined;
     }
 
-    const listener = (event: BeforeUnloadEvent) => handlerRef.current(event);
+    const listener = (event: BeforeUnloadEvent) => {
+      handlerRef.current(event);
+    };
     window.addEventListener("beforeunload", listener);
-    return () => window.removeEventListener("beforeunload", listener);
+    return () => {
+      window.removeEventListener("beforeunload", listener);
+    };
   }, [enabled]);
 };

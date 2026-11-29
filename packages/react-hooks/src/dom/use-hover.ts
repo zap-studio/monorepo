@@ -41,8 +41,12 @@ export const useHover = <T extends HTMLElement = HTMLElement>(): UseHoverResult<
       return undefined;
     }
 
-    const handleEnter = () => setHovered(true);
-    const handleLeave = () => setHovered(false);
+    const handleEnter = () => {
+      setHovered(true);
+    };
+    const handleLeave = () => {
+      setHovered(false);
+    };
 
     element.addEventListener("mouseenter", handleEnter);
     element.addEventListener("mouseleave", handleLeave);

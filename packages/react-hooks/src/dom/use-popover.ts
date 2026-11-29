@@ -71,7 +71,9 @@ export const usePopover = <T extends HTMLElement = HTMLElement>(): UsePopoverRes
     };
 
     element.addEventListener("toggle", handleToggle);
-    return () => element.removeEventListener("toggle", handleToggle);
+    return () => {
+      element.removeEventListener("toggle", handleToggle);
+    };
   }, [element]);
 
   return { hide, isOpen, ref, show, supported, toggle };

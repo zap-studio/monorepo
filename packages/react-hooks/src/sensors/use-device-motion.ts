@@ -66,7 +66,9 @@ export const useDeviceMotion = (): UseDeviceMotionResult => {
     };
 
     window.addEventListener("devicemotion", handleMotion);
-    return () => window.removeEventListener("devicemotion", handleMotion);
+    return () => {
+      window.removeEventListener("devicemotion", handleMotion);
+    };
   }, []);
 
   return useMemo(

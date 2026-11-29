@@ -58,7 +58,9 @@ export const useResizeObserver = <
     });
 
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [element]);
 
   return { ref, size };

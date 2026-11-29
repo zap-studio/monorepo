@@ -35,7 +35,9 @@ export const useThrottledValue = <T>(value: T, delayMs: number): T => {
       lastUpdateRef.current = Date.now();
       setThrottled(value);
     }, delayMs - elapsed);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+    };
   }, [value, delayMs]);
 
   return throttled;

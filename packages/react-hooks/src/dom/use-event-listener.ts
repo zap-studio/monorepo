@@ -99,8 +99,10 @@ export const useEventListener = <E extends Event = Event>(
       return undefined;
     }
 
-    // SAFETY: we trust the type parameter `E` given by the caller. TypeScript cannot work out `E` from a runtime string like `type`, so we cast the native `Event` to `E`, the type the caller declared (or the default `Event`).
-    const listener = (event: Event) => handlerRef.current(event as E);
+    const listener = (event: Event) => {
+      // SAFETY: we trust the type parameter `E` given by the caller. TypeScript cannot work out `E` from a runtime string like `type`, so we cast the native `Event` to `E`, the type the caller declared (or the default `Event`).
+      handlerRef.current(event as E);
+    };
     const listenerOptions: AddEventListenerOptions = {
       capture,
       once,

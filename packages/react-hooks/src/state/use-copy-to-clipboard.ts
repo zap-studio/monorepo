@@ -53,7 +53,9 @@ export const useCopyToClipboard = (
       return undefined;
     }
     const id = setTimeout(setCopied, resetAfterMs, false);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+    };
   }, [copied, resetAfterMs]);
 
   return { copied, copy, error };

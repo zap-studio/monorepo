@@ -40,10 +40,18 @@ export const useWebSocket = (url: string | undefined): UseWebSocketResult => {
     socketRef.current = socket;
     setStatus("connecting");
 
-    const handleOpen = () => setStatus("open");
-    const handleClose = () => setStatus("closed");
-    const handleError = () => setStatus("closed");
-    const handleMessage = (event: MessageEvent) => setLastMessage(event);
+    const handleOpen = () => {
+      setStatus("open");
+    };
+    const handleClose = () => {
+      setStatus("closed");
+    };
+    const handleError = () => {
+      setStatus("closed");
+    };
+    const handleMessage = (event: MessageEvent) => {
+      setLastMessage(event);
+    };
 
     socket.addEventListener("open", handleOpen);
     socket.addEventListener("close", handleClose);

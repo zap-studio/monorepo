@@ -17,7 +17,9 @@ const getServerSnapshot = (): PopState => FALLBACK_POP_STATE;
 
 const subscribe = (onStoreChange: () => void) => {
   window.addEventListener("popstate", onStoreChange);
-  return () => window.removeEventListener("popstate", onStoreChange);
+  return () => {
+    window.removeEventListener("popstate", onStoreChange);
+  };
 };
 
 /**

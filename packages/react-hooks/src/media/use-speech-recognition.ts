@@ -86,8 +86,12 @@ export const useSpeechRecognition = (
       }
       setTranscript(combined);
     };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
+    recognition.onend = () => {
+      setListening(false);
+    };
+    recognition.onerror = () => {
+      setListening(false);
+    };
 
     recognition.start();
     recognitionRef.current = recognition;

@@ -134,6 +134,9 @@ export function createStore<S extends object, A extends Record<string, unknown>>
   return {
     get: () => snapshot(node.get()),
     getState: () => node.get(),
-    subscribe: (listener) => node.subscribe(() => listener(snapshot(node.peek()))),
+    subscribe: (listener) =>
+      node.subscribe(() => {
+        listener(snapshot(node.peek()));
+      }),
   };
 }

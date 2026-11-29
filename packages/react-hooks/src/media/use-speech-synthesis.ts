@@ -68,9 +68,15 @@ export const useSpeechSynthesis = (): UseSpeechSynthesisResult => {
     if (!utterance) {
       return undefined;
     }
-    const handleStart = () => setSpeaking(true);
-    const handleEnd = () => setSpeaking(false);
-    const handleError = () => setSpeaking(false);
+    const handleStart = () => {
+      setSpeaking(true);
+    };
+    const handleEnd = () => {
+      setSpeaking(false);
+    };
+    const handleError = () => {
+      setSpeaking(false);
+    };
 
     utterance.addEventListener("start", handleStart);
     utterance.addEventListener("end", handleEnd);

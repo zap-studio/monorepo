@@ -18,7 +18,9 @@ export const useDebouncedValue = <T>(value: T, delayMs: number): T => {
 
   useEffect(() => {
     const id = setTimeout(setDebounced, delayMs, value);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+    };
   }, [value, delayMs]);
 
   return debounced;

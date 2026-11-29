@@ -15,7 +15,9 @@ const getServerSnapshot = (): WindowSize => FALLBACK_SIZE;
 
 const subscribe = (onStoreChange: () => void) => {
   window.addEventListener("resize", onStoreChange);
-  return () => window.removeEventListener("resize", onStoreChange);
+  return () => {
+    window.removeEventListener("resize", onStoreChange);
+  };
 };
 
 /**

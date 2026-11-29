@@ -30,7 +30,9 @@ export const useDebounce = <Args extends unknown[]>(
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-      timeoutRef.current = setTimeout(() => callbackRef.current(...args), delayMs);
+      timeoutRef.current = setTimeout(() => {
+        callbackRef.current(...args);
+      }, delayMs);
     },
     [delayMs, timeoutRef],
   );

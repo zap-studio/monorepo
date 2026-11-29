@@ -22,7 +22,9 @@ export interface UseExperimentalWindowManagementResult {
 const subscribeIsExtended = (onStoreChange: () => void) => {
   const screen = getScreenEventTarget();
   screen.addEventListener("change", onStoreChange);
-  return () => screen.removeEventListener("change", onStoreChange);
+  return () => {
+    screen.removeEventListener("change", onStoreChange);
+  };
 };
 
 const getIsExtendedServerSnapshot = (): boolean => false;
@@ -88,8 +90,12 @@ export const useExperimentalWindowManagement = (): UseExperimentalWindowManageme
     if (!details) {
       return undefined;
     }
-    const handleScreensChange = () => setScreens([...details.screens]);
-    const handleCurrentScreenChange = () => setCurrentScreen(details.currentScreen);
+    const handleScreensChange = () => {
+      setScreens([...details.screens]);
+    };
+    const handleCurrentScreenChange = () => {
+      setCurrentScreen(details.currentScreen);
+    };
 
     details.addEventListener("screenschange", handleScreensChange);
     details.addEventListener("currentscreenchange", handleCurrentScreenChange);

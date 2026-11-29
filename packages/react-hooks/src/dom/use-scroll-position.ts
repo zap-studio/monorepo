@@ -15,7 +15,9 @@ const getServerSnapshot = (): ScrollPosition => FALLBACK_POSITION;
 
 const subscribe = (onStoreChange: () => void) => {
   window.addEventListener("scroll", onStoreChange);
-  return () => window.removeEventListener("scroll", onStoreChange);
+  return () => {
+    window.removeEventListener("scroll", onStoreChange);
+  };
 };
 
 /**

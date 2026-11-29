@@ -59,7 +59,9 @@ export const useFileDrop = <T extends HTMLElement = HTMLElement>(
       event.preventDefault();
       setIsOver(true);
     };
-    const handleDragLeave = () => setIsOver(false);
+    const handleDragLeave = () => {
+      setIsOver(false);
+    };
     const handleDrop = (event: DragEvent) => {
       event.preventDefault();
       setIsOver(false);

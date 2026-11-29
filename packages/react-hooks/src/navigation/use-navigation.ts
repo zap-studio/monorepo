@@ -45,7 +45,9 @@ const subscribe = (onStoreChange: () => void) => {
     return () => {};
   }
   nav.addEventListener("currententrychange", onStoreChange);
-  return () => nav.removeEventListener("currententrychange", onStoreChange);
+  return () => {
+    nav.removeEventListener("currententrychange", onStoreChange);
+  };
 };
 
 /**

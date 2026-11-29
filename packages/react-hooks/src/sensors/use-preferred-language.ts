@@ -15,7 +15,9 @@ const getServerSnapshot = (): PreferredLanguage => FALLBACK_LANGUAGE;
 
 const subscribe = (onStoreChange: () => void) => {
   window.addEventListener("languagechange", onStoreChange);
-  return () => window.removeEventListener("languagechange", onStoreChange);
+  return () => {
+    window.removeEventListener("languagechange", onStoreChange);
+  };
 };
 
 /**

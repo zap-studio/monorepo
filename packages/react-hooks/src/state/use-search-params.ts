@@ -45,9 +45,13 @@ export const useSearchParams = (): [URLSearchParams, SetSearchParams] => {
   );
 
   useEffect(() => {
-    const handlePopState = () => setSearchParamsState(readSearchParams());
+    const handlePopState = () => {
+      setSearchParamsState(readSearchParams());
+    };
     window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
   }, []);
 
   const setSearchParams = useCallback<SetSearchParams>(
