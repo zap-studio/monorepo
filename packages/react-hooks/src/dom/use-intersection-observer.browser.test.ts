@@ -75,22 +75,18 @@ describe("useIntersectionObserver", () => {
     vi.unstubAllGlobals();
   });
 
-  it("does not observe when no element is attached to the ref", () => {
+  it("does not observe when no element is attached to the ref", async () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
 
-    expect(async () => {
-      await renderHook(() => useIntersectionObserver());
-    }).not.toThrow();
+    await expect(renderHook(() => useIntersectionObserver())).resolves.not.toThrow();
     expect(FakeIntersectionObserver.instances).toHaveLength(0);
     vi.unstubAllGlobals();
   });
 
-  it("does not observe when IntersectionObserver is unsupported", () => {
+  it("does not observe when IntersectionObserver is unsupported", async () => {
     vi.stubGlobal("IntersectionObserver", undefined);
 
-    expect(async () => {
-      await renderObservedDiv();
-    }).not.toThrow();
+    await expect(renderObservedDiv()).resolves.not.toThrow();
     vi.unstubAllGlobals();
   });
 

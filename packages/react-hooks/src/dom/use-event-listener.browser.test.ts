@@ -32,12 +32,12 @@ describe("useEventListener", () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it("does nothing when target is null/undefined", () => {
-    expect(async () => {
-      await renderHook(() => {
+  it("does nothing when target is null/undefined", async () => {
+    await expect(
+      renderHook(() => {
         useEventListener(undefined, "click", () => {});
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
   });
 
   it("calls the latest handler without re-subscribing", async () => {
@@ -75,9 +75,7 @@ describe("useEventListener", () => {
       useEventListener(undefined, "click", () => {});
     });
 
-    expect(async () => {
-      await unmount();
-    }).not.toThrow();
+    await expect(unmount()).resolves.not.toThrow();
   });
 
   it("re-subscribes when type changes", async () => {

@@ -184,11 +184,11 @@ describe("useSpeechRecognition", () => {
   it("start() no-ops when unsupported", async () => {
     const { result } = await renderHook(() => useSpeechRecognition());
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.start();
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
     expect(result.current.listening).toBe(false);
   });
 
@@ -211,11 +211,11 @@ describe("useSpeechRecognition", () => {
     installMockSpeechRecognition();
     const { result } = await renderHook(() => useSpeechRecognition());
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.stop();
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
   });
 
   it("aborts an active recognizer on unmount", async () => {

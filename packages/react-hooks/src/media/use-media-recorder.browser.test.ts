@@ -237,13 +237,13 @@ describe("useMediaRecorder", () => {
   it("does not throw when stop()/pause()/resume() are called while unsupported", async () => {
     const { result } = await renderHook(() => useMediaRecorder(fakeStream));
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.stop();
         result.current.pause();
         result.current.resume();
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
   });
 
   it("stops an active recorder on unmount", async () => {

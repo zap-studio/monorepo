@@ -118,11 +118,11 @@ describe("useSpeechSynthesis", () => {
   it("speak() no-ops when unsupported", async () => {
     const { result } = await renderHook(() => useSpeechSynthesis());
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.speak("hello");
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
     expect(result.current.speaking).toBe(false);
   });
 
@@ -146,11 +146,11 @@ describe("useSpeechSynthesis", () => {
   it("cancel() no-ops when unsupported", async () => {
     const { result } = await renderHook(() => useSpeechSynthesis());
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.cancel();
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
   });
 
   it("cancels any in-progress speech on unmount", async () => {

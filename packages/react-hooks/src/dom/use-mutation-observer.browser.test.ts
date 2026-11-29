@@ -72,18 +72,14 @@ describe("useMutationObserver", () => {
     expect(first).not.toHaveBeenCalled();
   });
 
-  it("does not observe when no element is attached to the ref", () => {
-    expect(async () => {
-      await renderHook(() => useMutationObserver(() => {}));
-    }).not.toThrow();
+  it("does not observe when no element is attached to the ref", async () => {
+    await expect(renderHook(() => useMutationObserver(() => {}))).resolves.not.toThrow();
   });
 
-  it("does not observe when MutationObserver is unsupported", () => {
+  it("does not observe when MutationObserver is unsupported", async () => {
     vi.stubGlobal("MutationObserver", undefined);
 
-    expect(async () => {
-      await renderObservedDiv(() => {});
-    }).not.toThrow();
+    await expect(renderObservedDiv(() => {})).resolves.not.toThrow();
 
     vi.unstubAllGlobals();
   });

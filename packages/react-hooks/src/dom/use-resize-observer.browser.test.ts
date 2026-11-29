@@ -90,21 +90,17 @@ describe("useResizeObserver", () => {
     expect(div.current.size).toBeUndefined();
   });
 
-  it("does not observe when no element is attached to the ref", () => {
+  it("does not observe when no element is attached to the ref", async () => {
     vi.stubGlobal("ResizeObserver", FakeResizeObserver);
 
-    expect(async () => {
-      await renderHook(() => useResizeObserver());
-    }).not.toThrow();
+    await expect(renderHook(() => useResizeObserver())).resolves.not.toThrow();
     expect(FakeResizeObserver.instances).toHaveLength(0);
   });
 
-  it("does not observe when ResizeObserver is unsupported", () => {
+  it("does not observe when ResizeObserver is unsupported", async () => {
     vi.stubGlobal("ResizeObserver", undefined);
 
-    expect(async () => {
-      await renderObservedDiv();
-    }).not.toThrow();
+    await expect(renderObservedDiv()).resolves.not.toThrow();
   });
 
   it("disconnects the observer on unmount", async () => {

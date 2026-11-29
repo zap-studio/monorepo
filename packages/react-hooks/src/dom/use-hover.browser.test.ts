@@ -54,10 +54,8 @@ describe("useHover", () => {
     expect(hover.current.hovered).toBe(false);
   });
 
-  it("does not attach listeners when no element is attached to the ref", () => {
-    expect(async () => {
-      await renderHook(() => useHover());
-    }).not.toThrow();
+  it("does not attach listeners when no element is attached to the ref", async () => {
+    await expect(renderHook(() => useHover())).resolves.not.toThrow();
   });
 
   it("removes listeners on unmount", async () => {

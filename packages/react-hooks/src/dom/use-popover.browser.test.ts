@@ -95,13 +95,13 @@ describe("usePopover", () => {
   it("does not throw when calling show()/hide()/toggle() with no element attached", async () => {
     const { result } = await renderHook(() => usePopover());
 
-    expect(async () => {
-      await act(() => {
+    await expect(
+      act(() => {
         result.current.show();
         result.current.hide();
         result.current.toggle();
-      });
-    }).not.toThrow();
+      }),
+    ).resolves.not.toThrow();
   });
 
   it("removes the toggle listener on unmount", async () => {

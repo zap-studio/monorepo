@@ -75,9 +75,7 @@ describe("useDebounce", () => {
   it("does not throw on unmount when no call was ever made", async () => {
     const { unmount } = await renderHook(() => useDebounce(vi.fn(), 500));
 
-    expect(async () => {
-      await unmount();
-    }).not.toThrow();
+    await expect(unmount()).resolves.not.toThrow();
   });
 
   it("clears the pending timer on unmount", async () => {
