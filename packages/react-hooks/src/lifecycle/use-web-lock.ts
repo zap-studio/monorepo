@@ -54,7 +54,7 @@ export const useWebLock = (name: string, options?: LockOptions): UseWebLockResul
           optionsRef.current ?? {},
           async (lock) => {
             setStatus("holding");
-            return callback(lock);
+            return await callback(lock);
           },
         );
         setStatus("released");

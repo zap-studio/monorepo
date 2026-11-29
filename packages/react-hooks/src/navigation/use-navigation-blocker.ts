@@ -49,10 +49,11 @@ export const useNavigationBlocker = (
       return undefined;
     }
 
-    const waitForProceed = (): Promise<void> =>
-      new Promise((resolve) => {
+    const waitForProceed = async (): Promise<void> => {
+      await new Promise<void>((resolve) => {
         resolveRef.current = resolve;
       });
+    };
 
     const handleNavigate = (navigateEvent: NavigateEvent) => {
       if (

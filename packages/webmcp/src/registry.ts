@@ -62,7 +62,7 @@ export const createToolRegistry = (): ToolRegistry => {
       generation++;
       const ownGeneration = generation;
       const settled = await Promise.allSettled(
-        entries.map((entry) => registerTool(entry.tool, entry.options)),
+        entries.map(async (entry) => await registerTool(entry.tool, entry.options)),
       );
       const fulfilled = settled.filter(
         (result): result is PromiseFulfilledResult<() => void> => result.status === "fulfilled",

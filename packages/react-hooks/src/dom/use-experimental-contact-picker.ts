@@ -68,7 +68,7 @@ export const useExperimentalContactPicker = (): UseExperimentalContactPickerResu
 
   const getProperties = useCallback(async (): Promise<ContactProperty[] | undefined> => {
     const contacts = getContactsManager();
-    return contacts ? contacts.getProperties() : undefined;
+    return contacts ? await contacts.getProperties() : undefined;
   }, []);
 
   return useMemo(() => ({ getProperties, select, supported }), [getProperties, select, supported]);

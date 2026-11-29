@@ -28,7 +28,7 @@ const isSupported = (): boolean =>
 export const useScreenCapture = (options?: DisplayMediaStreamOptions): UseScreenCaptureResult =>
   useMediaCapture({
     args: options,
-    capture: (currentOptions) => navigator.mediaDevices.getDisplayMedia(currentOptions),
+    capture: async (currentOptions) => await navigator.mediaDevices.getDisplayMedia(currentOptions),
     onStarted: (media, stop) => {
       // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- the returned cleanup below IS invoked, by useMediaCapture's stop() (see _user-media.ts); the rule can't trace that indirection.
       media.addEventListener("inactive", stop);

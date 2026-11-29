@@ -38,7 +38,11 @@ describe("useAsync", () => {
   });
 
   it("wraps a non-Error rejection", async () => {
-    const { result } = await renderHook(() => useAsync(() => Promise.reject("boom")));
+    const { result } = await renderHook(() =>
+      useAsync(async () => {
+        throw "boom";
+      }),
+    );
 
     await vi.waitFor(() => {
       expect(result.current.loading).toBe(false);

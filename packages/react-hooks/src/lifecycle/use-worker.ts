@@ -42,8 +42,8 @@ export const useWorker = <TMessage = unknown, TResult = unknown>(
   }, []);
 
   const run = useCallback(
-    (message: TMessage): Promise<TResult> =>
-      new Promise((resolve, reject) => {
+    async (message: TMessage): Promise<TResult> =>
+      await new Promise((resolve, reject) => {
         if (!isSupported()) {
           reject(new Error("Web Workers are not supported by this browser."));
           return;

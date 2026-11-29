@@ -74,7 +74,9 @@ describe("useScreenCapture", () => {
   });
 
   it("wraps a non-Error rejection", async () => {
-    setGetDisplayMedia(() => Promise.reject("denied"));
+    setGetDisplayMedia(async () => {
+      throw "denied";
+    });
 
     const { result } = await renderHook(() => useScreenCapture());
 

@@ -35,7 +35,7 @@ export const useCredential = (): UseCredentialResult => {
 
   const get = useCallback(
     async (options?: CredentialRequestOptions): Promise<Credential | null | undefined> =>
-      isSupported() ? navigator.credentials.get(options) : undefined,
+      isSupported() ? await navigator.credentials.get(options) : undefined,
     [],
   );
 
@@ -47,7 +47,7 @@ export const useCredential = (): UseCredentialResult => {
 
   const create = useCallback(
     async (options?: CredentialCreationOptions): Promise<Credential | null | undefined> =>
-      isSupported() ? navigator.credentials.create(options) : undefined,
+      isSupported() ? await navigator.credentials.create(options) : undefined,
     [],
   );
 
