@@ -37,14 +37,18 @@ afterEach(() => {
 
 describe("useAnimationFrame", () => {
   it("schedules a frame on mount", async () => {
-    await renderHook(() => useAnimationFrame(vi.fn()));
+    await renderHook(() => {
+      useAnimationFrame(vi.fn());
+    });
 
     expect(rafCallbacks.size).toBe(1);
   });
 
   it("does not call the callback on the very first frame (no delta yet)", async () => {
     const callback = vi.fn<(deltaMs: number) => void>();
-    await renderHook(() => useAnimationFrame(callback));
+    await renderHook(() => {
+      useAnimationFrame(callback);
+    });
 
     await act(() => {
       flushFrame(16);
@@ -55,7 +59,9 @@ describe("useAnimationFrame", () => {
 
   it("calls the callback with the delta time on subsequent frames", async () => {
     const callback = vi.fn<(deltaMs: number) => void>();
-    await renderHook(() => useAnimationFrame(callback));
+    await renderHook(() => {
+      useAnimationFrame(callback);
+    });
 
     await act(() => {
       flushFrame(16);
@@ -68,7 +74,9 @@ describe("useAnimationFrame", () => {
   });
 
   it("does not schedule when enabled: false", async () => {
-    await renderHook(() => useAnimationFrame(vi.fn(), false));
+    await renderHook(() => {
+      useAnimationFrame(vi.fn(), false);
+    });
 
     expect(rafCallbacks.size).toBe(0);
   });
@@ -76,9 +84,14 @@ describe("useAnimationFrame", () => {
   it("always calls the latest callback", async () => {
     const firstCallback = vi.fn<(deltaMs: number) => void>();
     const secondCallback = vi.fn<(deltaMs: number) => void>();
-    const { rerender } = await renderHook(({ callback }) => useAnimationFrame(callback), {
-      initialProps: { callback: firstCallback },
-    });
+    const { rerender } = await renderHook(
+      ({ callback }) => {
+        useAnimationFrame(callback);
+      },
+      {
+        initialProps: { callback: firstCallback },
+      },
+    );
 
     await act(() => {
       flushFrame(16);
@@ -93,7 +106,9 @@ describe("useAnimationFrame", () => {
   });
 
   it("cancels the pending frame on unmount", async () => {
-    const { unmount } = await renderHook(() => useAnimationFrame(vi.fn()));
+    const { unmount } = await renderHook(() => {
+      useAnimationFrame(vi.fn());
+    });
 
     await unmount();
 

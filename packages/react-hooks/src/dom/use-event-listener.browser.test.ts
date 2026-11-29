@@ -9,7 +9,9 @@ import { useEventListener } from "./use-event-listener.ts";
 describe("useEventListener", () => {
   it("attaches to window by default target and calls the handler", async () => {
     const handler = vi.fn<(event: Event) => void>();
-    await renderHook(() => useEventListener(window, "click", handler));
+    await renderHook(() => {
+      useEventListener(window, "click", handler);
+    });
 
     window.dispatchEvent(new Event("click"));
 
@@ -32,7 +34,9 @@ describe("useEventListener", () => {
 
   it("does nothing when target is null/undefined", () => {
     expect(async () => {
-      await renderHook(() => useEventListener(undefined, "click", () => {}));
+      await renderHook(() => {
+        useEventListener(undefined, "click", () => {});
+      });
     }).not.toThrow();
   });
 
@@ -41,7 +45,9 @@ describe("useEventListener", () => {
     const second = vi.fn<() => void>();
 
     const { rerender } = await renderHook(
-      ({ handler }: { handler: () => void }) => useEventListener(window, "click", handler),
+      ({ handler }: { handler: () => void }) => {
+        useEventListener(window, "click", handler);
+      },
       { initialProps: { handler: first } },
     );
 
@@ -54,7 +60,9 @@ describe("useEventListener", () => {
 
   it("removes the listener on unmount", async () => {
     const handler = vi.fn<(event: Event) => void>();
-    const { unmount } = await renderHook(() => useEventListener(window, "click", handler));
+    const { unmount } = await renderHook(() => {
+      useEventListener(window, "click", handler);
+    });
 
     await unmount();
     window.dispatchEvent(new Event("click"));
@@ -63,15 +71,21 @@ describe("useEventListener", () => {
   });
 
   it("unmounts cleanly when nothing was ever attached", async () => {
-    const { unmount } = await renderHook(() => useEventListener(undefined, "click", () => {}));
+    const { unmount } = await renderHook(() => {
+      useEventListener(undefined, "click", () => {});
+    });
 
-    expect(async () => await unmount()).not.toThrow();
+    expect(async () => {
+      await unmount();
+    }).not.toThrow();
   });
 
   it("re-subscribes when type changes", async () => {
     const handler = vi.fn<(event: Event) => void>();
     const { rerender } = await renderHook(
-      ({ type }: { type: string }) => useEventListener(window, type, handler),
+      ({ type }: { type: string }) => {
+        useEventListener(window, type, handler);
+      },
       { initialProps: { type: "click" } },
     );
 
@@ -87,7 +101,9 @@ describe("useEventListener", () => {
     const element = document.createElement("div");
     const ref: RefObject<HTMLDivElement | null> = { current: null };
 
-    const { rerender } = await renderHook(() => useEventListener(ref, "click", handler));
+    const { rerender } = await renderHook(() => {
+      useEventListener(ref, "click", handler);
+    });
 
     element.dispatchEvent(new Event("click"));
     expect(handler).not.toHaveBeenCalled();
@@ -105,7 +121,9 @@ describe("useEventListener", () => {
     const second = document.createElement("div");
     const ref: RefObject<HTMLDivElement | null> = { current: first };
 
-    const { rerender } = await renderHook(() => useEventListener(ref, "click", handler));
+    const { rerender } = await renderHook(() => {
+      useEventListener(ref, "click", handler);
+    });
 
     ref.current = second;
     await rerender();
@@ -122,7 +140,9 @@ describe("useEventListener", () => {
     const element = document.createElement("div");
     const ref: RefObject<HTMLDivElement | null> = { current: element };
 
-    const { rerender } = await renderHook(() => useEventListener(ref, "click", handler));
+    const { rerender } = await renderHook(() => {
+      useEventListener(ref, "click", handler);
+    });
 
     ref.current = null;
     await rerender();
@@ -133,9 +153,9 @@ describe("useEventListener", () => {
 
   it("does not re-subscribe for an options object re-created on every render", async () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
-    const { rerender } = await renderHook(() =>
-      useEventListener(window, "click", () => {}, { capture: true, passive: true }),
-    );
+    const { rerender } = await renderHook(() => {
+      useEventListener(window, "click", () => {}, { capture: true, passive: true });
+    });
 
     const initialCalls = addEventListener.mock.calls.length;
     await rerender();
@@ -149,7 +169,9 @@ describe("useEventListener", () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
 
     const { rerender } = await renderHook(
-      ({ capture }: { capture: boolean }) => useEventListener(window, "click", handler, capture),
+      ({ capture }: { capture: boolean }) => {
+        useEventListener(window, "click", handler, capture);
+      },
       { initialProps: { capture: false } },
     );
 
@@ -166,7 +188,9 @@ describe("useEventListener", () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
 
     const { rerender } = await renderHook(
-      ({ once }: { once: boolean }) => useEventListener(window, "click", () => {}, { once }),
+      ({ once }: { once: boolean }) => {
+        useEventListener(window, "click", () => {}, { once });
+      },
       { initialProps: { once: false } },
     );
 
@@ -178,7 +202,9 @@ describe("useEventListener", () => {
 
   it("only calls the handler once with the once option", async () => {
     const handler = vi.fn<(event: Event) => void>();
-    await renderHook(() => useEventListener(window, "click", handler, { once: true }));
+    await renderHook(() => {
+      useEventListener(window, "click", handler, { once: true });
+    });
 
     window.dispatchEvent(new Event("click"));
     window.dispatchEvent(new Event("click"));
@@ -190,8 +216,9 @@ describe("useEventListener", () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
 
     const { rerender } = await renderHook(
-      ({ passive }: { passive: boolean }) =>
-        useEventListener(window, "click", () => {}, { passive }),
+      ({ passive }: { passive: boolean }) => {
+        useEventListener(window, "click", () => {}, { passive });
+      },
       { initialProps: { passive: true } },
     );
 
@@ -207,8 +234,9 @@ describe("useEventListener", () => {
     const second = new AbortController();
 
     const { rerender } = await renderHook(
-      ({ signal }: { signal: AbortSignal }) =>
-        useEventListener(window, "click", handler, { signal }),
+      ({ signal }: { signal: AbortSignal }) => {
+        useEventListener(window, "click", handler, { signal });
+      },
       { initialProps: { signal: first.signal } },
     );
 

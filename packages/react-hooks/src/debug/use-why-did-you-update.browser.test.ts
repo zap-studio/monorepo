@@ -19,7 +19,9 @@ describe("useWhyDidYouUpdate", () => {
     const spy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     await renderHook(
-      ({ props }: { props: Record<string, unknown> }) => useWhyDidYouUpdate("X", props),
+      ({ props }: { props: Record<string, unknown> }) => {
+        useWhyDidYouUpdate("X", props);
+      },
       {
         initialProps: { props: { value: 1 } },
       },
@@ -32,7 +34,9 @@ describe("useWhyDidYouUpdate", () => {
     const spy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     const { rerender } = await renderHook(
-      ({ props }: { props: Record<string, unknown> }) => useWhyDidYouUpdate("X", props),
+      ({ props }: { props: Record<string, unknown> }) => {
+        useWhyDidYouUpdate("X", props);
+      },
       { initialProps: { props: { value: 1 } } },
     );
 
@@ -46,7 +50,9 @@ describe("useWhyDidYouUpdate", () => {
 
     const initialProps: TestProps = { a: 1 };
     const { rerender } = await renderHook(
-      ({ props }: { props: TestProps }) => useWhyDidYouUpdate("X", props),
+      ({ props }: { props: TestProps }) => {
+        useWhyDidYouUpdate("X", props);
+      },
       { initialProps: { props: initialProps } },
     );
 
@@ -62,7 +68,9 @@ describe("useWhyDidYouUpdate", () => {
     const spy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     const { rerender } = await renderHook(
-      ({ props }: { props: Record<string, unknown> }) => useWhyDidYouUpdate("X", props),
+      ({ props }: { props: Record<string, unknown> }) => {
+        useWhyDidYouUpdate("X", props);
+      },
       { initialProps: { props: { value: 1 } } },
     );
 

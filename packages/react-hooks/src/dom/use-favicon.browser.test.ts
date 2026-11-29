@@ -16,7 +16,9 @@ afterEach(() => {
 
 describe("useFavicon", () => {
   it('creates a <link rel="icon"> when none exists', async () => {
-    await renderHook(() => useFavicon("/favicon.svg"));
+    await renderHook(() => {
+      useFavicon("/favicon.svg");
+    });
 
     // oxlint-disable-next-line testing-library/no-node-access -- same reason as the afterEach above: a <link rel="icon"> has no ARIA role.
     const link = document.querySelector<HTMLLinkElement>(FAVICON_SELECTOR);
@@ -29,7 +31,9 @@ describe("useFavicon", () => {
     existing.href = ORIGINAL_FAVICON;
     document.head.append(existing);
 
-    await renderHook(() => useFavicon(UPDATED_FAVICON));
+    await renderHook(() => {
+      useFavicon(UPDATED_FAVICON);
+    });
 
     // oxlint-disable-next-line testing-library/no-node-access -- same reason as the afterEach above: a <link rel="icon"> has no ARIA role.
     expect(document.querySelectorAll(FAVICON_SELECTOR)).toHaveLength(1);
@@ -37,9 +41,14 @@ describe("useFavicon", () => {
   });
 
   it("updates the href when it changes", async () => {
-    const { rerender } = await renderHook(({ href }: { href: string }) => useFavicon(href), {
-      initialProps: { href: "/a.svg" },
-    });
+    const { rerender } = await renderHook(
+      ({ href }: { href: string }) => {
+        useFavicon(href);
+      },
+      {
+        initialProps: { href: "/a.svg" },
+      },
+    );
 
     await rerender({ href: "/b.svg" });
 
@@ -54,7 +63,9 @@ describe("useFavicon", () => {
     existing.href = ORIGINAL_FAVICON;
     document.head.append(existing);
 
-    const { unmount } = await renderHook(() => useFavicon(UPDATED_FAVICON));
+    const { unmount } = await renderHook(() => {
+      useFavicon(UPDATED_FAVICON);
+    });
     await unmount();
 
     expect(existing.href).toContain(ORIGINAL_FAVICON);

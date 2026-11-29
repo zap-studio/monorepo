@@ -41,7 +41,9 @@ describe("useMutationObserver", () => {
 
     div.element?.setAttribute("data-test", "1");
 
-    await vi.waitFor(() => expect(callback).toHaveBeenCalled());
+    await vi.waitFor(() => {
+      expect(callback).toHaveBeenCalled();
+    });
     const [mutations] = callback.mock.calls[0] ?? [];
     expect(mutations?.[0]?.attributeName).toBe("data-test");
   });
@@ -64,7 +66,9 @@ describe("useMutationObserver", () => {
     await rerender(createElement(TestComponent, { callback: second }));
     box.current?.setAttribute("data-test", "1");
 
-    await vi.waitFor(() => expect(second).toHaveBeenCalled());
+    await vi.waitFor(() => {
+      expect(second).toHaveBeenCalled();
+    });
     expect(first).not.toHaveBeenCalled();
   });
 
@@ -117,7 +121,9 @@ describe("useMutationObserver ref and option tracking", () => {
     await rerender(createElement(TestComponent, { show: true }));
     captured.element?.setAttribute("data-late", "1");
 
-    await vi.waitFor(() => expect(callback).toHaveBeenCalled());
+    await vi.waitFor(() => {
+      expect(callback).toHaveBeenCalled();
+    });
   });
 
   it("does not re-observe for an options object re-created every render", async () => {

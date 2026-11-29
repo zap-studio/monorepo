@@ -9,13 +9,17 @@ afterEach(() => {
 
 describe("useLockBodyScroll", () => {
   it("sets body overflow to hidden by default", async () => {
-    await renderHook(() => useLockBodyScroll());
+    await renderHook(() => {
+      useLockBodyScroll();
+    });
 
     expect(document.body.style.overflow).toBe("hidden");
   });
 
   it("does nothing when locked is false", async () => {
-    await renderHook(() => useLockBodyScroll(false));
+    await renderHook(() => {
+      useLockBodyScroll(false);
+    });
 
     expect(document.body.style.overflow).toBe("");
   });
@@ -24,7 +28,9 @@ describe("useLockBodyScroll", () => {
     document.body.style.overflow = "scroll";
 
     const { rerender } = await renderHook(
-      ({ locked }: { locked: boolean }) => useLockBodyScroll(locked),
+      ({ locked }: { locked: boolean }) => {
+        useLockBodyScroll(locked);
+      },
       {
         initialProps: { locked: true },
       },
@@ -39,7 +45,9 @@ describe("useLockBodyScroll", () => {
   it("restores the previous overflow value on unmount", async () => {
     document.body.style.overflow = "auto";
 
-    const { unmount } = await renderHook(() => useLockBodyScroll());
+    const { unmount } = await renderHook(() => {
+      useLockBodyScroll();
+    });
     expect(document.body.style.overflow).toBe("hidden");
 
     await unmount();

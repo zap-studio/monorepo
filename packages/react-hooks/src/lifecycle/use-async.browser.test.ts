@@ -18,7 +18,9 @@ describe("useAsync", () => {
   it("resolves data and sets loading: false", async () => {
     const { result } = await renderHook(() => useAsync(() => Promise.resolve(42)));
 
-    await vi.waitFor(() => expect(result.current.loading).toBe(false));
+    await vi.waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
 
     expect(result.current.data).toBe(42);
     expect(result.current.error).toBeUndefined();
@@ -27,7 +29,9 @@ describe("useAsync", () => {
   it("sets error and loading: false when the promise rejects", async () => {
     const { result } = await renderHook(() => useAsync(() => Promise.reject(new Error("boom"))));
 
-    await vi.waitFor(() => expect(result.current.loading).toBe(false));
+    await vi.waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
 
     expect(result.current.error?.message).toBe("boom");
     expect(result.current.data).toBeUndefined();
@@ -36,7 +40,9 @@ describe("useAsync", () => {
   it("wraps a non-Error rejection", async () => {
     const { result } = await renderHook(() => useAsync(() => Promise.reject("boom")));
 
-    await vi.waitFor(() => expect(result.current.loading).toBe(false));
+    await vi.waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
 
     expect(result.current.error?.message).toBe("boom");
   });
@@ -50,10 +56,14 @@ describe("useAsync", () => {
       { initialProps: { value: 1 } },
     );
 
-    await vi.waitFor(() => expect(result.current.data).toBe(2));
+    await vi.waitFor(() => {
+      expect(result.current.data).toBe(2);
+    });
 
     await rerender({ value: 5 });
-    await vi.waitFor(() => expect(result.current.data).toBe(10));
+    await vi.waitFor(() => {
+      expect(result.current.data).toBe(10);
+    });
 
     expect(asyncFn).toHaveBeenCalledTimes(2);
   });
@@ -73,7 +83,9 @@ describe("useAsync", () => {
       { initialProps: { value: 1 } },
     );
 
-    await vi.waitFor(() => expect(result.current.loading).toBe(false));
+    await vi.waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
 
     await rerender({ value: 2 });
     expect(result.current.loading).toBe(true);
@@ -97,7 +109,9 @@ describe("useAsync", () => {
     );
 
     await rerender({ value: 2 });
-    await vi.waitFor(() => expect(result.current.data).toBe("second"));
+    await vi.waitFor(() => {
+      expect(result.current.data).toBe("second");
+    });
 
     await act(async () => {
       resolveFirst("first");

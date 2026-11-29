@@ -45,7 +45,9 @@ afterEach(() => {
 describe("useIdleCallback", () => {
   it("schedules via requestIdleCallback when supported", async () => {
     const mock = setIdleCallbackSupport(true);
-    await renderHook(() => useIdleCallback(vi.fn()));
+    await renderHook(() => {
+      useIdleCallback(vi.fn());
+    });
 
     expect(mock?.requestIdleCallback).toHaveBeenCalledTimes(1);
   });
@@ -53,7 +55,9 @@ describe("useIdleCallback", () => {
   it("calls the callback with the idle deadline", async () => {
     const mock = setIdleCallbackSupport(true);
     const callback = vi.fn<(deadline: IdleDeadline) => void>();
-    await renderHook(() => useIdleCallback(callback));
+    await renderHook(() => {
+      useIdleCallback(callback);
+    });
 
     const deadline = asTestDouble<IdleDeadline>({ didTimeout: false, timeRemaining: () => 42 });
     await act(() => {
@@ -66,7 +70,9 @@ describe("useIdleCallback", () => {
   it("falls back to setTimeout when requestIdleCallback is unsupported", async () => {
     setIdleCallbackSupport(false);
     const callback = vi.fn<(deadline: IdleDeadline) => void>();
-    await renderHook(() => useIdleCallback(callback));
+    await renderHook(() => {
+      useIdleCallback(callback);
+    });
 
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 10));
@@ -80,14 +86,18 @@ describe("useIdleCallback", () => {
 
   it("does not schedule when enabled: false", async () => {
     const mock = setIdleCallbackSupport(true);
-    await renderHook(() => useIdleCallback(vi.fn(), undefined, false));
+    await renderHook(() => {
+      useIdleCallback(vi.fn(), undefined, false);
+    });
 
     expect(mock?.requestIdleCallback).not.toHaveBeenCalled();
   });
 
   it("cancels the pending callback on unmount", async () => {
     setIdleCallbackSupport(true);
-    const { unmount } = await renderHook(() => useIdleCallback(vi.fn()));
+    const { unmount } = await renderHook(() => {
+      useIdleCallback(vi.fn());
+    });
 
     await unmount();
 
@@ -98,7 +108,9 @@ describe("useIdleCallback", () => {
 describe("useIdleCallback option stability", () => {
   it("does not re-request for an options object re-created every render", async () => {
     const idle = setIdleCallbackSupport(true);
-    const { rerender } = await renderHook(() => useIdleCallback(() => {}, { timeout: 500 }));
+    const { rerender } = await renderHook(() => {
+      useIdleCallback(() => {}, { timeout: 500 });
+    });
 
     expect(idle?.requestIdleCallback).toHaveBeenCalledTimes(1);
 
@@ -111,7 +123,9 @@ describe("useIdleCallback option stability", () => {
   it("re-requests when the timeout actually changes", async () => {
     const idle = setIdleCallbackSupport(true);
     const { rerender } = await renderHook(
-      ({ timeout }: { timeout: number }) => useIdleCallback(() => {}, { timeout }),
+      ({ timeout }: { timeout: number }) => {
+        useIdleCallback(() => {}, { timeout });
+      },
       { initialProps: { timeout: 500 } },
     );
 
