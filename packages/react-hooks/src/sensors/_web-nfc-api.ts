@@ -60,7 +60,7 @@ export interface NDEFReader extends EventTarget {
     listener: EventListenerOrEventListenerObject,
     options?: AddEventListenerOptions | boolean,
   ): void;
-  makeReadOnly(options?: { signal?: AbortSignal }): Promise<void>;
+  makeReadOnly: (options?: { signal?: AbortSignal }) => Promise<void>;
   removeEventListener<K extends keyof NDEFReaderEventMap>(
     type: K,
     listener: (this: NDEFReader, event: NDEFReaderEventMap[K]) => void,
@@ -71,11 +71,11 @@ export interface NDEFReader extends EventTarget {
     listener: EventListenerOrEventListenerObject,
     options?: EventListenerOptions | boolean,
   ): void;
-  scan(options?: { signal?: AbortSignal }): Promise<void>;
-  write(
+  scan: (options?: { signal?: AbortSignal }) => Promise<void>;
+  write: (
     message: NDEFMessageSource,
     options?: NDEFWriteOptions & { signal?: AbortSignal },
-  ): Promise<void>;
+  ) => Promise<void>;
 }
 
 export type NDEFReaderConstructor = new () => NDEFReader;

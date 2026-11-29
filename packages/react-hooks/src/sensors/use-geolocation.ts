@@ -56,6 +56,8 @@ const toErrorState = (error: GeolocationPositionError): GeolocationErrorState =>
   message: error.message,
 });
 
+const isPresent = (value: Geolocation | undefined): boolean => value !== undefined;
+
 /**
  * Wraps `navigator.geolocation`. By default it reads the position once
  * (`getCurrentPosition`). Pass `watch: true` to get continuous updates
@@ -74,7 +76,8 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): Geolocation
   const { enableHighAccuracy, maximumAge, timeout, watch = false } = options;
 
   const isClient = useIsClient();
-  const supported = isClient && typeof navigator !== "undefined" && !!navigator.geolocation;
+  const supported =
+    isClient && typeof navigator !== "undefined" && isPresent(navigator.geolocation);
 
   const [state, setState] = useState<GeolocationState>(INITIAL_STATE);
 

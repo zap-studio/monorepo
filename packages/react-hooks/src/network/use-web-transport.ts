@@ -53,7 +53,9 @@ export const useWebTransport = (
   options?: WebTransportOptions,
 ): UseWebTransportResult => {
   const supported = isSupported();
-  const [status, setStatus] = useState<WebTransportStatus>(url ? "connecting" : "closed");
+  const [status, setStatus] = useState<WebTransportStatus>(
+    url === undefined || url === "" ? "closed" : "connecting",
+  );
   const [error, setError] = useState<Error | undefined>(undefined);
   const [lastDatagram, setLastDatagram] = useState<Uint8Array | undefined>(undefined);
   const transportRef = useRef<WebTransport | null>(null);
@@ -65,7 +67,7 @@ export const useWebTransport = (
 
   // oxlint-disable-next-line react-doctor/no-set-state-after-await-in-effect -- every state update after an `await` here (in `readDatagrams`, `waitForReady`, `waitForClose`) checks `if (!controller.signal.aborted)` first. The cleanup function calls `controller.abort()` before anything else, so a re-run caused by `url` changing can never write stale state.
   useEffect(() => {
-    if (!url || !isSupported()) {
+    if (url === undefined || url === "" || !isSupported()) {
       // oxlint-disable-next-line react/set-state-in-effect -- we need this when `url` changes from a value to `undefined` after mount. It closes a transport that was open. On mount with no `url`, this call does nothing, because the state is already "closed".
       setStatus("closed");
       return undefined;
@@ -77,11 +79,7 @@ export const useWebTransport = (
     setStatus("connecting");
     setError(undefined);
 
-    // `WebTransportDatagramDuplexStream.readable` is declared without a type
-    // parameter, so its reader defaults to `any`. The spec guarantees
-    // `Uint8Array` chunks; pinning it here types `value` for the loop below.
-    const reader: ReadableStreamDefaultReader<Uint8Array> =
-      transport.datagrams.readable.getReader();
+    const reader: ReadableStreamDefaultReader<unknown> = transport.datagrams.readable.getReader();
     const writer = transport.datagrams.writable.getWriter();
     writerRef.current = writer;
 
@@ -92,7 +90,7 @@ export const useWebTransport = (
           if (done) {
             return;
           }
-          if (!controller.signal.aborted) {
+          if (value instanceof Uint8Array && !controller.signal.aborted) {
             setLastDatagram(value);
           }
         }
@@ -134,14 +132,10 @@ export const useWebTransport = (
 
     return () => {
       controller.abort();
-      const cancelReader = async (): Promise<void> => {
-        try {
-          await reader.cancel();
-        } catch {
-          // already closing
-        }
-      };
-      void cancelReader();
+
+      reader.cancel().catch(() => {
+        // already closing
+      });
       writer.releaseLock();
       transport.close();
       transportRef.current = null;

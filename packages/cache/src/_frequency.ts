@@ -79,7 +79,7 @@ export const createFrequencyPolicy = <K>(order: FrequencyOrder): EvictionPolicy<
 
       const next = bucket.keys().next();
       // v8 ignore next 3 -- bucket.size > 0 here (checked by the loop above), so keys() always has a first entry.
-      if (next.done) {
+      if (next.done === true) {
         return undefined;
       }
 

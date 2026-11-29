@@ -27,7 +27,7 @@ export const useDebounce = <Args extends unknown[]>(
 
   return useCallback(
     (...args: Args): void => {
-      if (timeoutRef.current) {
+      if (timeoutRef.current !== null) {
         clearTimeout(timeoutRef.current);
       }
       timeoutRef.current = setTimeout(() => {

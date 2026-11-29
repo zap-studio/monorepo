@@ -11,8 +11,8 @@ export interface GenericSensorInstance extends EventTarget {
   readonly hasReading: boolean;
   onerror: ((this: GenericSensorInstance, event: GenericSensorErrorEvent) => void) | null;
   onreading: ((this: GenericSensorInstance, event: Event) => void) | null;
-  start(): void;
-  stop(): void;
+  start: () => void;
+  stop: () => void;
 }
 
 /** Options every Generic Sensor API constructor accepts. */

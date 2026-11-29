@@ -198,7 +198,7 @@ export const createPolicy = <
     }
     const schema = resources[key];
     if (schema === undefined) {
-      throw new PolicyError(`Missing schema for resource: ${String(key)}`);
+      throw new PolicyError(`Missing schema for resource: ${key}`);
     }
     const validator = createStandardValidator(schema);
     validators.set(key, async (input: unknown) => await validator(input));

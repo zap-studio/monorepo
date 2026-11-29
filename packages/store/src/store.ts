@@ -25,6 +25,9 @@ const serverStorage: StorageLike = {
 const getStorage = (storage: StorageLike | undefined): StorageLike =>
   storage ?? (typeof window === "undefined" ? serverStorage : window.localStorage);
 
+const isPartialState = <S>(value: unknown): value is Partial<S> =>
+  typeof value === "object" && value !== null;
+
 const readPersisted = <S>(options: StoreOptions | undefined, initialState: S): S => {
   const persist = options?.persist;
   if (!persist) {
@@ -37,7 +40,8 @@ const readPersisted = <S>(options: StoreOptions | undefined, initialState: S): S
   }
 
   try {
-    return { ...initialState, ...JSON.parse(raw) };
+    const parsed: unknown = JSON.parse(raw);
+    return isPartialState<S>(parsed) ? { ...initialState, ...parsed } : initialState;
   } catch {
     return initialState;
   }

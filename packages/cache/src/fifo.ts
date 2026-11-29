@@ -29,7 +29,7 @@ export const fifo = <K>(): EvictionPolicy<K> => {
     },
     evict(): K | undefined {
       const oldest = queue.values().next();
-      if (oldest.done) {
+      if (oldest.done === true) {
         return undefined;
       }
 

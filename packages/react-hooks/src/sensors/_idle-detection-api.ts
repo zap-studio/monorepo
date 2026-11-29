@@ -11,13 +11,13 @@ export interface IdleDetectorStartOptions {
 
 interface IdleDetector extends EventTarget {
   readonly screenState: IdleScreenState;
-  start(options: IdleDetectorStartOptions): Promise<void>;
+  start: (options: IdleDetectorStartOptions) => Promise<void>;
   readonly userState: IdleUserState;
 }
 
 interface IdleDetectorConstructor {
   new (): IdleDetector;
-  requestPermission(): Promise<"denied" | "granted" | "prompt">;
+  requestPermission: () => Promise<"denied" | "granted" | "prompt">;
 }
 
 interface IdleDetectionWindow {

@@ -1,6 +1,6 @@
 /** A small copy of the Local Font Access API's types. This is an experimental, Chrome-only API, not declared elsewhere. */
 export interface LocalFontData {
-  blob(): Promise<Blob>;
+  blob: () => Promise<Blob>;
   readonly family: string;
   readonly fullName: string;
   readonly postscriptName: string;

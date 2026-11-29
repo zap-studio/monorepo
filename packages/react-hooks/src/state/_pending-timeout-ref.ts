@@ -12,7 +12,7 @@ export const usePendingTimeoutRef = (): RefObject<ReturnType<typeof setTimeout> 
 
   useEffect(
     () => () => {
-      if (timeoutRef.current) {
+      if (timeoutRef.current !== null) {
         clearTimeout(timeoutRef.current);
       }
     },

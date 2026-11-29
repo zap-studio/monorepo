@@ -70,7 +70,7 @@ const write = async (mutate: (store: IDBObjectStore) => void): Promise<void> => 
   }
 };
 
-const putValue = async <T>(key: string, value: T): Promise<void> => {
+const putValue = async (key: string, value: unknown): Promise<void> => {
   await write((store) => {
     store.put(value, key);
   });

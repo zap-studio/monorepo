@@ -38,12 +38,12 @@ export type BarcodeDetectorSource =
   | SVGImageElement;
 
 interface BarcodeDetector {
-  detect(image: BarcodeDetectorSource): Promise<DetectedBarcode[]>;
+  detect: (image: BarcodeDetectorSource) => Promise<DetectedBarcode[]>;
 }
 
 interface BarcodeDetectorConstructor {
   new (options?: { formats?: BarcodeFormat[] }): BarcodeDetector;
-  getSupportedFormats(): Promise<BarcodeFormat[]>;
+  getSupportedFormats: () => Promise<BarcodeFormat[]>;
 }
 
 interface BarcodeDetectionWindow {

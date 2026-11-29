@@ -79,7 +79,8 @@ export class EnvironmentValidationError extends Error {
    * @param issues - The validation issues for each key, as returned by the Standard Schema.
    */
   constructor(issues: Readonly<Record<string, readonly StandardSchemaV1.Issue[]>>) {
-    const invalidKeys = Object.keys(issues).sort();
+    const invalidKeys = Object.keys(issues);
+    invalidKeys.sort();
     super(`Invalid environment variables: ${invalidKeys.join(", ")}`);
     this.name = "EnvironmentValidationError";
     this.invalidKeys = invalidKeys;

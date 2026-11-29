@@ -36,7 +36,7 @@ export const lru = <K>(): EvictionPolicy<K> => {
     },
     evict(): K | undefined {
       const oldest = order.keys().next();
-      if (oldest.done) {
+      if (oldest.done === true) {
         return undefined;
       }
 

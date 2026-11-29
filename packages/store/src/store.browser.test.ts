@@ -168,6 +168,15 @@ describe("createStore persist", () => {
     expect(store.getState()).toStrictEqual({ count: 0 });
   });
 
+  it("falls back to initialState when the persisted value is not an object", () => {
+    const storage = memoryStorage();
+    storage.setItem(PERSIST_KEY, "42");
+
+    const store = createStore({ count: 0 }, undefined, { persist: { key: PERSIST_KEY, storage } });
+
+    expect(store.getState()).toStrictEqual({ count: 0 });
+  });
+
   it("writes plain state, not actions, back to storage on every set", () => {
     const storage = memoryStorage();
     const store = createStore(

@@ -13,8 +13,10 @@ export interface UsePictureInPictureResult<T extends HTMLVideoElement> {
   supported: boolean;
 }
 
+const isTrue = (value: boolean | undefined): boolean => value === true;
+
 const isSupported = (): boolean =>
-  typeof document !== "undefined" && Boolean(document.pictureInPictureEnabled);
+  typeof document !== "undefined" && isTrue(document.pictureInPictureEnabled);
 
 /**
  * Picture-in-Picture wrapper for one `<video>` element. Attach `ref` to

@@ -44,7 +44,7 @@ interface FiberBearingElement extends Element {
  */
 export const readHostFiber = (node: Element): FiberLike | undefined => {
   const key = getReactFiberKey(node);
-  if (!key) {
+  if (key === undefined || key === "") {
     return undefined;
   }
   // SAFETY: `__reactFiber$<id>` is React's private pointer from a DOM node to its Fiber. React does not document it, so it has no public type. We trust the shape React uses in the versions this package supports. If the shape is different, callers just get `undefined`/`unknown` values, not a crash.
@@ -89,7 +89,7 @@ export const findOwnerFiber = (
  */
 export const collectStateHookValues = (
   head: HookNode | null,
-  skip: number = 0,
+  skip = 0,
   maxWalk: number = DEFAULT_MAX_WALK,
 ): unknown[] => {
   const values: unknown[] = [];
@@ -98,7 +98,7 @@ export const collectStateHookValues = (
     node = node.next;
   }
   for (let i = 0; i < maxWalk && node; i += 1) {
-    if (node.queue) {
+    if (node.queue !== null && node.queue !== undefined) {
       values.push(node.memoizedState);
     }
     node = node.next;
