@@ -21,7 +21,9 @@ interface EyeDropperWindow {
  * `useExperimentalEyeDropper` calls this function directly during render
  * (including on the server), not just inside an effect.
  */
-export const getEyeDropperConstructor = (): EyeDropperConstructor | undefined => {
+export const getEyeDropperConstructor = ():
+  | EyeDropperConstructor
+  | undefined => {
   if (typeof window === "undefined") {
     return undefined;
   }

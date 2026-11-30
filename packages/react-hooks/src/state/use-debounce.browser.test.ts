@@ -56,9 +56,12 @@ describe("useDebounce", () => {
   it("always calls the latest callback reference", async () => {
     const firstCallback = vi.fn<(value: string) => void>();
     const secondCallback = vi.fn<(value: string) => void>();
-    const { result, rerender } = await renderHook(({ callback }) => useDebounce(callback, 500), {
-      initialProps: { callback: firstCallback },
-    });
+    const { result, rerender } = await renderHook(
+      ({ callback }) => useDebounce(callback, 500),
+      {
+        initialProps: { callback: firstCallback },
+      }
+    );
 
     await act(() => {
       result.current("a");
@@ -80,7 +83,9 @@ describe("useDebounce", () => {
 
   it("clears the pending timer on unmount", async () => {
     const callback = vi.fn<(value: string) => void>();
-    const { result, unmount } = await renderHook(() => useDebounce(callback, 500));
+    const { result, unmount } = await renderHook(() =>
+      useDebounce(callback, 500)
+    );
 
     await act(() => {
       result.current("a");

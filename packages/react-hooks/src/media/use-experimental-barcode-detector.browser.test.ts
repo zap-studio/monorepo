@@ -27,7 +27,7 @@ describe("useExperimentalBarcodeDetector", () => {
         static getSupportedFormats() {
           return Promise.resolve(["qr_code"]);
         }
-      },
+      }
     );
 
     const { result } = await renderHook(() => useExperimentalBarcodeDetector());
@@ -46,7 +46,9 @@ describe("useExperimentalBarcodeDetector", () => {
       });
     vi.stubGlobal("BarcodeDetector", BarcodeDetectorCtor);
 
-    const { result } = await renderHook(() => useExperimentalBarcodeDetector(["qr_code"]));
+    const { result } = await renderHook(() =>
+      useExperimentalBarcodeDetector(["qr_code"])
+    );
     const image = asTestDouble<HTMLImageElement>({});
 
     await expect(result.current.detect(image)).resolves.toEqual([
@@ -79,7 +81,7 @@ describe("useExperimentalBarcodeDetector", () => {
     const { result } = await renderHook(() => useExperimentalBarcodeDetector());
 
     await expect(
-      result.current.detect(asTestDouble<HTMLImageElement>({})),
+      result.current.detect(asTestDouble<HTMLImageElement>({}))
     ).resolves.toBeUndefined();
   });
 
@@ -91,7 +93,10 @@ describe("useExperimentalBarcodeDetector", () => {
 
     const { result } = await renderHook(() => useExperimentalBarcodeDetector());
 
-    await expect(result.current.getSupportedFormats()).resolves.toEqual(["qr_code", "ean_13"]);
+    await expect(result.current.getSupportedFormats()).resolves.toEqual([
+      "qr_code",
+      "ean_13",
+    ]);
   });
 
   it("getSupportedFormats() resolves undefined when unsupported", async () => {
@@ -106,7 +111,7 @@ describe("useExperimentalBarcodeDetector", () => {
 describe("useExperimentalBarcodeDetector format stability", () => {
   it("keeps detect stable across renders with an inline formats array", async () => {
     const { rerender, result } = await renderHook(() =>
-      useExperimentalBarcodeDetector(["qr_code"]),
+      useExperimentalBarcodeDetector(["qr_code"])
     );
     const first = result.current.detect;
 

@@ -6,7 +6,9 @@ import { useOrientation } from "./use-orientation.ts";
 
 const LANDSCAPE_PRIMARY = "landscape-primary";
 
-const createOrientationMock = (initial: Pick<ScreenOrientation, "angle" | "type">) => {
+const createOrientationMock = (
+  initial: Pick<ScreenOrientation, "angle" | "type">
+) => {
   const info = asTestDouble<ScreenOrientation>(new EventTarget());
   let state = { ...initial };
 
@@ -33,7 +35,10 @@ const setScreenOrientation = (info: ScreenOrientation | undefined) => {
 
 describe("useOrientation", () => {
   it("reports the current orientation from screen.orientation", async () => {
-    const { info } = createOrientationMock({ angle: 90, type: LANDSCAPE_PRIMARY });
+    const { info } = createOrientationMock({
+      angle: 90,
+      type: LANDSCAPE_PRIMARY,
+    });
     setScreenOrientation(info);
 
     const { result } = await renderHook(() => useOrientation());
@@ -42,7 +47,10 @@ describe("useOrientation", () => {
   });
 
   it("updates when screen.orientation fires a change event", async () => {
-    const { info, setState } = createOrientationMock({ angle: 0, type: "portrait-primary" });
+    const { info, setState } = createOrientationMock({
+      angle: 0,
+      type: "portrait-primary",
+    });
     setScreenOrientation(info);
 
     const { result } = await renderHook(() => useOrientation());
@@ -56,7 +64,10 @@ describe("useOrientation", () => {
   });
 
   it("updates on the legacy window orientationchange event too", async () => {
-    const { info, setState } = createOrientationMock({ angle: 0, type: "portrait-primary" });
+    const { info, setState } = createOrientationMock({
+      angle: 0,
+      type: "portrait-primary",
+    });
     setScreenOrientation(info);
 
     const { result } = await renderHook(() => useOrientation());

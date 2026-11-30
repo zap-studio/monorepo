@@ -2,7 +2,8 @@ import { useCallback, useRef, useSyncExternalStore } from "react";
 
 const FALLBACK_TEXT = "";
 
-const readSelectionText = (): string => window.getSelection()?.toString() ?? FALLBACK_TEXT;
+const readSelectionText = (): string =>
+  window.getSelection()?.toString() ?? FALLBACK_TEXT;
 
 const getServerSnapshot = (): string => FALLBACK_TEXT;
 

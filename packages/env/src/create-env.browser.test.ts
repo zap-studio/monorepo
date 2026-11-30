@@ -1,10 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import type { EnvironmentSchema } from "./types.ts";
-
 import { createEnvironment } from "./create-env.ts";
-import { EnvironmentAccessError, EnvironmentError, EnvironmentValidationError } from "./errors.ts";
+import {
+  EnvironmentAccessError,
+  EnvironmentError,
+  EnvironmentValidationError,
+} from "./errors.ts";
+import type { EnvironmentSchema } from "./types.ts";
 
 const DATABASE_URL_SCHEMA = z.string();
 const PREFIX_MESSAGE_PATTERN = /does not start with the required prefix/u;
@@ -60,7 +63,7 @@ describe("createEnvironment: clientPrefix", () => {
       createEnvironment({
         client: { PUBLIC_X: z.string() },
         runtimeEnv: { PUBLIC_X: "x" },
-      }),
+      })
     ).toThrow(EnvironmentError);
   });
 
@@ -71,7 +74,7 @@ describe("createEnvironment: clientPrefix", () => {
         client: { API_URL: z.string() },
         clientPrefix: "PUBLIC_",
         runtimeEnv: { API_URL: "x" },
-      }),
+      })
     ).toThrow(PREFIX_MESSAGE_PATTERN);
   });
 });
@@ -81,7 +84,10 @@ describe("createEnvironment: validation failures", () => {
     let caught: unknown;
     try {
       createEnvironment({
-        server: { PORT: z.coerce.number(), DATABASE_URL: DATABASE_URL_SCHEMA.min(1) },
+        server: {
+          PORT: z.coerce.number(),
+          DATABASE_URL: DATABASE_URL_SCHEMA.min(1),
+        },
         runtimeEnv: { PORT: INVALID_PORT, DATABASE_URL: "" },
       });
     } catch (error) {
@@ -90,7 +96,10 @@ describe("createEnvironment: validation failures", () => {
 
     expect(caught).toBeInstanceOf(EnvironmentValidationError);
     // SAFETY: the check above confirms that `caught` is an `EnvironmentValidationError`.
-    expect((caught as EnvironmentValidationError).invalidKeys).toEqual(["DATABASE_URL", "PORT"]);
+    expect((caught as EnvironmentValidationError).invalidKeys).toEqual([
+      "DATABASE_URL",
+      "PORT",
+    ]);
   });
 
   it("calls onValidationError instead of throwing EnvironmentValidationError", () => {
@@ -103,7 +112,7 @@ describe("createEnvironment: validation failures", () => {
         server: { PORT: z.coerce.number() },
         runtimeEnv: { PORT: "nope" },
         onValidationError,
-      }),
+      })
     ).toThrow("custom handler");
     expect(onValidationError).toHaveBeenCalledWith({ PORT: expect.any(Array) });
   });
@@ -184,7 +193,11 @@ describe("createEnvironment: server/client access", () => {
     const onInvalidAccess = vi.fn<(key: string) => never>(() => {
       throw new Error("blocked");
     });
-    const env = createEnvironment({ ...options, isServer: false, onInvalidAccess });
+    const env = createEnvironment({
+      ...options,
+      isServer: false,
+      onInvalidAccess,
+    });
 
     expect(() => env.DATABASE_URL).toThrow("blocked");
     expect(onInvalidAccess).toHaveBeenCalledWith("DATABASE_URL");
@@ -202,20 +215,24 @@ describe("createEnvironment: server/client access", () => {
     const env = createEnvironment({ ...options, isServer: false });
 
     expect(() => Object.getOwnPropertyDescriptor(env, "DATABASE_URL")).toThrow(
-      EnvironmentAccessError,
+      EnvironmentAccessError
     );
   });
 
   it("throws an EnvironmentAccessError from Object.getOwnPropertyDescriptors when a server var is declared", () => {
     const env = createEnvironment({ ...options, isServer: false });
 
-    expect(() => Object.getOwnPropertyDescriptors(env)).toThrow(EnvironmentAccessError);
+    expect(() => Object.getOwnPropertyDescriptors(env)).toThrow(
+      EnvironmentAccessError
+    );
   });
 
   it("returns the real descriptor from Object.getOwnPropertyDescriptor for a client var", () => {
     const env = createEnvironment({ ...options, isServer: false });
 
-    expect(Object.getOwnPropertyDescriptor(env, "PUBLIC_X")).toMatchObject({ value: "public" });
+    expect(Object.getOwnPropertyDescriptor(env, "PUBLIC_X")).toMatchObject({
+      value: "public",
+    });
   });
 
   it("does not bucket-check a symbol key in Object.getOwnPropertyDescriptor", () => {
@@ -230,7 +247,10 @@ describe("createEnvironment: server/client access", () => {
     // type does not, and cannot, model symbol keys. Widening to a plain
     // index type is the point of this test, not an unchecked guess about
     // its shape.
-    const env = createEnvironment({ ...options, isServer: false }) as Record<PropertyKey, unknown>;
+    const env = createEnvironment({ ...options, isServer: false }) as Record<
+      PropertyKey,
+      unknown
+    >;
     const symbolKey = Symbol("not-a-declared-key");
 
     expect(env[symbolKey]).toBeUndefined();
@@ -238,7 +258,9 @@ describe("createEnvironment: server/client access", () => {
 });
 
 describe("createEnvironment: extends", () => {
-  const dbSchema = { server: { DATABASE_URL: DATABASE_URL_SCHEMA } } satisfies EnvironmentSchema;
+  const dbSchema = {
+    server: { DATABASE_URL: DATABASE_URL_SCHEMA },
+  } satisfies EnvironmentSchema;
 
   it("composes a reusable EnvironmentSchema via extends", () => {
     const env = createEnvironment({
@@ -273,7 +295,7 @@ describe("createEnvironment: extends", () => {
         extends: [base],
         server: { NAME: z.number() },
         runtimeEnv: {},
-      }),
+      })
     ).toThrow(EnvironmentError);
   });
 
@@ -286,7 +308,7 @@ describe("createEnvironment: extends", () => {
         extends: [base],
         server: { NAME: sharedSchema },
         runtimeEnv: {},
-      }),
+      })
     ).toThrow(EnvironmentError);
   });
 
@@ -294,7 +316,9 @@ describe("createEnvironment: extends", () => {
     const dbEnvironment = {
       server: { DATABASE_URL: DATABASE_URL_SCHEMA },
     } satisfies EnvironmentSchema;
-    const cacheEnvironment = { server: { REDIS_URL: z.string() } } satisfies EnvironmentSchema;
+    const cacheEnvironment = {
+      server: { REDIS_URL: z.string() },
+    } satisfies EnvironmentSchema;
 
     const env = createEnvironment({
       extends: [dbEnvironment, cacheEnvironment],

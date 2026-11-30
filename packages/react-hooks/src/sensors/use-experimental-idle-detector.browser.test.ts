@@ -4,17 +4,25 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
 import { useExperimentalIdleDetector } from "./use-experimental-idle-detector.ts";
 
-const createIdleDetectorMock = (state: { screenState: string; userState: string }) => {
+const createIdleDetectorMock = (state: {
+  screenState: string;
+  userState: string;
+}) => {
   const detector = asTestDouble<
     EventTarget & {
       screenState: string;
-      start: (options: { signal?: AbortSignal; threshold?: number }) => Promise<void>;
+      start: (options: {
+        signal?: AbortSignal;
+        threshold?: number;
+      }) => Promise<void>;
       userState: string;
     }
   >(new EventTarget());
   detector.userState = state.userState;
   detector.screenState = state.screenState;
-  detector.start = vi.fn<() => Promise<undefined>>().mockResolvedValue(undefined);
+  detector.start = vi
+    .fn<() => Promise<undefined>>()
+    .mockResolvedValue(undefined);
 
   return {
     detector,
@@ -34,7 +42,7 @@ const stubIdleDetector = (options: {
     vi.fn().mockImplementation(function IdleDetector() {
       return options.detector;
     }),
-    { requestPermission: options.requestPermission },
+    { requestPermission: options.requestPermission }
   );
   vi.stubGlobal("IdleDetector", IdleDetectorCtor);
   return IdleDetectorCtor;
@@ -81,11 +89,17 @@ describe("useExperimentalIdleDetector", () => {
   });
 
   it("start() resolves false and cleans up when the detector fails to start", async () => {
-    const { detector } = createIdleDetectorMock({ screenState: "unlocked", userState: "active" });
+    const { detector } = createIdleDetectorMock({
+      screenState: "unlocked",
+      userState: "active",
+    });
     detector.start = vi
       .fn<() => Promise<undefined>>()
       .mockRejectedValue(new Error("permission denied"));
-    stubIdleDetector({ detector, requestPermission: () => Promise.resolve("granted") });
+    stubIdleDetector({
+      detector,
+      requestPermission: () => Promise.resolve("granted"),
+    });
 
     const { result } = await renderHook(() => useExperimentalIdleDetector());
     const started = await result.current.start();
@@ -128,7 +142,10 @@ describe("useExperimentalIdleDetector", () => {
       screenState: "unlocked",
       userState: "active",
     });
-    stubIdleDetector({ detector, requestPermission: () => Promise.resolve("granted") });
+    stubIdleDetector({
+      detector,
+      requestPermission: () => Promise.resolve("granted"),
+    });
 
     const { result } = await renderHook(() => useExperimentalIdleDetector());
 
@@ -150,8 +167,14 @@ describe("useExperimentalIdleDetector", () => {
   });
 
   it("stop() aborts the detector and resets state", async () => {
-    const { detector } = createIdleDetectorMock({ screenState: "unlocked", userState: "active" });
-    stubIdleDetector({ detector, requestPermission: () => Promise.resolve("granted") });
+    const { detector } = createIdleDetectorMock({
+      screenState: "unlocked",
+      userState: "active",
+    });
+    stubIdleDetector({
+      detector,
+      requestPermission: () => Promise.resolve("granted"),
+    });
 
     const { result } = await renderHook(() => useExperimentalIdleDetector());
 

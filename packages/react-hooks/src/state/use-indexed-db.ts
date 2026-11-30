@@ -16,7 +16,9 @@ const TRANSACTION_FAILED = "The IndexedDB transaction failed.";
 
 const isSupported = (): boolean => typeof indexedDB !== "undefined";
 
-const UNSUPPORTED_ERROR = new Error("IndexedDB is not supported by this browser.");
+const UNSUPPORTED_ERROR = new Error(
+  "IndexedDB is not supported by this browser."
+);
 
 const openDatabase = async (): Promise<IDBDatabase> =>
   await new Promise((resolve, reject) => {
@@ -38,10 +40,15 @@ const getValue = async <T>(key: string, initialValue: T): Promise<T> => {
   const db = await openDatabase();
   try {
     return await new Promise<T>((resolve, reject) => {
-      const request = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key);
+      const request = db
+        .transaction(STORE_NAME, "readonly")
+        .objectStore(STORE_NAME)
+        .get(key);
       request.onsuccess = () => {
         // SAFETY: only this hook writes to this key (with putValue below), so a stored entry is always a T. If there is no entry (undefined), we use initialValue instead.
-        resolve(request.result === undefined ? initialValue : (request.result as T));
+        resolve(
+          request.result === undefined ? initialValue : (request.result as T)
+        );
       };
       request.onerror = () => {
         reject(request.error ?? new Error(REQUEST_FAILED));
@@ -52,7 +59,9 @@ const getValue = async <T>(key: string, initialValue: T): Promise<T> => {
   }
 };
 
-const write = async (mutate: (store: IDBObjectStore) => void): Promise<void> => {
+const write = async (
+  mutate: (store: IDBObjectStore) => void
+): Promise<void> => {
   const db = await openDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -110,7 +119,10 @@ export interface UseIndexedDBResult<T> {
  * if (status === "ready") await setValue((prev) => ({ ...prev, title: "Hello" }));
  * ```
  */
-export const useIndexedDB = <T>(key: string, initialValue: T): UseIndexedDBResult<T> => {
+export const useIndexedDB = <T>(
+  key: string,
+  initialValue: T
+): UseIndexedDBResult<T> => {
   const isClient = useIsClient();
   const supported = isClient && isSupported();
 
@@ -142,7 +154,9 @@ export const useIndexedDB = <T>(key: string, initialValue: T): UseIndexedDBResul
         }
       } catch (caught) {
         if (!cancelled) {
-          setError(caught instanceof Error ? caught : new Error(String(caught)));
+          setError(
+            caught instanceof Error ? caught : new Error(String(caught))
+          );
           setStatus("error");
         }
       }
@@ -166,7 +180,7 @@ export const useIndexedDB = <T>(key: string, initialValue: T): UseIndexedDBResul
         setStatus("error");
       }
     },
-    [key],
+    [key]
   );
 
   const remove = useCallback(async (): Promise<void> => {

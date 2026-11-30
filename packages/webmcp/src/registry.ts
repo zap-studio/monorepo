@@ -5,9 +5,8 @@
  * @module @zap-studio/webmcp/registry
  */
 
-import type { ModelContextTool, RegisterToolOptions } from "./types.ts";
-
 import { registerTool } from "./register.ts";
+import type { ModelContextTool, RegisterToolOptions } from "./types.ts";
 
 /** A batch container for tools that mount and unmount together. */
 export interface ToolRegistry {
@@ -48,7 +47,10 @@ export interface ToolRegistry {
  * ```
  */
 export const createToolRegistry = (): ToolRegistry => {
-  const entries: { options: RegisterToolOptions | undefined; tool: ModelContextTool }[] = [];
+  const entries: {
+    options: RegisterToolOptions | undefined;
+    tool: ModelContextTool;
+  }[] = [];
   let unregisterFns: (() => void)[] = [];
   let generation = 0;
 
@@ -62,10 +64,13 @@ export const createToolRegistry = (): ToolRegistry => {
       generation++;
       const ownGeneration = generation;
       const settled = await Promise.allSettled(
-        entries.map(async (entry) => await registerTool(entry.tool, entry.options)),
+        entries.map(
+          async (entry) => await registerTool(entry.tool, entry.options)
+        )
       );
       const fulfilled = settled.filter(
-        (result): result is PromiseFulfilledResult<() => void> => result.status === "fulfilled",
+        (result): result is PromiseFulfilledResult<() => void> =>
+          result.status === "fulfilled"
       );
 
       // `unmount` (or a newer `mount`) ran while this call was still pending —
@@ -81,7 +86,8 @@ export const createToolRegistry = (): ToolRegistry => {
       unregisterFns = fulfilled.map((result) => result.value);
 
       const rejected = settled.find(
-        (result): result is PromiseRejectedResult => result.status === "rejected",
+        (result): result is PromiseRejectedResult =>
+          result.status === "rejected"
       );
       if (rejected) {
         registry.unmount();

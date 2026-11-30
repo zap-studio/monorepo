@@ -22,7 +22,7 @@ export interface ToolExecuteCallbackOptions {
 /** A tool's execute callback: receives the validated input and an abort signal. */
 export type ToolExecuteCallback<TInput = unknown> = (
   input: TInput,
-  options: ToolExecuteCallbackOptions,
+  options: ToolExecuteCallbackOptions
 ) => Promise<unknown>;
 
 /**
@@ -98,14 +98,17 @@ export interface RegisteredTool {
 /** The native `document.modelContext` interface, per the WebMCP spec. */
 export interface ModelContext {
   /** Registers a tool, making it callable by agents. */
-  registerTool: (tool: ModelContextTool, options?: RegisterToolOptions) => Promise<undefined>;
+  registerTool: (
+    tool: ModelContextTool,
+    options?: RegisterToolOptions
+  ) => Promise<undefined>;
   /** Lists currently registered tools. */
   getTools: (options?: GetToolOptions) => Promise<RegisteredTool[]>;
   /** Invokes a registered tool and returns its serialized result. */
   executeTool: (
     tool: RegisteredTool,
     inputObject?: Record<string, unknown>,
-    options?: ExecuteToolOptions,
+    options?: ExecuteToolOptions
   ) => Promise<string>;
   /** Fires when the set of registered tools changes. */
   ontoolchange: ((event: Event) => void) | null;

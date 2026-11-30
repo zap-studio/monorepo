@@ -41,7 +41,9 @@ const UNSUPPORTED_ERROR: GeolocationErrorState = {
   message: "Geolocation is not supported by this browser.",
 };
 
-const toCoordsState = (position: GeolocationPosition): GeolocationCoordinatesState => ({
+const toCoordsState = (
+  position: GeolocationPosition
+): GeolocationCoordinatesState => ({
   accuracy: position.coords.accuracy,
   altitude: position.coords.altitude,
   altitudeAccuracy: position.coords.altitudeAccuracy,
@@ -51,12 +53,15 @@ const toCoordsState = (position: GeolocationPosition): GeolocationCoordinatesSta
   speed: position.coords.speed,
 });
 
-const toErrorState = (error: GeolocationPositionError): GeolocationErrorState => ({
+const toErrorState = (
+  error: GeolocationPositionError
+): GeolocationErrorState => ({
   code: error.code,
   message: error.message,
 });
 
-const isPresent = (value: Geolocation | undefined): boolean => value !== undefined;
+const isPresent = (value: Geolocation | undefined): boolean =>
+  value !== undefined;
 
 /**
  * Wraps `navigator.geolocation`. By default it reads the position once
@@ -72,12 +77,16 @@ const isPresent = (value: Geolocation | undefined): boolean => value !== undefin
  * // useGeolocation({ watch: true }) for continuous updates
  * ```
  */
-export const useGeolocation = (options: UseGeolocationOptions = {}): GeolocationState => {
+export const useGeolocation = (
+  options: UseGeolocationOptions = {}
+): GeolocationState => {
   const { enableHighAccuracy, maximumAge, timeout, watch = false } = options;
 
   const isClient = useIsClient();
   const supported =
-    isClient && typeof navigator !== "undefined" && isPresent(navigator.geolocation);
+    isClient &&
+    typeof navigator !== "undefined" &&
+    isPresent(navigator.geolocation);
 
   const [state, setState] = useState<GeolocationState>(INITIAL_STATE);
 
@@ -104,16 +113,22 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): Geolocation
       const watchId = navigator.geolocation.watchPosition(
         handleSuccess,
         handleError,
-        positionOptions,
+        positionOptions
       );
       return () => {
         navigator.geolocation.clearWatch(watchId);
       };
     }
 
-    navigator.geolocation.getCurrentPosition(handleSuccess, handleError, positionOptions);
+    navigator.geolocation.getCurrentPosition(
+      handleSuccess,
+      handleError,
+      positionOptions
+    );
     return undefined;
   }, [supported, enableHighAccuracy, maximumAge, timeout, watch]);
 
-  return isClient && !supported ? { error: UNSUPPORTED_ERROR, loading: false } : state;
+  return isClient && !supported
+    ? { error: UNSUPPORTED_ERROR, loading: false }
+    : state;
 };

@@ -38,7 +38,7 @@ const isTypeSupported = (mimeType: string): boolean =>
  */
 export const useMediaRecorder = (
   stream: MediaStream | undefined,
-  options?: MediaRecorderOptions,
+  options?: MediaRecorderOptions
 ): UseMediaRecorderResult => {
   const supported = isSupported();
   const [status, setStatus] = useState<MediaRecorderStatus>("inactive");
@@ -120,8 +120,18 @@ export const useMediaRecorder = (
         recorderRef.current?.stop();
       }
     },
-    [],
+    []
   );
 
-  return { blob, error, isTypeSupported, pause, resume, start, status, stop, supported };
+  return {
+    blob,
+    error,
+    isTypeSupported,
+    pause,
+    resume,
+    start,
+    status,
+    stop,
+    supported,
+  };
 };

@@ -1,5 +1,4 @@
 import type { WebStorageResult } from "./_web-storage.ts";
-
 import { useWebStorage } from "./_web-storage.ts";
 
 /** The tuple returned by `useSessionStorage`. */
@@ -23,5 +22,8 @@ const getSessionStorage = (): Storage => window.sessionStorage;
  * const [draft, setDraft, clearDraft, draftError] = useSessionStorage("draft", "");
  * ```
  */
-export const useSessionStorage = <T>(key: string, initialValue: T): UseSessionStorageResult<T> =>
+export const useSessionStorage = <T>(
+  key: string,
+  initialValue: T
+): UseSessionStorageResult<T> =>
   useWebStorage(getSessionStorage, key, initialValue);

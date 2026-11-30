@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 
 import { useIsClient } from "./use-is-client.ts";
 
-const isPresent = (value: Permissions | undefined): boolean => value !== undefined;
+const isPresent = (value: Permissions | undefined): boolean =>
+  value !== undefined;
 
 /**
  * Gives you the state of a browser permission (`"granted"`, `"denied"`, or
@@ -16,10 +17,14 @@ const isPresent = (value: Permissions | undefined): boolean => value !== undefin
  * const cameraPermission = usePermission("camera");
  * ```
  */
-export const usePermission = (name: PermissionName): PermissionState | undefined => {
+export const usePermission = (
+  name: PermissionName
+): PermissionState | undefined => {
   const isClient = useIsClient();
   const supported =
-    isClient && typeof navigator !== "undefined" && isPresent(navigator.permissions);
+    isClient &&
+    typeof navigator !== "undefined" &&
+    isPresent(navigator.permissions);
 
   const [state, setState] = useState<PermissionState | undefined>(undefined);
   const [status, setStatus] = useState<PermissionStatus | undefined>(undefined);

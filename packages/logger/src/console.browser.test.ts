@@ -1,9 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { LogRecord } from "./types.ts";
-
 import { ConsoleLogger } from "./console.ts";
 import { jsonFormat } from "./format.ts";
+import type { LogRecord } from "./types.ts";
 
 describe("ConsoleLogger", () => {
   let debugSpy: ReturnType<typeof vi.spyOn>;

@@ -38,7 +38,9 @@ describe("derive get", () => {
         set((s) => ({ other: s.other + 1 }));
       },
     }));
-    const compute = vi.fn<(s: { count: number; other: number }) => number>((s) => s.count * 2);
+    const compute = vi.fn<(s: { count: number; other: number }) => number>(
+      (s) => s.count * 2
+    );
     const double = derive([counter], compute);
 
     double.get();
@@ -89,7 +91,9 @@ describe("derive get", () => {
     const b = createStore({ value: 100 });
     // `deps` is just `[mode]`; `a`/`b` are read from closures, so only one of
     // them is a real dependency at a time — auto-tracking discovers that.
-    const picked = derive([mode], (m) => (m.useA ? a.getState().value : b.getState().value));
+    const picked = derive([mode], (m) =>
+      m.useA ? a.getState().value : b.getState().value
+    );
 
     expect(picked.get()).toBe(1);
 

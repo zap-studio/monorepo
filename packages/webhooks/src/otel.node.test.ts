@@ -19,7 +19,9 @@ describe("WebhookRouter OpenTelemetry active context", () => {
     });
 
   beforeAll(() => {
-    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+    context.setGlobalContextManager(
+      new AsyncLocalStorageContextManager().enable()
+    );
     const provider = new TracerProvider({
       spanProcessors: [new SimpleSpanProcessor({ exporter: spanExporter })],
     });

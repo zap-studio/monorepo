@@ -2,10 +2,9 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UseUnstableFiberResult } from "./use-unstable-fiber.ts";
-
 import { renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { UseUnstableFiberResult } from "./use-unstable-fiber.ts";
 import { useUnstableFiber } from "./use-unstable-fiber.ts";
 
 /**
@@ -21,7 +20,9 @@ const renderFiberDiv = async (props: { label: string }) => {
     latest = useUnstableFiber<HTMLDivElement>();
     return createElement("div", { ref: latest.ref }, label);
   };
-  const { rerender, unmount } = await render(createElement(TestComponent, props));
+  const { rerender, unmount } = await render(
+    createElement(TestComponent, props)
+  );
   await rerender(createElement(TestComponent, props));
   return {
     get current() {
@@ -60,7 +61,9 @@ describe("useUnstableFiber", () => {
   });
 
   it("returns null for a DOM node react-dom never mounted", async () => {
-    const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableFiber<HTMLDivElement>()
+    );
     result.current.ref.current = document.createElement("div");
 
     await rerender();
@@ -76,11 +79,13 @@ describe("useUnstableFiber", () => {
           ownKeys() {
             throw new Error("boom");
           },
-        },
-      ),
+        }
+      )
     );
 
-    const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableFiber<HTMLDivElement>()
+    );
     result.current.ref.current = throwing;
 
     await expect(rerender()).resolves.not.toThrow();
@@ -96,10 +101,14 @@ describe("useUnstableFiber", () => {
       return: null,
       type: "div",
     };
-    const element = asTestDouble<Record<string, unknown>>(document.createElement("div"));
+    const element = asTestDouble<Record<string, unknown>>(
+      document.createElement("div")
+    );
     element.__reactFiber$fake = fakeFiber;
 
-    const { rerender, result } = await renderHook(() => useUnstableFiber<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableFiber<HTMLDivElement>()
+    );
     result.current.ref.current = asTestDouble<HTMLDivElement>(element);
     await rerender();
 

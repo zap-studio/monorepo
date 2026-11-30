@@ -61,7 +61,8 @@ const requestDeviceOrientationPermission = async (): Promise<boolean> => {
  */
 export const useDeviceOrientation = (): UseDeviceOrientationResult => {
   const [state, setState] = useState<DeviceOrientationState>(INITIAL_STATE);
-  const supported = typeof window !== "undefined" && Boolean(window.DeviceOrientationEvent);
+  const supported =
+    typeof window !== "undefined" && Boolean(window.DeviceOrientationEvent);
 
   useEffect(() => {
     const handleOrientation = (event: DeviceOrientationEvent) => {
@@ -72,12 +73,19 @@ export const useDeviceOrientation = (): UseDeviceOrientationResult => {
     window.addEventListener("deviceorientationabsolute", handleOrientation);
     return () => {
       window.removeEventListener("deviceorientation", handleOrientation);
-      window.removeEventListener("deviceorientationabsolute", handleOrientation);
+      window.removeEventListener(
+        "deviceorientationabsolute",
+        handleOrientation
+      );
     };
   }, []);
 
   return useMemo(
-    () => ({ ...state, requestPermission: requestDeviceOrientationPermission, supported }),
-    [state, supported],
+    () => ({
+      ...state,
+      requestPermission: requestDeviceOrientationPermission,
+      supported,
+    }),
+    [state, supported]
   );
 };

@@ -17,7 +17,7 @@ type SingleLineFormatter = (record: LogRecord) => [line: string];
 
 /** A formatter that returns the rendered line, plus `context` as a second argument when there is one. */
 type LineWithContextFormatter = (
-  record: LogRecord,
+  record: LogRecord
 ) => [line: string] | [line: string, context: Record<string, unknown>];
 
 /**
@@ -30,7 +30,9 @@ type LineWithContextFormatter = (
  * // ["server started", { port: 3000 }]
  */
 export const classicFormat: LineWithContextFormatter = (record) =>
-  record.context === undefined ? [record.message] : [record.message, record.context];
+  record.context === undefined
+    ? [record.message]
+    : [record.message, record.context];
 
 /**
  * `JSON.stringify` replacer used by {@link jsonFormat}: expands `Error`
@@ -67,7 +69,7 @@ export const jsonFormat: SingleLineFormatter = (record) => [
       msg: record.message,
       time: record.timestamp.getTime(),
     },
-    jsonReplacer,
+    jsonReplacer
   ),
 ];
 
@@ -104,7 +106,11 @@ const formatLogfmtValue = (value: unknown): string => {
   if (typeof value === "string") {
     return needsLogfmtQuoting(value) ? quoteLogfmtValue(value) : value;
   }
-  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+  if (
+    typeof value === "number" ||
+    typeof value === "boolean" ||
+    typeof value === "bigint"
+  ) {
     return String(value);
   }
   return quoteLogfmtValue(JSON.stringify(value));
@@ -173,7 +179,8 @@ const CLOUDFLARE_WORKERS_USER_AGENT = "Cloudflare-Workers";
  * {@link CLOUDFLARE_WORKERS_USER_AGENT}.
  */
 const isCloudflareWorkers = (): boolean =>
-  typeof navigator !== "undefined" && navigator.userAgent === CLOUDFLARE_WORKERS_USER_AGENT;
+  typeof navigator !== "undefined" &&
+  navigator.userAgent === CLOUDFLARE_WORKERS_USER_AGENT;
 
 /**
  * Whether ANSI colors should be written.
@@ -225,7 +232,8 @@ const LEVEL_LABEL_WIDTH = 5;
 /**
  * Zero-pads a number to `width` digits.
  */
-const pad = (value: number, width = 2): string => String(value).padStart(width, "0");
+const pad = (value: number, width = 2): string =>
+  String(value).padStart(width, "0");
 
 /**
  * Formats a `Date` as a local `HH:MM:SS.mmm` clock time for

@@ -9,9 +9,9 @@ const setLocksSupport = (
     | ((
         name: string,
         options: LockOptions,
-        callback: (lock: Lock | null) => unknown,
+        callback: (lock: Lock | null) => unknown
       ) => Promise<unknown>)
-    | undefined,
+    | undefined
 ) => {
   Object.defineProperty(navigator, "locks", {
     configurable: true,
@@ -46,10 +46,17 @@ describe("useWebLock", () => {
       (
         name: string,
         options: LockOptions,
-        callback: (lock: Lock | null) => unknown,
+        callback: (lock: Lock | null) => unknown
       ) => Promise<unknown>
-    >(async (name: string, options: LockOptions, callback: (lock: Lock | null) => unknown) =>
-      callback(asTestDouble<Lock>({ mode: options.mode ?? "exclusive", name })),
+    >(
+      async (
+        name: string,
+        options: LockOptions,
+        callback: (lock: Lock | null) => unknown
+      ) =>
+        callback(
+          asTestDouble<Lock>({ mode: options.mode ?? "exclusive", name })
+        )
     );
     setLocksSupport(request);
     const { result } = await renderHook(() => useWebLock("my-lock"));
@@ -59,7 +66,11 @@ describe("useWebLock", () => {
       value = (await result.current.runExclusive(() => 42)) ?? 0;
     });
 
-    expect(request).toHaveBeenCalledWith("my-lock", expect.any(Object), expect.any(Function));
+    expect(request).toHaveBeenCalledWith(
+      "my-lock",
+      expect.any(Object),
+      expect.any(Function)
+    );
     expect(value).toBe(42);
     expect(result.current.status).toBe("released");
   });
@@ -109,7 +120,9 @@ describe("useWebLock", () => {
 
 describe("useWebLock option stability", () => {
   it("keeps runExclusive stable across renders with an inline options object", async () => {
-    const { rerender, result } = await renderHook(() => useWebLock("cart", { mode: "shared" }));
+    const { rerender, result } = await renderHook(() =>
+      useWebLock("cart", { mode: "shared" })
+    );
     const first = result.current.runExclusive;
 
     await rerender();

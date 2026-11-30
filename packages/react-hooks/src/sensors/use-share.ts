@@ -31,8 +31,10 @@ export const useShare = (): UseShareResult => {
 
   const canShare = useCallback(
     (data?: ShareData): boolean =>
-      typeof navigator.canShare === "function" ? navigator.canShare(data) : isSupported(),
-    [],
+      typeof navigator.canShare === "function"
+        ? navigator.canShare(data)
+        : isSupported(),
+    []
   );
 
   return { canShare, share, supported };

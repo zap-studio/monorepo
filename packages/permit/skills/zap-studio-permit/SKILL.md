@@ -11,7 +11,6 @@ Type-safe, declarative authorization. A policy answers "can this context perform
 
 ```ts
 import type { Actions, Resources } from "@zap-studio/permit";
-
 import { z } from "zod";
 
 const resources = {

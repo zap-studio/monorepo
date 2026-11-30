@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import { act, renderHook } from "../../tests/_react.ts";
 import { usePreferredLanguage } from "./use-preferred-language.ts";
 
-const setNavigatorLanguage = (language: string, languages: readonly string[]) => {
+const setNavigatorLanguage = (
+  language: string,
+  languages: readonly string[]
+) => {
   Object.defineProperty(navigator, "language", {
     configurable: true,
     get: () => language,
@@ -20,7 +23,10 @@ describe("usePreferredLanguage", () => {
 
     const { result } = await renderHook(() => usePreferredLanguage());
 
-    expect(result.current).toEqual({ language: "fr-FR", languages: ["fr-FR", "en-US"] });
+    expect(result.current).toEqual({
+      language: "fr-FR",
+      languages: ["fr-FR", "en-US"],
+    });
   });
 
   it("updates when the languagechange event fires", async () => {

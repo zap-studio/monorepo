@@ -15,9 +15,8 @@ You also need a schema library that implements [Standard Schema](https://standar
 ## Quick Start
 
 ```ts
-import type { Resources, Actions } from "@zap-studio/permit";
-
 import { ConsoleLogger } from "@zap-studio/logger";
+import type { Resources, Actions } from "@zap-studio/permit";
 import { createPolicy, allow, deny, when } from "@zap-studio/permit";
 import { z } from "zod";
 

@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
@@ -11,7 +10,9 @@ import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
  * and `usePictureInPicture`, which both need to attach a native listener
  * to a ref'd element once it exists.
  */
-export const useTrackedRefElement = <T extends HTMLElement>(ref: RefObject<T | null>): T | null => {
+export const useTrackedRefElement = <T extends HTMLElement>(
+  ref: RefObject<T | null>
+): T | null => {
   const [element, setElement] = useState<T | null>(null);
   useIsomorphicLayoutEffect(() => {
     setElement(ref.current);

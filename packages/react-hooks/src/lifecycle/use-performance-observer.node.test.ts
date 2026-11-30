@@ -5,7 +5,9 @@ import { describe, expect, it, vi } from "vitest";
 import { usePerformanceObserver } from "./use-performance-observer.ts";
 
 const TestComponent = () => {
-  const { supported } = usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] });
+  const { supported } = usePerformanceObserver(vi.fn(), {
+    entryTypes: ["longtask"],
+  });
   return supported ? "true" : "false";
 };
 

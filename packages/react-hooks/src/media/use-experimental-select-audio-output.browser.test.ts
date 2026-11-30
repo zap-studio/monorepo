@@ -10,7 +10,7 @@ const notAllowedError = (): Error => {
 };
 
 const setSelectAudioOutput = (
-  selectAudioOutput: ((options?: unknown) => Promise<unknown>) | undefined,
+  selectAudioOutput: ((options?: unknown) => Promise<unknown>) | undefined
 ) => {
   Object.defineProperty(navigator, "mediaDevices", {
     configurable: true,
@@ -26,7 +26,9 @@ describe("useExperimentalSelectAudioOutput", () => {
   it("reports supported: false when selectAudioOutput is unavailable", async () => {
     setSelectAudioOutput(undefined);
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
     expect(result.current.supported).toBe(false);
   });
@@ -34,7 +36,9 @@ describe("useExperimentalSelectAudioOutput", () => {
   it("reports supported: true when MediaDevices.selectAudioOutput exists", async () => {
     setSelectAudioOutput(vi.fn());
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
     expect(result.current.supported).toBe(true);
   });
@@ -42,12 +46,20 @@ describe("useExperimentalSelectAudioOutput", () => {
   it("selectAudioOutput() forwards options and resolves the picked device", async () => {
     const selectAudioOutput = vi
       .fn<() => Promise<{ deviceId: string; kind: string; label: string }>>()
-      .mockResolvedValue({ deviceId: "abc", kind: "audiooutput", label: "Speakers" });
+      .mockResolvedValue({
+        deviceId: "abc",
+        kind: "audiooutput",
+        label: "Speakers",
+      });
     setSelectAudioOutput(selectAudioOutput);
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
-    await expect(result.current.selectAudioOutput({ deviceId: "abc" })).resolves.toEqual({
+    await expect(
+      result.current.selectAudioOutput({ deviceId: "abc" })
+    ).resolves.toEqual({
       deviceId: "abc",
       kind: "audiooutput",
       label: "Speakers",
@@ -58,7 +70,9 @@ describe("useExperimentalSelectAudioOutput", () => {
   it("selectAudioOutput() resolves undefined when the user cancels or is blocked", async () => {
     setSelectAudioOutput(() => Promise.reject(notAllowedError()));
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
     await expect(result.current.selectAudioOutput()).resolves.toBeUndefined();
   });
@@ -66,15 +80,21 @@ describe("useExperimentalSelectAudioOutput", () => {
   it("selectAudioOutput() rethrows other errors", async () => {
     setSelectAudioOutput(() => Promise.reject(new Error("no devices")));
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
-    await expect(result.current.selectAudioOutput()).rejects.toThrow("no devices");
+    await expect(result.current.selectAudioOutput()).rejects.toThrow(
+      "no devices"
+    );
   });
 
   it("selectAudioOutput() resolves undefined when unsupported", async () => {
     setSelectAudioOutput(undefined);
 
-    const { result } = await renderHook(() => useExperimentalSelectAudioOutput());
+    const { result } = await renderHook(() =>
+      useExperimentalSelectAudioOutput()
+    );
 
     await expect(result.current.selectAudioOutput()).resolves.toBeUndefined();
   });

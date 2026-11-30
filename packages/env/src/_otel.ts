@@ -7,7 +7,6 @@
  */
 
 import type { Tracer } from "@opentelemetry/api";
-
 import { SpanKind, SpanStatusCode, trace } from "@opentelemetry/api";
 
 import pkg from "../package.json" with { type: "json" };

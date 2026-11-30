@@ -54,9 +54,12 @@ describe("useThrottle", () => {
   it("always calls the latest callback reference", async () => {
     const firstCallback = vi.fn<(value: string) => void>();
     const secondCallback = vi.fn<(value: string) => void>();
-    const { result, rerender } = await renderHook(({ callback }) => useThrottle(callback, 500), {
-      initialProps: { callback: firstCallback },
-    });
+    const { result, rerender } = await renderHook(
+      ({ callback }) => useThrottle(callback, 500),
+      {
+        initialProps: { callback: firstCallback },
+      }
+    );
 
     await rerender({ callback: secondCallback });
     await act(() => {
@@ -75,7 +78,9 @@ describe("useThrottle", () => {
 
   it("clears the cooldown timer on unmount", async () => {
     const callback = vi.fn<(value: string) => void>();
-    const { result, unmount } = await renderHook(() => useThrottle(callback, 500));
+    const { result, unmount } = await renderHook(() =>
+      useThrottle(callback, 500)
+    );
 
     await act(() => {
       result.current("a");

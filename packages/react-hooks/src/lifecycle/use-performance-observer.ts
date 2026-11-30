@@ -29,7 +29,7 @@ const isSupported = (): boolean => typeof PerformanceObserver !== "undefined";
  */
 export const usePerformanceObserver = (
   callback: PerformanceObserverCallback,
-  options: PerformanceObserverInit,
+  options: PerformanceObserverInit
 ): UsePerformanceObserverResult => {
   const supported = isSupported();
   const callbackRef = useRef(callback);

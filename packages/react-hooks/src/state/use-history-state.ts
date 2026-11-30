@@ -16,8 +16,9 @@ interface HistoryStack<T> {
   present: T;
 }
 
-const isNonEmptyStack = <T>(entries: readonly T[]): entries is readonly [T, ...T[]] =>
-  entries.length > 0;
+const isNonEmptyStack = <T>(
+  entries: readonly T[]
+): entries is readonly [T, ...T[]] => entries.length > 0;
 
 /** The shape returned by `useHistoryState`. */
 export interface UseHistoryStateResult<T> {
@@ -49,7 +50,7 @@ export interface UseHistoryStateResult<T> {
  */
 export const useHistoryState = <T>(
   initialValue: T,
-  capacity: number = DEFAULT_CAPACITY,
+  capacity: number = DEFAULT_CAPACITY
 ): UseHistoryStateResult<T> => {
   const [stack, setStack] = useState<HistoryStack<T>>({
     future: [],

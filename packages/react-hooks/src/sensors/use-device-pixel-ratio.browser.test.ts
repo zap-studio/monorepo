@@ -5,25 +5,34 @@ import { asTestDouble } from "../../tests/_test-double.ts";
 import { useDevicePixelRatio } from "./use-device-pixel-ratio.ts";
 
 const setDevicePixelRatio = (value: number) => {
-  Object.defineProperty(window, "devicePixelRatio", { configurable: true, value });
+  Object.defineProperty(window, "devicePixelRatio", {
+    configurable: true,
+    value,
+  });
 };
 
 const createMatchMediaMock = () => {
-  const lists: { query: string; matchMediaList: MediaQueryList; listener?: () => void }[] = [];
+  const lists: {
+    query: string;
+    matchMediaList: MediaQueryList;
+    listener?: () => void;
+  }[] = [];
 
-  const matchMedia = vi.fn<(query: string) => MediaQueryList>((query: string) => {
-    const list = asTestDouble<MediaQueryList>({
-      addEventListener: (_type: "change", listener: () => void) => {
-        const entry = lists.find((item) => item.matchMediaList === list);
-        if (entry) {
-          entry.listener = listener;
-        }
-      },
-      removeEventListener: () => {},
-    });
-    lists.push({ matchMediaList: list, query });
-    return list;
-  });
+  const matchMedia = vi.fn<(query: string) => MediaQueryList>(
+    (query: string) => {
+      const list = asTestDouble<MediaQueryList>({
+        addEventListener: (_type: "change", listener: () => void) => {
+          const entry = lists.find((item) => item.matchMediaList === list);
+          if (entry) {
+            entry.listener = listener;
+          }
+        },
+        removeEventListener: () => {},
+      });
+      lists.push({ matchMediaList: list, query });
+      return list;
+    }
+  );
 
   return {
     fireLatestChange: () => {

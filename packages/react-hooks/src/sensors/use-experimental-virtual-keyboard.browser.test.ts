@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { VirtualKeyboard } from "./use-experimental-virtual-keyboard.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { VirtualKeyboard } from "./use-experimental-virtual-keyboard.ts";
 import { useExperimentalVirtualKeyboard } from "./use-experimental-virtual-keyboard.ts";
 
 const createVirtualKeyboardMock = (initial: {
@@ -30,12 +29,20 @@ const createVirtualKeyboardMock = (initial: {
 };
 
 const setNavigatorVirtualKeyboard = (keyboard: VirtualKeyboard | undefined) => {
-  Object.defineProperty(navigator, "virtualKeyboard", { configurable: true, value: keyboard });
+  Object.defineProperty(navigator, "virtualKeyboard", {
+    configurable: true,
+    value: keyboard,
+  });
 };
 
 describe("useExperimentalVirtualKeyboard", () => {
   it("reports the current on-screen keyboard bounding rect", async () => {
-    const { keyboard } = createVirtualKeyboardMock({ height: 300, width: 400, x: 0, y: 500 });
+    const { keyboard } = createVirtualKeyboardMock({
+      height: 300,
+      width: 400,
+      x: 0,
+      y: 500,
+    });
     setNavigatorVirtualKeyboard(keyboard);
 
     const { result } = await renderHook(() => useExperimentalVirtualKeyboard());
@@ -44,7 +51,12 @@ describe("useExperimentalVirtualKeyboard", () => {
   });
 
   it("updates when the keyboard fires a geometrychange event", async () => {
-    const { keyboard, setRect } = createVirtualKeyboardMock({ height: 0, width: 0, x: 0, y: 0 });
+    const { keyboard, setRect } = createVirtualKeyboardMock({
+      height: 0,
+      width: 0,
+      x: 0,
+      y: 0,
+    });
     setNavigatorVirtualKeyboard(keyboard);
 
     const { result } = await renderHook(() => useExperimentalVirtualKeyboard());

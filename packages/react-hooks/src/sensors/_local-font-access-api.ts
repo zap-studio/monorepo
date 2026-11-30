@@ -12,7 +12,9 @@ export interface QueryLocalFontsOptions {
   postscriptNames?: string[];
 }
 
-type QueryLocalFonts = (options?: QueryLocalFontsOptions) => Promise<LocalFontData[]>;
+type QueryLocalFonts = (
+  options?: QueryLocalFontsOptions
+) => Promise<LocalFontData[]>;
 
 interface WindowWithQueryLocalFonts {
   queryLocalFonts?: QueryLocalFonts;

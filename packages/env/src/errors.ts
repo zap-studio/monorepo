@@ -78,7 +78,9 @@ export class EnvironmentValidationError extends Error {
    *
    * @param issues - The validation issues for each key, as returned by the Standard Schema.
    */
-  constructor(issues: Readonly<Record<string, readonly StandardSchemaV1.Issue[]>>) {
+  constructor(
+    issues: Readonly<Record<string, readonly StandardSchemaV1.Issue[]>>
+  ) {
     const invalidKeys = Object.keys(issues);
     invalidKeys.sort();
     super(`Invalid environment variables: ${invalidKeys.join(", ")}`);
@@ -120,7 +122,7 @@ export class EnvironmentAccessError extends Error {
    */
   constructor(key: string) {
     super(
-      `Attempted to access server-side environment variable "${key}" on the client. This is a server-only variable and is not exposed to the client bundle.`,
+      `Attempted to access server-side environment variable "${key}" on the client. This is a server-only variable and is not exposed to the client bundle.`
     );
     this.name = "EnvironmentAccessError";
     this.key = key;

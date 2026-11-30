@@ -23,7 +23,10 @@ class MockEventSource extends EventTarget {
 
 const installMockEventSource = () => {
   MockEventSource.instances.length = 0;
-  Object.defineProperty(window, "EventSource", { configurable: true, value: MockEventSource });
+  Object.defineProperty(window, "EventSource", {
+    configurable: true,
+    value: MockEventSource,
+  });
 };
 
 afterEach(() => {
@@ -57,7 +60,9 @@ describe("useEventSource", () => {
     const { result } = await renderHook(() => useEventSource(STREAM_URL));
 
     await act(async () => {
-      MockEventSource.instances[0]?.dispatchEvent(new MessageEvent("message", { data: "hello" }));
+      MockEventSource.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: "hello" })
+      );
     });
 
     expect(result.current.data).toBe("hello");
@@ -104,7 +109,9 @@ describe("useEventSource", () => {
     await rerender({ url: "https://b.example.com/stream" });
 
     expect(MockEventSource.instances).toHaveLength(2);
-    expect(MockEventSource.instances[1]?.url).toBe("https://b.example.com/stream");
+    expect(MockEventSource.instances[1]?.url).toBe(
+      "https://b.example.com/stream"
+    );
   });
 
   it("closes the source and removes listeners on unmount", async () => {

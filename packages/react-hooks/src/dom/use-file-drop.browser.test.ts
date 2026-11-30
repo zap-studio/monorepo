@@ -2,9 +2,8 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UseFileDropResult } from "./use-file-drop.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
+import type { UseFileDropResult } from "./use-file-drop.ts";
 import { useDropzone, useFileDrop } from "./use-file-drop.ts";
 
 interface MutableBox {
@@ -45,7 +44,9 @@ describe("useFileDrop", () => {
     const zone = await renderDropzone(() => {});
 
     await act(() => {
-      zone.current.ref.current?.dispatchEvent(new DragEvent("dragenter", { cancelable: true }));
+      zone.current.ref.current?.dispatchEvent(
+        new DragEvent("dragenter", { cancelable: true })
+      );
     });
 
     expect(zone.current.isOver).toBe(true);
@@ -55,7 +56,9 @@ describe("useFileDrop", () => {
     const zone = await renderDropzone(() => {});
 
     await act(() => {
-      zone.current.ref.current?.dispatchEvent(new DragEvent("dragenter", { cancelable: true }));
+      zone.current.ref.current?.dispatchEvent(
+        new DragEvent("dragenter", { cancelable: true })
+      );
     });
     expect(zone.current.isOver).toBe(true);
 
@@ -72,11 +75,15 @@ describe("useFileDrop", () => {
     const file = new File(["hello"], "hello.txt", { type: "text/plain" });
 
     await act(() => {
-      zone.current.ref.current?.dispatchEvent(new DragEvent("dragenter", { cancelable: true }));
+      zone.current.ref.current?.dispatchEvent(
+        new DragEvent("dragenter", { cancelable: true })
+      );
     });
 
     await act(() => {
-      zone.current.ref.current?.dispatchEvent(dragEventWithFiles("drop", [file]));
+      zone.current.ref.current?.dispatchEvent(
+        dragEventWithFiles("drop", [file])
+      );
     });
 
     expect(onDrop).toHaveBeenCalledTimes(1);
@@ -120,7 +127,9 @@ describe("useFileDrop", () => {
         },
       });
     };
-    const { rerender } = await render(createElement(TestComponent, { onDrop: first }));
+    const { rerender } = await render(
+      createElement(TestComponent, { onDrop: first })
+    );
 
     await rerender(createElement(TestComponent, { onDrop: second }));
     await act(() => {
@@ -132,7 +141,9 @@ describe("useFileDrop", () => {
   });
 
   it("does not attach listeners when no element is attached to the ref", async () => {
-    await expect(renderHook(() => useFileDrop(() => {}))).resolves.not.toThrow();
+    await expect(
+      renderHook(() => useFileDrop(() => {}))
+    ).resolves.not.toThrow();
   });
 
   it("removes listeners on unmount", async () => {
@@ -162,7 +173,9 @@ describe("useFileDrop ref tracking", () => {
       latest = useFileDrop<HTMLDivElement>(onDrop);
       return show ? createElement("div", { ref: latest.ref }) : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     await rerender(createElement(TestComponent, { show: true }));
     const file = new File(["x"], "late.txt", { type: "text/plain" });

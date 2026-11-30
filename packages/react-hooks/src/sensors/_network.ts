@@ -32,11 +32,17 @@ const getConnection = (): NetworkInformation | undefined =>
 const readNetworkState = (): NetworkState => {
   const connection = getConnection();
   return {
-    ...(connection?.downlink !== undefined && { downlink: connection.downlink }),
-    ...(connection?.effectiveType !== undefined && { effectiveType: connection.effectiveType }),
+    ...(connection?.downlink !== undefined && {
+      downlink: connection.downlink,
+    }),
+    ...(connection?.effectiveType !== undefined && {
+      effectiveType: connection.effectiveType,
+    }),
     online: navigator.onLine,
     ...(connection?.rtt !== undefined && { rtt: connection.rtt }),
-    ...(connection?.saveData !== undefined && { saveData: connection.saveData }),
+    ...(connection?.saveData !== undefined && {
+      saveData: connection.saveData,
+    }),
   };
 };
 

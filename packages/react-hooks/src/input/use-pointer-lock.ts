@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** The shape returned by `usePointerLock`. */
@@ -12,7 +11,8 @@ export interface UsePointerLockResult<T extends Element> {
 }
 
 const isSupported = (): boolean =>
-  typeof document !== "undefined" && typeof document.exitPointerLock === "function";
+  typeof document !== "undefined" &&
+  typeof document.exitPointerLock === "function";
 
 /**
  * Wraps the browser's Pointer Lock API for a single element. Attach
@@ -32,7 +32,9 @@ const isSupported = (): boolean =>
  * return <canvas ref={ref} onClick={() => request()} />;
  * ```
  */
-export const usePointerLock = <T extends Element = HTMLElement>(): UsePointerLockResult<T> => {
+export const usePointerLock = <
+  T extends Element = HTMLElement,
+>(): UsePointerLockResult<T> => {
   const supported = isSupported();
   const ref = useRef<T | null>(null);
   const [locked, setLocked] = useState(false);
@@ -57,12 +59,17 @@ export const usePointerLock = <T extends Element = HTMLElement>(): UsePointerLoc
     }
 
     const handlePointerLockChange = () => {
-      setLocked(ref.current !== null && document.pointerLockElement === ref.current);
+      setLocked(
+        ref.current !== null && document.pointerLockElement === ref.current
+      );
     };
 
     document.addEventListener("pointerlockchange", handlePointerLockChange);
     return () => {
-      document.removeEventListener("pointerlockchange", handlePointerLockChange);
+      document.removeEventListener(
+        "pointerlockchange",
+        handlePointerLockChange
+      );
     };
   }, []);
 

@@ -4,7 +4,7 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { useUserActivation } from "./use-user-activation.ts";
 
 const setUserActivation = (
-  activation: { hasBeenActive: boolean; isActive: boolean } | undefined,
+  activation: { hasBeenActive: boolean; isActive: boolean } | undefined
 ) => {
   Object.defineProperty(navigator, "userActivation", {
     configurable: true,

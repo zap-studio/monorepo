@@ -13,10 +13,11 @@ export interface SetSearchParamsOptions {
 /** The setter returned by `useSearchParams`. */
 export type SetSearchParams = (
   next: SearchParamsInit | ((prev: URLSearchParams) => SearchParamsInit),
-  options?: SetSearchParamsOptions,
+  options?: SetSearchParamsOptions
 ) => void;
 
-const readSearchParams = (): URLSearchParams => new URLSearchParams(location.search);
+const readSearchParams = (): URLSearchParams =>
+  new URLSearchParams(location.search);
 
 const buildUrl = (params: URLSearchParams): string => {
   const query = params.size > 0 ? `?${params.toString()}` : "";
@@ -41,7 +42,7 @@ const buildUrl = (params: URLSearchParams): string => {
  */
 export const useSearchParams = (): [URLSearchParams, SetSearchParams] => {
   const [searchParams, setSearchParamsState] = useState<URLSearchParams>(() =>
-    typeof window === "undefined" ? new URLSearchParams() : readSearchParams(),
+    typeof window === "undefined" ? new URLSearchParams() : readSearchParams()
   );
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export const useSearchParams = (): [URLSearchParams, SetSearchParams] => {
       }
       setSearchParamsState(nextParams);
     },
-    [searchParams],
+    [searchParams]
   );
 
   return [searchParams, setSearchParams];

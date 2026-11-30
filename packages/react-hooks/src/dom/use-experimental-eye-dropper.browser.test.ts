@@ -29,7 +29,7 @@ describe("useExperimentalEyeDropper", () => {
         open() {
           return Promise.resolve({ sRGBHex: "#000000" });
         }
-      },
+      }
     );
 
     const { result } = await renderHook(() => useExperimentalEyeDropper());
@@ -44,7 +44,7 @@ describe("useExperimentalEyeDropper", () => {
         open() {
           return Promise.resolve({ sRGBHex: "#ff0000" });
         }
-      },
+      }
     );
 
     const { result } = await renderHook(() => useExperimentalEyeDropper());
@@ -58,7 +58,7 @@ describe("useExperimentalEyeDropper", () => {
         open() {
           return Promise.reject(abortError());
         }
-      },
+      }
     );
 
     const { result } = await renderHook(() => useExperimentalEyeDropper());
@@ -72,7 +72,7 @@ describe("useExperimentalEyeDropper", () => {
         open() {
           return Promise.reject(new Error("permission error"));
         }
-      },
+      }
     );
 
     const { result } = await renderHook(() => useExperimentalEyeDropper());

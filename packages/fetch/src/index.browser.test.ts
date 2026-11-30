@@ -1,11 +1,19 @@
 import type { Logger } from "@zap-studio/logger";
 import type { StandardSchemaV1 } from "@zap-studio/validation";
-import type { Mock } from "vitest";
-
 import { isStandardSchema } from "@zap-studio/validation";
 import { ValidationError } from "@zap-studio/validation/errors";
 import { type } from "arktype";
-import { array, boolean, email, number, object, optional, pipe, string } from "valibot";
+import {
+  array,
+  boolean,
+  email,
+  number,
+  object,
+  optional,
+  pipe,
+  string,
+} from "valibot";
+import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
@@ -13,7 +21,10 @@ import { FetchError } from "./errors.ts";
 import { $fetch, api, createFetch, GLOBAL_DEFAULTS } from "./index.ts";
 
 /** The arguments a recorded `fetch` call was made with. Throws when that call never happened. */
-const fetchCall = (mock: Mock<typeof fetch>, index = 0): Parameters<typeof fetch> => {
+const fetchCall = (
+  mock: Mock<typeof fetch>,
+  index = 0
+): Parameters<typeof fetch> => {
   const call = mock.mock.calls[index];
   if (!call) {
     throw new Error(`fetch was not called ${index + 1} time(s)`);
@@ -51,7 +62,9 @@ const fetchCallRequest = (mock: Mock<typeof fetch>, index = 0): Request => {
 /** The value of a passing validation result. Throws when the result carries issues instead. */
 const validatedValue = <T>(result: StandardSchemaV1.Result<T>): T => {
   if (result.issues) {
-    throw new Error(`expected validation to pass, got ${JSON.stringify(result.issues)}`);
+    throw new Error(
+      `expected validation to pass, got ${JSON.stringify(result.issues)}`
+    );
   }
   return result.value;
 };
@@ -115,7 +128,9 @@ const createRecordingLogger = (): Logger & {
   };
 };
 
-const captureRejectedError = async (run: () => Promise<unknown>): Promise<unknown> => {
+const captureRejectedError = async (
+  run: () => Promise<unknown>
+): Promise<unknown> => {
   try {
     await run();
   } catch (error) {
@@ -178,7 +193,7 @@ describe("$fetch basic functionality", () => {
         credentials: "include",
         method: "POST",
         mode: "cors",
-      }),
+      })
     );
   });
 
@@ -193,7 +208,10 @@ describe("$fetch basic functionality", () => {
 
       await $fetch(TEST_URL, { method });
 
-      expect(fetchMock).toHaveBeenCalledWith(TEST_URL, expect.objectContaining({ method }));
+      expect(fetchMock).toHaveBeenCalledWith(
+        TEST_URL,
+        expect.objectContaining({ method })
+      );
 
       fetchMock.mockClear();
     }
@@ -331,14 +349,17 @@ describe("$fetch error handling", () => {
   });
 
   it("should include status and response in FetchError", async () => {
-    const mockResponse = new Response(JSON.stringify({ error: "Server Error" }), {
-      status: 500,
-      statusText: "Internal Server Error",
-    });
+    const mockResponse = new Response(
+      JSON.stringify({ error: "Server Error" }),
+      {
+        status: 500,
+        statusText: "Internal Server Error",
+      }
+    );
     fetchMock.mockResolvedValue(mockResponse);
 
     const error = await captureRejectedError(
-      async () => await $fetch("https://api.example.com/error"),
+      async () => await $fetch("https://api.example.com/error")
     );
 
     expect(asFetchError(error).status).toBe(500);
@@ -353,7 +374,7 @@ describe("$fetch error handling", () => {
     fetchMock.mockResolvedValue(mockResponse);
 
     const error = await captureRejectedError(
-      async () => await $fetch("https://api.example.com/forbidden"),
+      async () => await $fetch("https://api.example.com/forbidden")
     );
 
     expect(asFetchError(error).message).toContain("403");
@@ -427,7 +448,9 @@ describe("$fetch headers", () => {
     });
 
     const calledHeaders = fetchCallHeaders(fetchMock);
-    expect(calledHeaders.get(CONTENT_TYPE_HEADER)).toBe("application/json; charset=utf-8");
+    expect(calledHeaders.get(CONTENT_TYPE_HEADER)).toBe(
+      "application/json; charset=utf-8"
+    );
   });
 });
 describe("$fetch body handling", () => {
@@ -550,12 +573,18 @@ describe("createFetch factory creation", () => {
     const instance2 = createFetch({ baseURL: "https://api2.example.com" });
 
     await instance1.$fetch("/endpoint");
-    expect(fetchMock).toHaveBeenCalledWith("https://api1.example.com/endpoint", expect.any(Object));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api1.example.com/endpoint",
+      expect.any(Object)
+    );
 
     fetchMock.mockClear();
 
     await instance2.$fetch("/endpoint");
-    expect(fetchMock).toHaveBeenCalledWith("https://api2.example.com/endpoint", expect.any(Object));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api2.example.com/endpoint",
+      expect.any(Object)
+    );
   });
 });
 describe("createFetch baseURL", () => {
@@ -642,7 +671,10 @@ describe("createFetch baseURL", () => {
 
     await customFetch(OTHER_API_USERS_URL);
 
-    expect(fetchMock).toHaveBeenCalledWith(OTHER_API_USERS_URL, expect.any(Object));
+    expect(fetchMock).toHaveBeenCalledWith(
+      OTHER_API_USERS_URL,
+      expect.any(Object)
+    );
   });
 
   it("should resolve protocol-relative URLs with the base protocol", async () => {
@@ -657,7 +689,10 @@ describe("createFetch baseURL", () => {
 
     await customFetch("//other-api.example.com/users");
 
-    expect(fetchMock).toHaveBeenCalledWith(OTHER_API_USERS_URL, expect.any(Object));
+    expect(fetchMock).toHaveBeenCalledWith(
+      OTHER_API_USERS_URL,
+      expect.any(Object)
+    );
   });
 
   it("should work without baseURL", async () => {
@@ -781,7 +816,7 @@ describe("createFetch default options", () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       "https://api.example.com/users?locale=en&page=2",
-      expect.any(Object),
+      expect.any(Object)
     );
   });
 
@@ -836,7 +871,7 @@ describe("createFetch default options", () => {
     await expect(
       customFetch(MISSING_URL, {
         throwOnFetchError: true,
-      }),
+      })
     ).rejects.toThrow(FetchError);
   });
 
@@ -858,7 +893,7 @@ describe("createFetch default options", () => {
     await expect(
       customFetch(USER_URL, UserSchema, {
         throwOnValidationError: true,
-      }),
+      })
     ).rejects.toThrow(ValidationError);
   });
 });
@@ -987,7 +1022,7 @@ describe("createFetch custom api methods", () => {
       USER_1_URL,
       expect.objectContaining({
         method: "GET",
-      }),
+      })
     );
 
     const calledHeaders = fetchCallHeaders(fetchMock);
@@ -1021,7 +1056,10 @@ describe("api.get", () => {
 
     await api.get(USER_1_URL, UserSchema);
 
-    expect(fetchMock).toHaveBeenCalledWith(USER_1_URL, expect.objectContaining({ method: "GET" }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      USER_1_URL,
+      expect.objectContaining({ method: "GET" })
+    );
   });
 
   it("should validate GET response against schema", async () => {
@@ -1053,7 +1091,7 @@ describe("api.get", () => {
       expect.objectContaining({
         credentials: "include",
         method: "GET",
-      }),
+      })
     );
     const calledHeaders = fetchCallHeaders(fetchMock);
     expect(calledHeaders.get("Authorization")).toBe(BEARER_TOKEN_123);
@@ -1085,7 +1123,10 @@ describe("api.post", () => {
 
     await api.post(USERS_URL, UserSchema);
 
-    expect(fetchMock).toHaveBeenCalledWith(USERS_URL, expect.objectContaining({ method: "POST" }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      USERS_URL,
+      expect.objectContaining({ method: "POST" })
+    );
   });
 
   it("should validate POST response against schema", async () => {
@@ -1133,7 +1174,7 @@ describe("api.post", () => {
       expect.objectContaining({
         credentials: "same-origin",
         method: "POST",
-      }),
+      })
     );
     const calledHeaders = fetchCallHeaders(fetchMock);
     expect(calledHeaders.get("X-Custom-Header")).toBe(CUSTOM_HEADER_VALUE);
@@ -1165,7 +1206,10 @@ describe("api.put", () => {
 
     await api.put(USER_1_URL, UserSchema);
 
-    expect(fetchMock).toHaveBeenCalledWith(USER_1_URL, expect.objectContaining({ method: "PUT" }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      USER_1_URL,
+      expect.objectContaining({ method: "PUT" })
+    );
   });
 
   it("should validate PUT response against schema", async () => {
@@ -1213,7 +1257,7 @@ describe("api.put", () => {
       expect.objectContaining({
         method: "PUT",
         mode: "cors",
-      }),
+      })
     );
     const calledHeaders = fetchCallHeaders(fetchMock);
     expect(calledHeaders.get("Authorization")).toBe(BEARER_TOKEN);
@@ -1247,7 +1291,7 @@ describe("api.patch", () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       USER_1_URL,
-      expect.objectContaining({ method: "PATCH" }),
+      expect.objectContaining({ method: "PATCH" })
     );
   });
 
@@ -1296,7 +1340,7 @@ describe("api.patch", () => {
       expect.objectContaining({
         cache: "no-store",
         method: "PATCH",
-      }),
+      })
     );
     const calledHeaders = fetchCallHeaders(fetchMock);
     expect(calledHeaders.get("X-Patch-Header")).toBe("patch-value");
@@ -1330,7 +1374,7 @@ describe("api.delete", () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       USER_1_URL,
-      expect.objectContaining({ method: "DELETE" }),
+      expect.objectContaining({ method: "DELETE" })
     );
   });
 
@@ -1363,7 +1407,7 @@ describe("api.delete", () => {
       expect.objectContaining({
         credentials: "include",
         method: "DELETE",
-      }),
+      })
     );
     const calledHeaders = fetchCallHeaders(fetchMock);
     expect(calledHeaders.get("Authorization")).toBe(BEARER_TOKEN);
@@ -1407,7 +1451,9 @@ describe("api convenience methods shared behavior", () => {
     });
     fetchMock.mockResolvedValue(mockResponse);
 
-    await expect(api.get(USER_1_URL, UserSchema)).rejects.toThrow(ValidationError);
+    await expect(api.get(USER_1_URL, UserSchema)).rejects.toThrow(
+      ValidationError
+    );
   });
 
   it("should throw FetchError on non-ok response (default)", async () => {
@@ -1417,9 +1463,9 @@ describe("api convenience methods shared behavior", () => {
     });
     fetchMock.mockResolvedValue(mockResponse);
 
-    await expect(api.get("https://api.example.com/users/999", UserSchema)).rejects.toThrow(
-      FetchError,
-    );
+    await expect(
+      api.get("https://api.example.com/users/999", UserSchema)
+    ).rejects.toThrow(FetchError);
   });
 
   it("should respect throwOnValidationError option", async () => {
@@ -1443,10 +1489,14 @@ describe("api convenience methods shared behavior", () => {
     });
     fetchMock.mockResolvedValue(mockResponse);
 
-    const result = await api.get("https://api.example.com/users/999", UserSchema, {
-      throwOnFetchError: false,
-      throwOnValidationError: false,
-    });
+    const result = await api.get(
+      "https://api.example.com/users/999",
+      UserSchema,
+      {
+        throwOnFetchError: false,
+        throwOnValidationError: false,
+      }
+    );
 
     expect(result).toHaveProperty("issues");
   });
@@ -1581,7 +1631,7 @@ describe("URL and search param resolution", () => {
     });
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      "https://api.example.com/users?locale=en&page=3&from=resource&q=zap#team",
+      "https://api.example.com/users?locale=en&page=3&from=resource&q=zap#team"
     );
   });
 
@@ -1592,7 +1642,9 @@ describe("URL and search param resolution", () => {
       searchParams: new URLSearchParams({ q: "test" }),
     });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.example.com/users?q=test");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://api.example.com/users?q=test"
+    );
   });
 
   it("does not add a query string for empty search params", async () => {
@@ -1600,7 +1652,9 @@ describe("URL and search param resolution", () => {
 
     await $fetch("https://api.example.com/users#team", { searchParams: {} });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.example.com/users#team");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://api.example.com/users#team"
+    );
   });
 
   it("preserves an explicit empty fragment when adding search params", async () => {
@@ -1610,7 +1664,9 @@ describe("URL and search param resolution", () => {
       searchParams: { q: "zap" },
     });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.example.com/users?q=zap#");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://api.example.com/users?q=zap#"
+    );
   });
 
   it("merges search params before a fragment when the path already has a query", async () => {
@@ -1624,7 +1680,7 @@ describe("URL and search param resolution", () => {
     });
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      "https://api.example.com/items?sort=name&page=2#results",
+      "https://api.example.com/items?sort=name&page=2#results"
     );
   });
 });
@@ -1656,7 +1712,7 @@ describe("method helper", () => {
     expect(result).toBeInstanceOf(Response);
     expect(fetchMock).toHaveBeenCalledWith(
       USER_1_URL,
-      expect.objectContaining({ method: "DELETE" }),
+      expect.objectContaining({ method: "DELETE" })
     );
   });
 
@@ -1667,7 +1723,7 @@ describe("method helper", () => {
     await expect(
       api.put(USER_1_URL, UserSchema, {
         throwOnValidationError: true,
-      }),
+      })
     ).rejects.toThrow(ValidationError);
   });
 
@@ -1681,7 +1737,7 @@ describe("method helper", () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       USER_1_URL,
-      expect.objectContaining({ method: "PATCH" }),
+      expect.objectContaining({ method: "PATCH" })
     );
   });
 });
@@ -1718,7 +1774,11 @@ describe("@zap-studio/fetch browser runtime", () => {
     expect(sentRequest).not.toBe(request);
     expect(sentRequest.url).toBe(USERS_URL);
     expect(init.method).toBe("PATCH");
-    expect([headers.get("A"), headers.get("B"), headers.get("C")]).toStrictEqual(["1", "20", "3"]);
+    expect([
+      headers.get("A"),
+      headers.get("B"),
+      headers.get("C"),
+    ]).toStrictEqual(["1", "20", "3"]);
   });
 
   it("merges native Headers, object headers, and tuple headers", async () => {
@@ -1754,7 +1814,9 @@ describe("@zap-studio/fetch browser runtime", () => {
     });
 
     await customFetch("users#team", { searchParams: { q: "zap" } });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.example.com/users?q=zap#team");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://api.example.com/users?q=zap#team"
+    );
 
     fetchMock.mockClear();
     await $fetch("/docs/guide#intro", {
@@ -1780,7 +1842,7 @@ describe("@zap-studio/fetch browser runtime", () => {
       USERS_URL,
       expect.objectContaining({
         headers: expect.any(Headers),
-      }),
+      })
     );
   });
 
@@ -1794,7 +1856,7 @@ describe("@zap-studio/fetch browser runtime", () => {
       }),
       {
         headers: { B: "2" },
-      },
+      }
     );
 
     const request = fetchCallRequest(fetchMock);
@@ -1814,7 +1876,9 @@ describe("@zap-studio/fetch browser runtime", () => {
 
     const init = fetchCallInit(fetchMock);
     expect(init.body).toBe(JSON.stringify({ name: "Zap" }));
-    expect(new Headers(init.headers).get("content-type")).toBe("application/vnd.api+json");
+    expect(new Headers(init.headers).get("content-type")).toBe(
+      "application/vnd.api+json"
+    );
   });
 
   it("applies browser fetch defaults from createFetch", async () => {
@@ -1876,7 +1940,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema);
@@ -1897,7 +1961,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     await expect($fetch(USER_URL, schema)).rejects.toThrow(ValidationError);
@@ -1916,7 +1980,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -1939,7 +2003,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -1966,7 +2030,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USERS_URL, schema);
@@ -1983,7 +2047,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await api.get(STATUS_URL, schema);
@@ -2001,7 +2065,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 201,
         statusText: "Created",
-      }),
+      })
     );
 
     const result = await api.post(ITEMS_URL, schema, {
@@ -2025,7 +2089,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch("https://api.example.com/product", schema);
@@ -2042,7 +2106,7 @@ describe("$fetch with ArkType schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch("https://api.example.com/value", schema);
@@ -2090,7 +2154,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema);
@@ -2111,7 +2175,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     await expect($fetch(USER_URL, schema)).rejects.toThrow(ValidationError);
@@ -2130,7 +2194,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -2153,7 +2217,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -2169,7 +2233,7 @@ describe("$fetch with Valibot schemas", () => {
       object({
         id: number(),
         name: string(),
-      }),
+      })
     );
 
     const mockData = [
@@ -2182,7 +2246,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USERS_URL, schema);
@@ -2199,7 +2263,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await api.get(STATUS_URL, schema);
@@ -2217,7 +2281,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 201,
         statusText: "Created",
-      }),
+      })
     );
 
     const result = await api.post(ITEMS_URL, schema, {
@@ -2241,7 +2305,7 @@ describe("$fetch with Valibot schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch("https://api.example.com/product", schema);
@@ -2289,7 +2353,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema);
@@ -2310,7 +2374,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     await expect($fetch(USER_URL, schema)).rejects.toThrow(ValidationError);
@@ -2329,7 +2393,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -2352,7 +2416,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USER_URL, schema, {
@@ -2368,7 +2432,7 @@ describe("$fetch with Zod schemas", () => {
       z.object({
         id: z.number(),
         name: z.string(),
-      }),
+      })
     );
 
     const mockData = [
@@ -2381,7 +2445,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await $fetch(USERS_URL, schema);
@@ -2398,7 +2462,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 200,
         statusText: "OK",
-      }),
+      })
     );
 
     const result = await api.get(STATUS_URL, schema);
@@ -2416,7 +2480,7 @@ describe("$fetch with Zod schemas", () => {
         headers: { "content-type": "application/json" },
         status: 201,
         statusText: "Created",
-      }),
+      })
     );
 
     const result = await api.post(ITEMS_URL, schema, {
@@ -2442,7 +2506,9 @@ describe("logging", () => {
   it("logs the outgoing request and a debug response on success", async () => {
     const logger = createRecordingLogger();
     const { $fetch: instanceFetch } = createFetch({ logger });
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), { status: 200 })
+    );
 
     await instanceFetch(USERS_URL, { method: "POST" });
 
@@ -2471,7 +2537,7 @@ describe("logging", () => {
       throwOnFetchError: false,
     });
     fetchMock.mockResolvedValue(
-      new Response(null, { status: 500, statusText: "Internal Server Error" }),
+      new Response(null, { status: 500, statusText: "Internal Server Error" })
     );
 
     await instanceFetch(USERS_URL);
@@ -2499,10 +2565,12 @@ describe("logging", () => {
     const { $fetch: instanceFetch } = createFetch({ logger });
     const schema = z.object({ id: z.number() });
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ id: NOT_A_NUMBER_VALUE }), { status: 200 }),
+      new Response(JSON.stringify({ id: NOT_A_NUMBER_VALUE }), { status: 200 })
     );
 
-    await expect(instanceFetch(USER_1_URL, schema)).rejects.toBeInstanceOf(ValidationError);
+    await expect(instanceFetch(USER_1_URL, schema)).rejects.toBeInstanceOf(
+      ValidationError
+    );
 
     const errorCall = logger.calls.find((call) => call.level === "error");
     expect(errorCall?.message).toBe("fetch validation failed");
@@ -2514,7 +2582,7 @@ describe("logging", () => {
     const { $fetch: instanceFetch } = createFetch({ logger });
     const schema = z.object({ id: z.number() });
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ id: NOT_A_NUMBER_VALUE }), { status: 200 }),
+      new Response(JSON.stringify({ id: NOT_A_NUMBER_VALUE }), { status: 200 })
     );
 
     const result = await instanceFetch(USER_1_URL, schema, {

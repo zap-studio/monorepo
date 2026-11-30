@@ -4,7 +4,10 @@ import { renderHook } from "../../tests/_react.ts";
 import { useExperimentalUserAgentData } from "./use-experimental-user-agent-data.ts";
 
 const setUserAgentData = (data: unknown) => {
-  Object.defineProperty(navigator, "userAgentData", { configurable: true, value: data });
+  Object.defineProperty(navigator, "userAgentData", {
+    configurable: true,
+    value: data,
+  });
 };
 
 describe("useExperimentalUserAgentData", () => {
@@ -15,7 +18,9 @@ describe("useExperimentalUserAgentData", () => {
       platform: "macOS",
     });
 
-    const { result, unmount } = await renderHook(() => useExperimentalUserAgentData());
+    const { result, unmount } = await renderHook(() =>
+      useExperimentalUserAgentData()
+    );
 
     expect(result.current).toEqual({
       brands: [{ brand: "Chromium", version: "130" }],

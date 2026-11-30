@@ -45,7 +45,9 @@ const createSensorMock = (reading: { x: number; y: number; z: number }) => {
   };
 };
 
-const stubGyroscope = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubGyroscope = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const GyroscopeCtor = vi
     .fn<
       () =>
@@ -125,7 +127,10 @@ describe("useExperimentalGyroscope", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ x: 0, y: 0, z: 0 });
     stubGyroscope(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
     const { result } = await renderHook(() => useExperimentalGyroscope());
 

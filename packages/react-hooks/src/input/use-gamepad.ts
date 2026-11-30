@@ -3,7 +3,10 @@ import { useCallback, useRef, useSyncExternalStore } from "react";
 const EMPTY_GAMEPADS: Gamepad[] = [];
 
 const readGamepads = (): Gamepad[] => {
-  if (typeof navigator === "undefined" || typeof navigator.getGamepads !== "function") {
+  if (
+    typeof navigator === "undefined" ||
+    typeof navigator.getGamepads !== "function"
+  ) {
     return EMPTY_GAMEPADS;
   }
   const pads: Gamepad[] = [];
@@ -15,7 +18,13 @@ const readGamepads = (): Gamepad[] => {
   return pads;
 };
 
-const COMPARED_FIELDS = ["id", "index", "mapping", "connected", "timestamp"] as const;
+const COMPARED_FIELDS = [
+  "id",
+  "index",
+  "mapping",
+  "connected",
+  "timestamp",
+] as const;
 
 const gamepadEqual = (a: Gamepad, b: Gamepad | undefined): boolean =>
   COMPARED_FIELDS.every((field) => a[field] === b?.[field]);

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { EnvironmentAccessError, EnvironmentError, EnvironmentValidationError } from "./errors.ts";
+import {
+  EnvironmentAccessError,
+  EnvironmentError,
+  EnvironmentValidationError,
+} from "./errors.ts";
 
 describe("EnvironmentError", () => {
   it("sets the message and name", () => {
@@ -25,7 +29,9 @@ describe("EnvironmentValidationError", () => {
   });
 
   it("includes the invalid keys in the message without leaking values", () => {
-    const error = new EnvironmentValidationError({ SECRET: [{ message: "Required" }] });
+    const error = new EnvironmentValidationError({
+      SECRET: [{ message: "Required" }],
+    });
 
     expect(error.message).toContain("SECRET");
   });

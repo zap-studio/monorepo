@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useTrackedRefElement } from "../lifecycle/_tracked-ref-element.ts";
@@ -15,7 +14,8 @@ export interface UsePopoverResult<T extends HTMLElement> {
 }
 
 const isSupported = (): boolean =>
-  typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.togglePopover === "function";
+  typeof HTMLElement !== "undefined" &&
+  typeof HTMLElement.prototype.togglePopover === "function";
 
 /**
  * Wraps the browser's built-in Popover API for a single ref'd element.
@@ -42,7 +42,9 @@ const isSupported = (): boolean =>
  * </>;
  * ```
  */
-export const usePopover = <T extends HTMLElement = HTMLElement>(): UsePopoverResult<T> => {
+export const usePopover = <
+  T extends HTMLElement = HTMLElement,
+>(): UsePopoverResult<T> => {
   const supported = isSupported();
   const ref = useRef<T | null>(null);
   const [isOpen, setIsOpen] = useState(false);

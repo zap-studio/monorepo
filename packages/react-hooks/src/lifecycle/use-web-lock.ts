@@ -6,12 +6,15 @@ export type WebLockStatus = "error" | "holding" | "idle" | "released";
 /** The shape returned by `useWebLock`. */
 export interface UseWebLockResult {
   error: Error | undefined;
-  runExclusive: <T>(callback: (lock: Lock | null) => Promise<T> | T) => Promise<T | undefined>;
+  runExclusive: <T>(
+    callback: (lock: Lock | null) => Promise<T> | T
+  ) => Promise<T | undefined>;
   status: WebLockStatus;
   supported: boolean;
 }
 
-const isSupported = (): boolean => typeof navigator !== "undefined" && Boolean(navigator.locks);
+const isSupported = (): boolean =>
+  typeof navigator !== "undefined" && Boolean(navigator.locks);
 
 /**
  * Wraps the Web Locks API. This lets you run code so that only one tab or
@@ -29,7 +32,10 @@ const isSupported = (): boolean => typeof navigator !== "undefined" && Boolean(n
  * const total = await runExclusive(() => mergeCartFromOtherTabs());
  * ```
  */
-export const useWebLock = (name: string, options?: LockOptions): UseWebLockResult => {
+export const useWebLock = (
+  name: string,
+  options?: LockOptions
+): UseWebLockResult => {
   const supported = isSupported();
   const [status, setStatus] = useState<WebLockStatus>("idle");
   const [error, setError] = useState<Error | undefined>(undefined);
@@ -40,7 +46,9 @@ export const useWebLock = (name: string, options?: LockOptions): UseWebLockResul
   });
 
   const runExclusive = useCallback(
-    async <T>(callback: (lock: Lock | null) => Promise<T> | T): Promise<T | undefined> => {
+    async <T>(
+      callback: (lock: Lock | null) => Promise<T> | T
+    ): Promise<T | undefined> => {
       if (!isSupported()) {
         setError(new Error("Web Locks API is not supported by this browser."));
         setStatus("error");
@@ -55,7 +63,7 @@ export const useWebLock = (name: string, options?: LockOptions): UseWebLockResul
           async (lock) => {
             setStatus("holding");
             return await callback(lock);
-          },
+          }
         );
         setStatus("released");
         return result;
@@ -65,7 +73,7 @@ export const useWebLock = (name: string, options?: LockOptions): UseWebLockResul
         return undefined;
       }
     },
-    [name],
+    [name]
   );
 
   return { error, runExclusive, status, supported };

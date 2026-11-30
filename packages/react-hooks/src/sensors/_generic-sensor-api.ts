@@ -9,7 +9,9 @@ export interface GenericSensorErrorEvent extends Event {
 export interface GenericSensorInstance extends EventTarget {
   readonly activated: boolean;
   readonly hasReading: boolean;
-  onerror: ((this: GenericSensorInstance, event: GenericSensorErrorEvent) => void) | null;
+  onerror:
+    | ((this: GenericSensorInstance, event: GenericSensorErrorEvent) => void)
+    | null;
   onreading: ((this: GenericSensorInstance, event: Event) => void) | null;
   start: () => void;
   stop: () => void;
@@ -21,7 +23,7 @@ export interface GenericSensorOptions {
 }
 
 type GenericSensorConstructor<TSensor extends GenericSensorInstance> = new (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ) => TSensor;
 
 /** Every Generic Sensor API constructor this package looks up on `window`. */
@@ -39,9 +41,12 @@ export type GenericSensorConstructorName =
  * `window` widened with the sensor constructors, each optional because an
  * unsupported browser (Safari, Firefox) leaves them undefined.
  */
-type WindowWithGenericSensors<TSensor extends GenericSensorInstance> = Window & {
-  readonly [K in GenericSensorConstructorName]?: GenericSensorConstructor<TSensor>;
-};
+type WindowWithGenericSensors<TSensor extends GenericSensorInstance> =
+  Window & {
+    readonly [
+      K in GenericSensorConstructorName
+    ]?: GenericSensorConstructor<TSensor>;
+  };
 
 /**
  * Checks `typeof window === "undefined"`. Every sensor hook reads this
@@ -49,7 +54,7 @@ type WindowWithGenericSensors<TSensor extends GenericSensorInstance> = Window & 
  * rendering, not only inside an effect.
  */
 const getGenericSensorConstructor = <TSensor extends GenericSensorInstance>(
-  constructorName: GenericSensorConstructorName,
+  constructorName: GenericSensorConstructorName
 ): GenericSensorConstructor<TSensor> | undefined => {
   if (typeof window === "undefined") {
     return undefined;
@@ -75,12 +80,17 @@ export interface UseGenericSensorResult<TReading> {
  * block) or it fails later (for example, a denied permission), both cases
  * are reported through `error` instead of throwing an exception.
  */
-export const useGenericSensor = <TSensor extends GenericSensorInstance, TReading>(
+export const useGenericSensor = <
+  TSensor extends GenericSensorInstance,
+  TReading,
+>(
   constructorName: GenericSensorConstructorName,
   readReading: (sensor: TSensor) => TReading,
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseGenericSensorResult<TReading> => {
-  const supported = Boolean(getGenericSensorConstructor<TSensor>(constructorName));
+  const supported = Boolean(
+    getGenericSensorConstructor<TSensor>(constructorName)
+  );
   const [activated, setActivated] = useState(false);
   const [reading, setReading] = useState<TReading | undefined>(undefined);
   const [error, setError] = useState<DOMException | undefined>(undefined);
@@ -104,7 +114,9 @@ export const useGenericSensor = <TSensor extends GenericSensorInstance, TReading
 
     let sensor: TSensor;
     try {
-      sensor = new SensorCtor(frequency === undefined ? undefined : { frequency });
+      sensor = new SensorCtor(
+        frequency === undefined ? undefined : { frequency }
+      );
     } catch (caught) {
       setError(caught instanceof DOMException ? caught : undefined);
       return false;
@@ -128,11 +140,11 @@ export const useGenericSensor = <TSensor extends GenericSensorInstance, TReading
     () => () => {
       stop();
     },
-    [stop],
+    [stop]
   );
 
   return useMemo(
     () => ({ activated, error, reading, start, stop, supported }),
-    [activated, error, reading, start, stop, supported],
+    [activated, error, reading, start, stop, supported]
   );
 };

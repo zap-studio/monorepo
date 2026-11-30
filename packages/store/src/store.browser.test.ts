@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { StorageLike } from "./types.ts";
-
 import { createStore } from "./store.ts";
+import type { StorageLike } from "./types.ts";
 
 describe("createStore get/getState", () => {
   it("returns state only from getState", () => {
@@ -90,7 +89,8 @@ describe("createStore subscribe", () => {
         set((s) => ({ count: s.count + 1 }));
       },
     }));
-    const listener = vi.fn<(state: { count: number; increment: () => void }) => void>();
+    const listener =
+      vi.fn<(state: { count: number; increment: () => void }) => void>();
 
     store.subscribe(listener);
     store.get().increment();
@@ -107,7 +107,8 @@ describe("createStore subscribe", () => {
         set((s) => ({ count: s.count + 1 }));
       },
     }));
-    const listener = vi.fn<(state: { count: number; increment: () => void }) => void>();
+    const listener =
+      vi.fn<(state: { count: number; increment: () => void }) => void>();
 
     const unsubscribe = store.subscribe(listener);
     unsubscribe();
@@ -135,7 +136,9 @@ describe("createStore persist", () => {
     const storage = memoryStorage();
     storage.setItem(PERSIST_KEY, JSON.stringify({ count: 42 }));
 
-    const store = createStore({ count: 0 }, undefined, { persist: { key: PERSIST_KEY, storage } });
+    const store = createStore({ count: 0 }, undefined, {
+      persist: { key: PERSIST_KEY, storage },
+    });
 
     expect(store.getState()).toStrictEqual({ count: 42 });
   });
@@ -154,7 +157,9 @@ describe("createStore persist", () => {
   it("falls back to initialState when storage has nothing for the key", () => {
     const storage = memoryStorage();
 
-    const store = createStore({ count: 0 }, undefined, { persist: { key: PERSIST_KEY, storage } });
+    const store = createStore({ count: 0 }, undefined, {
+      persist: { key: PERSIST_KEY, storage },
+    });
 
     expect(store.getState()).toStrictEqual({ count: 0 });
   });
@@ -163,7 +168,9 @@ describe("createStore persist", () => {
     const storage = memoryStorage();
     storage.setItem(PERSIST_KEY, "not json");
 
-    const store = createStore({ count: 0 }, undefined, { persist: { key: PERSIST_KEY, storage } });
+    const store = createStore({ count: 0 }, undefined, {
+      persist: { key: PERSIST_KEY, storage },
+    });
 
     expect(store.getState()).toStrictEqual({ count: 0 });
   });
@@ -172,7 +179,9 @@ describe("createStore persist", () => {
     const storage = memoryStorage();
     storage.setItem(PERSIST_KEY, "42");
 
-    const store = createStore({ count: 0 }, undefined, { persist: { key: PERSIST_KEY, storage } });
+    const store = createStore({ count: 0 }, undefined, {
+      persist: { key: PERSIST_KEY, storage },
+    });
 
     expect(store.getState()).toStrictEqual({ count: 0 });
   });
@@ -186,12 +195,14 @@ describe("createStore persist", () => {
           set((s) => ({ count: s.count + 1 }));
         },
       }),
-      { persist: { key: PERSIST_KEY, storage } },
+      { persist: { key: PERSIST_KEY, storage } }
     );
 
     store.get().increment();
 
-    expect(JSON.parse(storage.getItem(PERSIST_KEY) ?? "null")).toStrictEqual({ count: 1 });
+    expect(JSON.parse(storage.getItem(PERSIST_KEY) ?? "null")).toStrictEqual({
+      count: 1,
+    });
   });
 
   it("persists the latest state when a subscriber calls set again synchronously", () => {
@@ -203,7 +214,7 @@ describe("createStore persist", () => {
           set((s) => ({ count: s.count + 1 }));
         },
       }),
-      { persist: { key: PERSIST_KEY, storage } },
+      { persist: { key: PERSIST_KEY, storage } }
     );
 
     // Re-entrant: this listener fires from inside the first bump()'s own set()
@@ -217,7 +228,9 @@ describe("createStore persist", () => {
     store.get().bump();
 
     expect(store.getState()).toStrictEqual({ count: 2 });
-    expect(JSON.parse(storage.getItem(PERSIST_KEY) ?? "null")).toStrictEqual({ count: 2 });
+    expect(JSON.parse(storage.getItem(PERSIST_KEY) ?? "null")).toStrictEqual({
+      count: 2,
+    });
   });
 });
 

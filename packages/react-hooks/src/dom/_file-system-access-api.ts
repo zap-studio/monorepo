@@ -25,9 +25,15 @@ export interface DirectoryPickerOptions {
 }
 
 interface FileSystemAccessWindow {
-  showDirectoryPicker?: (options?: DirectoryPickerOptions) => Promise<FileSystemDirectoryHandle>;
-  showOpenFilePicker?: (options?: OpenFilePickerOptions) => Promise<FileSystemFileHandle[]>;
-  showSaveFilePicker?: (options?: SaveFilePickerOptions) => Promise<FileSystemFileHandle>;
+  showDirectoryPicker?: (
+    options?: DirectoryPickerOptions
+  ) => Promise<FileSystemDirectoryHandle>;
+  showOpenFilePicker?: (
+    options?: OpenFilePickerOptions
+  ) => Promise<FileSystemFileHandle[]>;
+  showSaveFilePicker?: (
+    options?: SaveFilePickerOptions
+  ) => Promise<FileSystemFileHandle>;
 }
 
 /**

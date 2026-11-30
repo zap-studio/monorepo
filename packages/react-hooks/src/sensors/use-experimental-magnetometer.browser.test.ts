@@ -45,7 +45,9 @@ const createSensorMock = (reading: { x: number; y: number; z: number }) => {
   };
 };
 
-const stubMagnetometer = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubMagnetometer = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const MagnetometerCtor = vi
     .fn<
       () =>
@@ -125,7 +127,10 @@ describe("useExperimentalMagnetometer", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ x: 0, y: 0, z: 0 });
     stubMagnetometer(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
     const { result } = await renderHook(() => useExperimentalMagnetometer());
 

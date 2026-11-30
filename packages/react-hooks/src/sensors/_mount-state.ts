@@ -8,9 +8,12 @@ const subscribe = () => () => {};
  * Returns `clientValue` once mounted on the client, or `serverValue` during
  * server rendering.
  */
-export const useMountState = (clientValue: boolean, serverValue: boolean): boolean =>
+export const useMountState = (
+  clientValue: boolean,
+  serverValue: boolean
+): boolean =>
   useSyncExternalStore(
     subscribe,
     () => clientValue,
-    () => serverValue,
+    () => serverValue
   );

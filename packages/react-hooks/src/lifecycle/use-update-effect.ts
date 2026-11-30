@@ -1,5 +1,4 @@
 import type { DependencyList, EffectCallback } from "react";
-
 import { useEffect, useRef } from "react";
 
 /**
@@ -15,7 +14,10 @@ import { useEffect, useRef } from "react";
  * }, [filter]);
  * ```
  */
-export const useUpdateEffect = (effect: EffectCallback, deps?: DependencyList): void => {
+export const useUpdateEffect = (
+  effect: EffectCallback,
+  deps?: DependencyList
+): void => {
   const isFirstRender = useRef(true);
 
   useEffect(() => {

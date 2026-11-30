@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -22,7 +21,7 @@ export interface LinearAccelerationReading {
 }
 
 const readLinearAcceleration = (
-  sensor: LinearAccelerationSensorInstance,
+  sensor: LinearAccelerationSensorInstance
 ): LinearAccelerationReading => ({
   x: sensor.x,
   y: sensor.y,
@@ -52,10 +51,10 @@ export type UseExperimentalLinearAccelerationSensorResult =
  * ```
  */
 export const useExperimentalLinearAccelerationSensor = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalLinearAccelerationSensorResult =>
   useGenericSensor<LinearAccelerationSensorInstance, LinearAccelerationReading>(
     "LinearAccelerationSensor",
     readLinearAcceleration,
-    options,
+    options
   );

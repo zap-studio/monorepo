@@ -45,7 +45,9 @@ const createSensorMock = (reading: { x: number; y: number; z: number }) => {
   };
 };
 
-const stubLinearAccelerationSensor = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubLinearAccelerationSensor = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const LinearAccelerationSensorCtor = vi
     .fn<
       () =>
@@ -76,7 +78,9 @@ describe("useExperimentalLinearAccelerationSensor", () => {
   it("reports supported: false when the Generic Sensor API is unavailable", async () => {
     vi.stubGlobal("LinearAccelerationSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
 
     expect(result.current.supported).toBe(false);
     expect(result.current.reading).toBeUndefined();
@@ -85,7 +89,9 @@ describe("useExperimentalLinearAccelerationSensor", () => {
   it("reports supported: true when window.LinearAccelerationSensor exists", async () => {
     stubLinearAccelerationSensor();
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
 
     expect(result.current.supported).toBe(true);
   });
@@ -93,7 +99,9 @@ describe("useExperimentalLinearAccelerationSensor", () => {
   it("start() returns false without constructing a sensor when unsupported", async () => {
     vi.stubGlobal("LinearAccelerationSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
     let started = false;
     await act(() => {
       started = result.current.start();
@@ -106,7 +114,9 @@ describe("useExperimentalLinearAccelerationSensor", () => {
     const { sensor, fireReading } = createSensorMock({ x: 1, y: 2, z: 3 });
     stubLinearAccelerationSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -125,9 +135,14 @@ describe("useExperimentalLinearAccelerationSensor", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ x: 0, y: 0, z: 0 });
     stubLinearAccelerationSensor(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -144,7 +159,9 @@ describe("useExperimentalLinearAccelerationSensor", () => {
     const { sensor } = createSensorMock({ x: 1, y: 2, z: 3 });
     stubLinearAccelerationSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalLinearAccelerationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalLinearAccelerationSensor()
+    );
 
     await act(() => {
       result.current.start();

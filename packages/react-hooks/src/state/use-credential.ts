@@ -2,15 +2,20 @@ import { useCallback } from "react";
 
 /** The shape returned by `useCredential`. */
 export interface UseCredentialResult {
-  create: (options?: CredentialCreationOptions) => Promise<Credential | null | undefined>;
-  get: (options?: CredentialRequestOptions) => Promise<Credential | null | undefined>;
+  create: (
+    options?: CredentialCreationOptions
+  ) => Promise<Credential | null | undefined>;
+  get: (
+    options?: CredentialRequestOptions
+  ) => Promise<Credential | null | undefined>;
   preventSilentAccess: () => Promise<void>;
   store: (credential: Credential) => Promise<void>;
   supported: boolean;
 }
 
 const isSupported = (): boolean =>
-  typeof navigator !== "undefined" && typeof navigator.credentials !== "undefined";
+  typeof navigator !== "undefined" &&
+  typeof navigator.credentials !== "undefined";
 
 /**
  * Wraps the Credential Management API (`navigator.credentials`).
@@ -34,9 +39,11 @@ export const useCredential = (): UseCredentialResult => {
   const supported = isSupported();
 
   const get = useCallback(
-    async (options?: CredentialRequestOptions): Promise<Credential | null | undefined> =>
+    async (
+      options?: CredentialRequestOptions
+    ): Promise<Credential | null | undefined> =>
       isSupported() ? await navigator.credentials.get(options) : undefined,
-    [],
+    []
   );
 
   const store = useCallback(async (credential: Credential): Promise<void> => {
@@ -46,9 +53,11 @@ export const useCredential = (): UseCredentialResult => {
   }, []);
 
   const create = useCallback(
-    async (options?: CredentialCreationOptions): Promise<Credential | null | undefined> =>
+    async (
+      options?: CredentialCreationOptions
+    ): Promise<Credential | null | undefined> =>
       isSupported() ? await navigator.credentials.create(options) : undefined,
-    [],
+    []
   );
 
   const preventSilentAccess = useCallback(async (): Promise<void> => {

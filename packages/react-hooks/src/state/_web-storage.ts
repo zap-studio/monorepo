@@ -14,7 +14,11 @@ export type WebStorageResult<T> = [
   error: unknown,
 ];
 
-const readStoredValue = <T>(storage: Storage, key: string, initialValue: T): T => {
+const readStoredValue = <T>(
+  storage: Storage,
+  key: string,
+  initialValue: T
+): T => {
   try {
     const item = storage.getItem(key);
     // SAFETY: only this hook writes to this key (see JSON.stringify(resolved) below), so parsing it here always gives back a T. If something outside this hook changes the storage, the try/catch above already falls back to initialValue.
@@ -31,10 +35,12 @@ const readStoredValue = <T>(storage: Storage, key: string, initialValue: T): T =
 export const useWebStorage = <T>(
   getStorage: () => Storage,
   key: string,
-  initialValue: T,
+  initialValue: T
 ): WebStorageResult<T> => {
   const [value, setValueState] = useState<T>(() =>
-    typeof window === "undefined" ? initialValue : readStoredValue(getStorage(), key, initialValue),
+    typeof window === "undefined"
+      ? initialValue
+      : readStoredValue(getStorage(), key, initialValue)
   );
   const [error, setError] = useState<unknown>(null);
 
@@ -54,7 +60,7 @@ export const useWebStorage = <T>(
       }
       setValueState(resolved);
     },
-    [key, getStorage, value],
+    [key, getStorage, value]
   );
 
   const remove = useCallback((): void => {
@@ -75,7 +81,9 @@ export const useWebStorage = <T>(
       try {
         // SAFETY: this event is for the exact key this hook manages, and only this hook writes to it. So when newValue is not null, it always parses back into a T.
         setValueState(
-          event.newValue === null ? initialValueRef.current : (JSON.parse(event.newValue) as T),
+          event.newValue === null
+            ? initialValueRef.current
+            : (JSON.parse(event.newValue) as T)
         );
         setError(null);
       } catch (parseError) {

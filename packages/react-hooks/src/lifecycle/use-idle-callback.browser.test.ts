@@ -5,9 +5,12 @@ import { asTestDouble } from "../../tests/_test-double.ts";
 import { useIdleCallback } from "./use-idle-callback.ts";
 
 const setIdleCallbackSupport = (
-  supported: boolean,
+  supported: boolean
 ):
-  | { fire: (deadline: IdleDeadline) => void; requestIdleCallback: ReturnType<typeof vi.fn> }
+  | {
+      fire: (deadline: IdleDeadline) => void;
+      requestIdleCallback: ReturnType<typeof vi.fn>;
+    }
   | undefined => {
   if (!supported) {
     Reflect.deleteProperty(window, "requestIdleCallback");
@@ -20,7 +23,7 @@ const setIdleCallbackSupport = (
     (callback: IdleRequestCallback) => {
       stored = callback;
       return 1;
-    },
+    }
   );
   Object.defineProperty(window, "requestIdleCallback", {
     configurable: true,
@@ -59,7 +62,10 @@ describe("useIdleCallback", () => {
       useIdleCallback(callback);
     });
 
-    const deadline = asTestDouble<IdleDeadline>({ didTimeout: false, timeRemaining: () => 42 });
+    const deadline = asTestDouble<IdleDeadline>({
+      didTimeout: false,
+      timeRemaining: () => 42,
+    });
     await act(() => {
       mock?.fire(deadline);
     });
@@ -126,7 +132,7 @@ describe("useIdleCallback option stability", () => {
       ({ timeout }: { timeout: number }) => {
         useIdleCallback(() => {}, { timeout });
       },
-      { initialProps: { timeout: 500 } },
+      { initialProps: { timeout: 500 } }
     );
 
     expect(idle?.requestIdleCallback).toHaveBeenCalledTimes(1);

@@ -6,7 +6,9 @@ export type WebTransportStatus = "closed" | "connected" | "connecting";
 /** The shape returned by `useWebTransport`. */
 export interface UseWebTransportResult {
   close: (closeInfo?: WebTransportCloseInfo) => void;
-  createBidirectionalStream: () => Promise<WebTransportBidirectionalStream | undefined>;
+  createBidirectionalStream: () => Promise<
+    WebTransportBidirectionalStream | undefined
+  >;
   createUnidirectionalStream: () => Promise<WritableStream | undefined>;
   error: Error | undefined;
   lastDatagram: Uint8Array | undefined;
@@ -50,14 +52,16 @@ const toError = (caught: unknown): Error =>
  */
 export const useWebTransport = (
   url: string | undefined,
-  options?: WebTransportOptions,
+  options?: WebTransportOptions
 ): UseWebTransportResult => {
   const supported = isSupported();
   const [status, setStatus] = useState<WebTransportStatus>(
-    url === undefined || url === "" ? "closed" : "connecting",
+    url === undefined || url === "" ? "closed" : "connecting"
   );
   const [error, setError] = useState<Error | undefined>(undefined);
-  const [lastDatagram, setLastDatagram] = useState<Uint8Array | undefined>(undefined);
+  const [lastDatagram, setLastDatagram] = useState<Uint8Array | undefined>(
+    undefined
+  );
   const transportRef = useRef<WebTransport | null>(null);
   const writerRef = useRef<WritableStreamDefaultWriter | null>(null);
   const optionsRef = useRef(options);
@@ -79,7 +83,8 @@ export const useWebTransport = (
     setStatus("connecting");
     setError(undefined);
 
-    const reader: ReadableStreamDefaultReader<unknown> = transport.datagrams.readable.getReader();
+    const reader: ReadableStreamDefaultReader<unknown> =
+      transport.datagrams.readable.getReader();
     const writer = transport.datagrams.writable.getWriter();
     writerRef.current = writer;
 
@@ -143,19 +148,22 @@ export const useWebTransport = (
     };
   }, [url]);
 
-  const sendDatagram = useCallback(async (data: Uint8Array): Promise<boolean> => {
-    const writer = writerRef.current;
-    if (!writer) {
-      return false;
-    }
-    try {
-      await writer.write(data);
-      return true;
-    } catch (caught) {
-      setError(toError(caught));
-      return false;
-    }
-  }, []);
+  const sendDatagram = useCallback(
+    async (data: Uint8Array): Promise<boolean> => {
+      const writer = writerRef.current;
+      if (!writer) {
+        return false;
+      }
+      try {
+        await writer.write(data);
+        return true;
+      } catch (caught) {
+        setError(toError(caught));
+        return false;
+      }
+    },
+    []
+  );
 
   const createBidirectionalStream = useCallback(async (): Promise<
     WebTransportBidirectionalStream | undefined
@@ -172,7 +180,9 @@ export const useWebTransport = (
     }
   }, []);
 
-  const createUnidirectionalStream = useCallback(async (): Promise<WritableStream | undefined> => {
+  const createUnidirectionalStream = useCallback(async (): Promise<
+    WritableStream | undefined
+  > => {
     const transport = transportRef.current;
     if (!transport) {
       return undefined;

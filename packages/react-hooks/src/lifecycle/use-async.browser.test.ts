@@ -8,7 +8,9 @@ describe("useAsync", () => {
   it("starts loading: true with no data/error", async () => {
     // The promise must stay pending: rendering flushes microtasks, so an
     // already-resolved promise would settle before the assertion runs.
-    const { result } = await renderHook(() => useAsync(() => new Promise<number>(() => undefined)));
+    const { result } = await renderHook(() =>
+      useAsync(() => new Promise<number>(() => undefined))
+    );
 
     expect(result.current.loading).toBe(true);
     expect(result.current.data).toBeUndefined();
@@ -16,7 +18,9 @@ describe("useAsync", () => {
   });
 
   it("resolves data and sets loading: false", async () => {
-    const { result } = await renderHook(() => useAsync(() => Promise.resolve(42)));
+    const { result } = await renderHook(() =>
+      useAsync(() => Promise.resolve(42))
+    );
 
     await vi.waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -27,7 +31,9 @@ describe("useAsync", () => {
   });
 
   it("sets error and loading: false when the promise rejects", async () => {
-    const { result } = await renderHook(() => useAsync(() => Promise.reject(new Error("boom"))));
+    const { result } = await renderHook(() =>
+      useAsync(() => Promise.reject(new Error("boom")))
+    );
 
     await vi.waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -41,7 +47,7 @@ describe("useAsync", () => {
     const { result } = await renderHook(() =>
       useAsync(async () => {
         throw "boom";
-      }),
+      })
     );
 
     await vi.waitFor(() => {
@@ -53,11 +59,11 @@ describe("useAsync", () => {
 
   it("re-runs when a dependency changes", async () => {
     const asyncFn = vi.fn<(value: number) => Promise<number>>((value: number) =>
-      Promise.resolve(value * 2),
+      Promise.resolve(value * 2)
     );
     const { result, rerender } = await renderHook(
       ({ value }) => useAsync(() => asyncFn(value), [value]),
-      { initialProps: { value: 1 } },
+      { initialProps: { value: 1 } }
     );
 
     await vi.waitFor(() => {
@@ -74,17 +80,19 @@ describe("useAsync", () => {
 
   it("resets to loading: true when re-running", async () => {
     let resolveSecond: (value: number) => void = (_value: number) => undefined;
-    const asyncFn = vi.fn<(value: number) => Promise<number>>((value: number) => {
-      if (value === 2) {
-        return new Promise<number>((resolve) => {
-          resolveSecond = resolve;
-        });
+    const asyncFn = vi.fn<(value: number) => Promise<number>>(
+      (value: number) => {
+        if (value === 2) {
+          return new Promise<number>((resolve) => {
+            resolveSecond = resolve;
+          });
+        }
+        return Promise.resolve(value);
       }
-      return Promise.resolve(value);
-    });
+    );
     const { result, rerender } = await renderHook(
       ({ value }) => useAsync(() => asyncFn(value), [value]),
-      { initialProps: { value: 1 } },
+      { initialProps: { value: 1 } }
     );
 
     await vi.waitFor(() => {
@@ -108,8 +116,12 @@ describe("useAsync", () => {
       resolveFirst = resolve;
     });
     const { result, rerender } = await renderHook(
-      ({ value }) => useAsync(() => (value === 1 ? first : Promise.resolve("second")), [value]),
-      { initialProps: { value: 1 } },
+      ({ value }) =>
+        useAsync(
+          () => (value === 1 ? first : Promise.resolve("second")),
+          [value]
+        ),
+      { initialProps: { value: 1 } }
     );
 
     await rerender({ value: 2 });
@@ -173,7 +185,7 @@ describe("useAsync", () => {
             new Promise<string>((resolve) => {
               settle.set(id, resolve);
             }),
-          [id],
+          [id]
         );
         const committed = `${id}:${String(state.loading)}:${state.data ?? "-"}`;
         useLayoutEffect(() => {
@@ -181,7 +193,7 @@ describe("useAsync", () => {
         });
         return state;
       },
-      { initialProps: { id: "a" } },
+      { initialProps: { id: "a" } }
     );
 
     await act(async () => {

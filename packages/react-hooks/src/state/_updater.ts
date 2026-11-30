@@ -1,5 +1,7 @@
 /** A new value, or a function that derives one from the previous value. Same shape as `useState`'s setter argument. */
-export type Updater<TValue, TPrevious = TValue> = TValue | ((previous: TPrevious) => TValue);
+export type Updater<TValue, TPrevious = TValue> =
+  | TValue
+  | ((previous: TPrevious) => TValue);
 
 /**
  * Narrows an {@link Updater} to its function form.
@@ -10,5 +12,5 @@ export type Updater<TValue, TPrevious = TValue> = TValue | ((previous: TPrevious
  * keeps the narrowing where the check happens.
  */
 export const isUpdaterFunction = <TValue, TPrevious>(
-  next: Updater<TValue, TPrevious>,
+  next: Updater<TValue, TPrevious>
 ): next is (previous: TPrevious) => TValue => typeof next === "function";

@@ -53,7 +53,9 @@ describe("useStore with a selector", () => {
         set((s) => ({ other: s.other + 1 }));
       },
     }));
-    const { result } = await renderHook(() => useStore(counter, (s) => s.count));
+    const { result } = await renderHook(() =>
+      useStore(counter, (s) => s.count)
+    );
 
     expect(result.current).toBe(0);
   });
@@ -64,7 +66,9 @@ describe("useStore with a selector", () => {
         set((s) => ({ count: s.count + 1 }));
       },
     }));
-    const { act, result } = await renderHook(() => useStore(counter, (s) => s.count));
+    const { act, result } = await renderHook(() =>
+      useStore(counter, (s) => s.count)
+    );
 
     await act(() => {
       counter.get().increment();

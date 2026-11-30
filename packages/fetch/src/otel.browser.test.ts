@@ -1,18 +1,33 @@
-import type { Mock } from "vitest";
-
-import { SpanKind, SpanStatusCode, propagation, trace } from "@opentelemetry/api";
+import {
+  SpanKind,
+  SpanStatusCode,
+  propagation,
+  trace,
+} from "@opentelemetry/api";
 import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import {
   TracerProvider,
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Mock } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { $fetch } from "./index.ts";
 
 /** The arguments a recorded `fetch` call was made with. Throws when that call never happened. */
-const fetchCall = (mock: Mock<typeof fetch>, index = 0): Parameters<typeof fetch> => {
+const fetchCall = (
+  mock: Mock<typeof fetch>,
+  index = 0
+): Parameters<typeof fetch> => {
   const call = mock.mock.calls[index];
   if (!call) {
     throw new Error(`fetch was not called ${index + 1} time(s)`);
@@ -68,7 +83,9 @@ describe("$fetch OpenTelemetry", () => {
   });
 
   it("sets ERROR status on a non-2xx response", async () => {
-    fetchMock.mockResolvedValue(new Response(null, { status: 500, statusText: "Internal Error" }));
+    fetchMock.mockResolvedValue(
+      new Response(null, { status: 500, statusText: "Internal Error" })
+    );
 
     await $fetch(USER_URL, {
       throwOnFetchError: false,
@@ -99,7 +116,9 @@ describe("$fetch OpenTelemetry", () => {
 
     const [span] = exporter.getFinishedSpans();
     expect(span?.status.code).toBe(SpanStatusCode.ERROR);
-    expect(span?.events.some((event) => event.name === "exception")).toBe(false);
+    expect(span?.events.some((event) => event.name === "exception")).toBe(
+      false
+    );
   });
 
   it("injects a traceparent header into the outgoing request", async () => {

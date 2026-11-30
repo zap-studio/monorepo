@@ -89,7 +89,11 @@ describe("useNavigation", () => {
     const { result } = await renderHook(() => useNavigation());
 
     await act(async () => {
-      setState({ canGoBack: true, currentEntry: entryB, entries: [entryA, entryB] });
+      setState({
+        canGoBack: true,
+        currentEntry: entryB,
+        entries: [entryA, entryB],
+      });
     });
 
     expect(result.current.canGoBack).toBe(true);

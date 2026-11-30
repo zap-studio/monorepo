@@ -21,7 +21,11 @@ describe("usePointer", () => {
 
     await act(() => {
       window.dispatchEvent(
-        new PointerEvent("pointerdown", { clientX: 5, clientY: 6, pointerType: "touch" }),
+        new PointerEvent("pointerdown", {
+          clientX: 5,
+          clientY: 6,
+          pointerType: "touch",
+        })
       );
     });
 
@@ -34,13 +38,19 @@ describe("usePointer", () => {
     const { result } = await renderHook(() => usePointer());
 
     await act(() => {
-      window.dispatchEvent(new PointerEvent("pointerdown", { pointerType: "mouse" }));
+      window.dispatchEvent(
+        new PointerEvent("pointerdown", { pointerType: "mouse" })
+      );
     });
     expect(result.current.isDown).toBe(true);
 
     await act(() => {
       window.dispatchEvent(
-        new PointerEvent("pointermove", { clientX: 10, clientY: 20, pointerType: "mouse" }),
+        new PointerEvent("pointermove", {
+          clientX: 10,
+          clientY: 20,
+          pointerType: "mouse",
+        })
       );
     });
 
@@ -52,10 +62,14 @@ describe("usePointer", () => {
     const { result } = await renderHook(() => usePointer());
 
     await act(() => {
-      window.dispatchEvent(new PointerEvent("pointerdown", { pointerType: "mouse" }));
+      window.dispatchEvent(
+        new PointerEvent("pointerdown", { pointerType: "mouse" })
+      );
     });
     await act(() => {
-      window.dispatchEvent(new PointerEvent("pointerup", { pointerType: "mouse" }));
+      window.dispatchEvent(
+        new PointerEvent("pointerup", { pointerType: "mouse" })
+      );
     });
 
     expect(result.current.isDown).toBe(false);
@@ -66,7 +80,9 @@ describe("usePointer", () => {
     await unmount();
 
     await act(() => {
-      window.dispatchEvent(new PointerEvent("pointerdown", { pointerType: "mouse" }));
+      window.dispatchEvent(
+        new PointerEvent("pointerdown", { pointerType: "mouse" })
+      );
     });
 
     expect(result.current.isDown).toBe(false);

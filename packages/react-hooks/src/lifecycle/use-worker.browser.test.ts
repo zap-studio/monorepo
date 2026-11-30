@@ -35,7 +35,9 @@ describe("useWorker", () => {
   it("run() rejects and never creates a worker when unsupported", async () => {
     reset();
     vi.stubGlobal("Worker", undefined);
-    const createWorker = vi.fn<() => Worker>(() => asTestDouble<Worker>(new MockWorker()));
+    const createWorker = vi.fn<() => Worker>(() =>
+      asTestDouble<Worker>(new MockWorker())
+    );
     const { result } = await renderHook(() => useWorker(createWorker));
 
     let error: Error | undefined;
@@ -49,14 +51,16 @@ describe("useWorker", () => {
       }
     });
 
-    expect(error?.message).toBe("Web Workers are not supported by this browser.");
+    expect(error?.message).toBe(
+      "Web Workers are not supported by this browser."
+    );
     expect(createWorker).not.toHaveBeenCalled();
   });
 
   it("reports supported: true when Worker exists", async () => {
     reset();
     const { result } = await renderHook(() =>
-      useWorker(() => asTestDouble<Worker>(new MockWorker())),
+      useWorker(() => asTestDouble<Worker>(new MockWorker()))
     );
 
     expect(result.current.supported).toBe(true);
@@ -64,7 +68,9 @@ describe("useWorker", () => {
 
   it("does not create the worker until the first run() call", async () => {
     reset();
-    const createWorker = vi.fn<() => Worker>(() => asTestDouble<Worker>(new MockWorker()));
+    const createWorker = vi.fn<() => Worker>(() =>
+      asTestDouble<Worker>(new MockWorker())
+    );
     await renderHook(() => useWorker(createWorker));
 
     expect(createWorker).not.toHaveBeenCalled();
@@ -73,7 +79,7 @@ describe("useWorker", () => {
   it("run() posts the message and resolves with the response", async () => {
     reset();
     const { result } = await renderHook(() =>
-      useWorker<number, number>(() => asTestDouble<Worker>(new MockWorker())),
+      useWorker<number, number>(() => asTestDouble<Worker>(new MockWorker()))
     );
 
     let responsePromise!: Promise<number>;
@@ -96,15 +102,21 @@ describe("useWorker", () => {
 
   it("reuses the same worker across multiple run() calls", async () => {
     reset();
-    const createWorker = vi.fn<() => Worker>(() => asTestDouble<Worker>(new MockWorker()));
-    const { result } = await renderHook(() => useWorker<number, number>(createWorker));
+    const createWorker = vi.fn<() => Worker>(() =>
+      asTestDouble<Worker>(new MockWorker())
+    );
+    const { result } = await renderHook(() =>
+      useWorker<number, number>(createWorker)
+    );
 
     let firstPromise!: Promise<number>;
     await act(() => {
       firstPromise = result.current.run(1);
     });
     await act(async () => {
-      MockWorker.instances[0]?.dispatchEvent(new MessageEvent("message", { data: 2 }));
+      MockWorker.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: 2 })
+      );
       await firstPromise;
     });
 
@@ -113,7 +125,9 @@ describe("useWorker", () => {
       secondPromise = result.current.run(3);
     });
     await act(async () => {
-      MockWorker.instances[0]?.dispatchEvent(new MessageEvent("message", { data: 4 }));
+      MockWorker.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: 4 })
+      );
       await secondPromise;
     });
 
@@ -123,7 +137,7 @@ describe("useWorker", () => {
   it("run() rejects when the worker fires an error event", async () => {
     reset();
     const { result } = await renderHook(() =>
-      useWorker(() => asTestDouble<Worker>(new MockWorker())),
+      useWorker(() => asTestDouble<Worker>(new MockWorker()))
     );
 
     let runPromise!: Promise<unknown>;
@@ -134,7 +148,7 @@ describe("useWorker", () => {
     let error: Error | undefined;
     await act(async () => {
       MockWorker.instances[0]?.dispatchEvent(
-        new ErrorEvent("error", { message: "worker crashed" }),
+        new ErrorEvent("error", { message: "worker crashed" })
       );
       try {
         await runPromise;
@@ -150,15 +164,21 @@ describe("useWorker", () => {
 
   it("terminate() terminates the worker so the next run() creates a new one", async () => {
     reset();
-    const createWorker = vi.fn<() => Worker>(() => asTestDouble<Worker>(new MockWorker()));
-    const { result } = await renderHook(() => useWorker<number, number>(createWorker));
+    const createWorker = vi.fn<() => Worker>(() =>
+      asTestDouble<Worker>(new MockWorker())
+    );
+    const { result } = await renderHook(() =>
+      useWorker<number, number>(createWorker)
+    );
 
     let firstPromise!: Promise<number>;
     await act(() => {
       firstPromise = result.current.run(1);
     });
     await act(async () => {
-      MockWorker.instances[0]?.dispatchEvent(new MessageEvent("message", { data: 1 }));
+      MockWorker.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: 1 })
+      );
       await firstPromise;
     });
 
@@ -172,7 +192,9 @@ describe("useWorker", () => {
       secondPromise = result.current.run(2);
     });
     await act(async () => {
-      MockWorker.instances[1]?.dispatchEvent(new MessageEvent("message", { data: 2 }));
+      MockWorker.instances[1]?.dispatchEvent(
+        new MessageEvent("message", { data: 2 })
+      );
       await secondPromise;
     });
 
@@ -182,7 +204,7 @@ describe("useWorker", () => {
   it("terminates the worker on unmount", async () => {
     reset();
     const { result, unmount } = await renderHook(() =>
-      useWorker(() => asTestDouble<Worker>(new MockWorker())),
+      useWorker(() => asTestDouble<Worker>(new MockWorker()))
     );
 
     let runPromise!: Promise<unknown>;
@@ -190,7 +212,9 @@ describe("useWorker", () => {
       runPromise = result.current.run("x");
     });
     await act(async () => {
-      MockWorker.instances[0]?.dispatchEvent(new MessageEvent("message", { data: "y" }));
+      MockWorker.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: "y" })
+      );
       await runPromise;
     });
 

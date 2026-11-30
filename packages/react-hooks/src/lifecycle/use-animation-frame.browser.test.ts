@@ -90,7 +90,7 @@ describe("useAnimationFrame", () => {
       },
       {
         initialProps: { callback: firstCallback },
-      },
+      }
     );
 
     await act(() => {

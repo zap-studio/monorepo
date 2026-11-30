@@ -45,7 +45,9 @@ const createSensorMock = (reading: { x: number; y: number; z: number }) => {
   };
 };
 
-const stubGravitySensor = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubGravitySensor = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const GravitySensorCtor = vi
     .fn<
       () =>
@@ -125,7 +127,10 @@ describe("useExperimentalGravitySensor", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ x: 0, y: 0, z: 0 });
     stubGravitySensor(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
     const { result } = await renderHook(() => useExperimentalGravitySensor());
 

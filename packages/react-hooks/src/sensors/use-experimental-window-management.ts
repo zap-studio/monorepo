@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-import type { ScreenDetailed, ScreenDetails } from "./_window-management-api.ts";
-
+import type {
+  ScreenDetailed,
+  ScreenDetails,
+} from "./_window-management-api.ts";
 import {
   getIsExtended,
   getScreenDetailsFn,
   getScreenEventTarget,
 } from "./_window-management-api.ts";
 
-export type { ScreenDetailed, ScreenDetails } from "./_window-management-api.ts";
+export type {
+  ScreenDetailed,
+  ScreenDetails,
+} from "./_window-management-api.ts";
 
 /** The shape returned by `useExperimentalWindowManagement`. */
 export interface UseExperimentalWindowManagementResult {
@@ -58,52 +63,61 @@ const getIsExtendedServerSnapshot = (): boolean => false;
  * </button>;
  * ```
  */
-export const useExperimentalWindowManagement = (): UseExperimentalWindowManagementResult => {
-  const supported = Boolean(getScreenDetailsFn());
-  const isExtended = useSyncExternalStore(
-    subscribeIsExtended,
-    getIsExtended,
-    getIsExtendedServerSnapshot,
-  );
-  const [screens, setScreens] = useState<readonly ScreenDetailed[]>([]);
-  const [currentScreen, setCurrentScreen] = useState<ScreenDetailed | undefined>(undefined);
-  const [details, setDetails] = useState<ScreenDetails | null>(null);
+export const useExperimentalWindowManagement =
+  (): UseExperimentalWindowManagementResult => {
+    const supported = Boolean(getScreenDetailsFn());
+    const isExtended = useSyncExternalStore(
+      subscribeIsExtended,
+      getIsExtended,
+      getIsExtendedServerSnapshot
+    );
+    const [screens, setScreens] = useState<readonly ScreenDetailed[]>([]);
+    const [currentScreen, setCurrentScreen] = useState<
+      ScreenDetailed | undefined
+    >(undefined);
+    const [details, setDetails] = useState<ScreenDetails | null>(null);
 
-  const requestPermission = useCallback(async (): Promise<boolean> => {
-    const getScreenDetails = getScreenDetailsFn();
-    if (!getScreenDetails) {
-      return false;
-    }
+    const requestPermission = useCallback(async (): Promise<boolean> => {
+      const getScreenDetails = getScreenDetailsFn();
+      if (!getScreenDetails) {
+        return false;
+      }
 
-    try {
-      const newDetails: ScreenDetails = await getScreenDetails();
-      setDetails(newDetails);
-      setScreens([...newDetails.screens]);
-      setCurrentScreen(newDetails.currentScreen);
-      return true;
-    } catch {
-      return false;
-    }
-  }, []);
+      try {
+        const newDetails: ScreenDetails = await getScreenDetails();
+        setDetails(newDetails);
+        setScreens([...newDetails.screens]);
+        setCurrentScreen(newDetails.currentScreen);
+        return true;
+      } catch {
+        return false;
+      }
+    }, []);
 
-  useEffect(() => {
-    if (!details) {
-      return undefined;
-    }
-    const handleScreensChange = () => {
-      setScreens([...details.screens]);
-    };
-    const handleCurrentScreenChange = () => {
-      setCurrentScreen(details.currentScreen);
-    };
+    useEffect(() => {
+      if (!details) {
+        return undefined;
+      }
+      const handleScreensChange = () => {
+        setScreens([...details.screens]);
+      };
+      const handleCurrentScreenChange = () => {
+        setCurrentScreen(details.currentScreen);
+      };
 
-    details.addEventListener("screenschange", handleScreensChange);
-    details.addEventListener("currentscreenchange", handleCurrentScreenChange);
-    return () => {
-      details.removeEventListener("screenschange", handleScreensChange);
-      details.removeEventListener("currentscreenchange", handleCurrentScreenChange);
-    };
-  }, [details]);
+      details.addEventListener("screenschange", handleScreensChange);
+      details.addEventListener(
+        "currentscreenchange",
+        handleCurrentScreenChange
+      );
+      return () => {
+        details.removeEventListener("screenschange", handleScreensChange);
+        details.removeEventListener(
+          "currentscreenchange",
+          handleCurrentScreenChange
+        );
+      };
+    }, [details]);
 
-  return { currentScreen, isExtended, requestPermission, screens, supported };
-};
+    return { currentScreen, isExtended, requestPermission, screens, supported };
+  };

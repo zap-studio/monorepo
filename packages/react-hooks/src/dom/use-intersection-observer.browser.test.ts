@@ -2,11 +2,13 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UseIntersectionObserverResult } from "./use-intersection-observer.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
-import { useIntersectionObserver, useInView } from "./use-intersection-observer.ts";
+import type { UseIntersectionObserverResult } from "./use-intersection-observer.ts";
+import {
+  useIntersectionObserver,
+  useInView,
+} from "./use-intersection-observer.ts";
 
 class FakeIntersectionObserver implements IntersectionObserver {
   static readonly instances: FakeIntersectionObserver[] = [];
@@ -26,7 +28,10 @@ class FakeIntersectionObserver implements IntersectionObserver {
   }
 
   trigger(isIntersecting: boolean): void {
-    this.callback([asTestDouble<IntersectionObserverEntry>({ isIntersecting })], this);
+    this.callback(
+      [asTestDouble<IntersectionObserverEntry>({ isIntersecting })],
+      this
+    );
   }
 }
 
@@ -78,7 +83,9 @@ describe("useIntersectionObserver", () => {
   it("does not observe when no element is attached to the ref", async () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
 
-    await expect(renderHook(() => useIntersectionObserver())).resolves.not.toThrow();
+    await expect(
+      renderHook(() => useIntersectionObserver())
+    ).resolves.not.toThrow();
     expect(FakeIntersectionObserver.instances).toHaveLength(0);
     vi.unstubAllGlobals();
   });
@@ -115,7 +122,9 @@ describe("useIntersectionObserver ref and option tracking", () => {
       latest = useIntersectionObserver<HTMLDivElement>();
       return show ? createElement("div", { ref: latest.ref }) : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     expect(FakeIntersectionObserver.instances).toHaveLength(0);
 
@@ -159,7 +168,9 @@ describe("useIntersectionObserver ref and option tracking", () => {
       const { ref } = useIntersectionObserver<HTMLDivElement>({ threshold });
       return createElement("div", { ref });
     };
-    const { rerender } = await render(createElement(TestComponent, { threshold: [0, 1] }));
+    const { rerender } = await render(
+      createElement(TestComponent, { threshold: [0, 1] })
+    );
 
     expect(FakeIntersectionObserver.instances).toHaveLength(1);
 

@@ -25,8 +25,9 @@ export const useVibrate = (): UseVibrateResult => {
   const supported = isSupported();
 
   const vibrate = useCallback(
-    (pattern: VibratePattern): boolean => (isSupported() ? navigator.vibrate(pattern) : false),
-    [],
+    (pattern: VibratePattern): boolean =>
+      isSupported() ? navigator.vibrate(pattern) : false,
+    []
   );
 
   return { supported, vibrate };

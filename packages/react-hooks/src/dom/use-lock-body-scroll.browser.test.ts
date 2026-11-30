@@ -33,7 +33,7 @@ describe("useLockBodyScroll", () => {
       },
       {
         initialProps: { locked: true },
-      },
+      }
     );
     expect(document.body.style.overflow).toBe("hidden");
 

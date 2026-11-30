@@ -6,9 +6,12 @@
  * @module @zap-studio/webmcp/register
  */
 
-import type { ModelContextTool, RegisterToolOptions, WebMCPDocument } from "./types.ts";
-
 import { WebMCPNotSupportedError } from "./errors.ts";
+import type {
+  ModelContextTool,
+  RegisterToolOptions,
+  WebMCPDocument,
+} from "./types.ts";
 
 const NAME_PATTERN = /^[\w.-]{1,128}$/u;
 
@@ -37,16 +40,18 @@ const NAME_PATTERN = /^[\w.-]{1,128}$/u;
  * ```
  */
 export const defineTool = <TInput = unknown>(
-  tool: ModelContextTool<TInput>,
+  tool: ModelContextTool<TInput>
 ): ModelContextTool<TInput> => {
   if (!NAME_PATTERN.test(tool.name)) {
     throw new TypeError(
-      `Invalid WebMCP tool name "${tool.name}": must be 1-128 characters, using only letters, digits, "_", "-", or ".".`,
+      `Invalid WebMCP tool name "${tool.name}": must be 1-128 characters, using only letters, digits, "_", "-", or ".".`
     );
   }
 
   if (tool.description.trim().length === 0) {
-    throw new TypeError(`WebMCP tool "${tool.name}" must have a non-empty description.`);
+    throw new TypeError(
+      `WebMCP tool "${tool.name}" must have a non-empty description.`
+    );
   }
 
   return tool;
@@ -72,7 +77,8 @@ export const defineTool = <TInput = unknown>(
 export const hasWebMCPSupport = (): boolean =>
   // SAFETY: WebMCPDocument only adds an optional `modelContext` field on top of the
   // real `Document` interface — it changes nothing about the object `document` refers to.
-  typeof document !== "undefined" && (document as WebMCPDocument).modelContext !== undefined;
+  typeof document !== "undefined" &&
+  (document as WebMCPDocument).modelContext !== undefined;
 
 const noop = (): void => {};
 
@@ -113,7 +119,7 @@ const noop = (): void => {};
  */
 export const registerTool = async <TInput = unknown>(
   tool: ModelContextTool<TInput>,
-  options?: RegisterToolOptions,
+  options?: RegisterToolOptions
 ): Promise<() => void> => {
   if (typeof document === "undefined") {
     return noop;
@@ -134,7 +140,10 @@ export const registerTool = async <TInput = unknown>(
   // SAFETY: ModelContextTool<TInput> and ModelContextTool<unknown> share the exact
   // same runtime shape — TInput only narrows execute's parameter type for callers
   // of this function, it changes nothing about what gets passed to the browser API.
-  await modelContext.registerTool(tool as ModelContextTool, { ...options, signal });
+  await modelContext.registerTool(tool as ModelContextTool, {
+    ...options,
+    signal,
+  });
 
   let unregistered = false;
   return () => {

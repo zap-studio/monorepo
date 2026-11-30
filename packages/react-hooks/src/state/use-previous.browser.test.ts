@@ -11,9 +11,12 @@ describe("usePrevious", () => {
   });
 
   it("returns the value from the previous render after an update", async () => {
-    const { result, rerender } = await renderHook(({ value }) => usePrevious(value), {
-      initialProps: { value: 1 },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => usePrevious(value),
+      {
+        initialProps: { value: 1 },
+      }
+    );
 
     await rerender({ value: 2 });
 
@@ -21,9 +24,12 @@ describe("usePrevious", () => {
   });
 
   it("tracks each successive previous value across multiple updates", async () => {
-    const { result, rerender } = await renderHook(({ value }) => usePrevious(value), {
-      initialProps: { value: "a" },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => usePrevious(value),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
     expect(result.current).toBe("a");
@@ -33,9 +39,12 @@ describe("usePrevious", () => {
   });
 
   it("keeps reporting the last real change once the value stops changing", async () => {
-    const { result, rerender } = await renderHook(({ value }) => usePrevious(value), {
-      initialProps: { value: 1 },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => usePrevious(value),
+      {
+        initialProps: { value: 1 },
+      }
+    );
 
     await rerender({ value: 2 });
     expect(result.current).toBe(1);

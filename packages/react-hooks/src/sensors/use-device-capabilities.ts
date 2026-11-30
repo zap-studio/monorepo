@@ -14,8 +14,12 @@ const SERVER_SNAPSHOT: DeviceCapabilities = { hardwareConcurrency: 0 };
 
 const getServerSnapshot = () => SERVER_SNAPSHOT;
 
-const capabilitiesEqual = (a: DeviceCapabilities, b: DeviceCapabilities): boolean =>
-  a.hardwareConcurrency === b.hardwareConcurrency && a.deviceMemory === b.deviceMemory;
+const capabilitiesEqual = (
+  a: DeviceCapabilities,
+  b: DeviceCapabilities
+): boolean =>
+  a.hardwareConcurrency === b.hardwareConcurrency &&
+  a.deviceMemory === b.deviceMemory;
 
 const subscribe = () => () => {};
 

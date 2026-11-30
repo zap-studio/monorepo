@@ -34,7 +34,7 @@ export interface NavigationBlockerResult {
  * ```
  */
 export const useNavigationBlocker = (
-  shouldBlock: (destinationUrl: string) => boolean,
+  shouldBlock: (destinationUrl: string) => boolean
 ): NavigationBlockerResult => {
   const [blocked, setBlocked] = useState(false);
   const shouldBlockRef = useRef(shouldBlock);

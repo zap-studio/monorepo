@@ -32,7 +32,7 @@ describe("useIsomorphicLayoutEffect", () => {
       ({ value }: { value: number }) => {
         useIsomorphicLayoutEffect(effect, [value]);
       },
-      { initialProps: { value: 1 } },
+      { initialProps: { value: 1 } }
     );
 
     await rerender({ value: 1 });

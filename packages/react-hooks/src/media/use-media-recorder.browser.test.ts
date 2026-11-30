@@ -42,7 +42,10 @@ class MockMediaRecorder extends EventTarget {
 
 const installMockMediaRecorder = () => {
   MockMediaRecorder.instances.length = 0;
-  Object.defineProperty(window, "MediaRecorder", { configurable: true, value: MockMediaRecorder });
+  Object.defineProperty(window, "MediaRecorder", {
+    configurable: true,
+    value: MockMediaRecorder,
+  });
 };
 
 const fakeStream = asTestDouble<MediaStream>({});
@@ -102,7 +105,7 @@ describe("useMediaRecorder", () => {
     const recorder = MockMediaRecorder.instances[0];
     await act(() => {
       recorder?.dispatchEvent(
-        Object.assign(new Event("dataavailable"), { data: new Blob(["chunk"]) }),
+        Object.assign(new Event("dataavailable"), { data: new Blob(["chunk"]) })
       );
     });
     await act(() => {
@@ -124,7 +127,9 @@ describe("useMediaRecorder", () => {
 
     const recorder = MockMediaRecorder.instances[0];
     await act(() => {
-      recorder?.dispatchEvent(Object.assign(new Event("dataavailable"), { data: new Blob([]) }));
+      recorder?.dispatchEvent(
+        Object.assign(new Event("dataavailable"), { data: new Blob([]) })
+      );
     });
     await act(() => {
       recorder?.stop();
@@ -242,13 +247,15 @@ describe("useMediaRecorder", () => {
         result.current.stop();
         result.current.pause();
         result.current.resume();
-      }),
+      })
     ).resolves.not.toThrow();
   });
 
   it("stops an active recorder on unmount", async () => {
     installMockMediaRecorder();
-    const { result, unmount } = await renderHook(() => useMediaRecorder(fakeStream));
+    const { result, unmount } = await renderHook(() =>
+      useMediaRecorder(fakeStream)
+    );
 
     await act(() => {
       result.current.start();
@@ -264,7 +271,7 @@ describe("useMediaRecorder option stability", () => {
   it("keeps start stable across renders with an inline options object", async () => {
     const stream = new MediaStream();
     const { rerender, result } = await renderHook(() =>
-      useMediaRecorder(stream, { mimeType: WEBM_MIME_TYPE }),
+      useMediaRecorder(stream, { mimeType: WEBM_MIME_TYPE })
     );
     const first = result.current.start;
 

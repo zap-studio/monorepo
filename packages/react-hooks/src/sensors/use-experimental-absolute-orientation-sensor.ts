@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -18,7 +17,7 @@ export interface AbsoluteOrientationReading {
 }
 
 const readAbsoluteOrientation = (
-  sensor: AbsoluteOrientationSensorInstance,
+  sensor: AbsoluteOrientationSensorInstance
 ): AbsoluteOrientationReading => ({
   quaternion: sensor.quaternion,
 });
@@ -46,10 +45,9 @@ export type UseExperimentalAbsoluteOrientationSensorResult =
  * ```
  */
 export const useExperimentalAbsoluteOrientationSensor = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalAbsoluteOrientationSensorResult =>
-  useGenericSensor<AbsoluteOrientationSensorInstance, AbsoluteOrientationReading>(
-    "AbsoluteOrientationSensor",
-    readAbsoluteOrientation,
-    options,
-  );
+  useGenericSensor<
+    AbsoluteOrientationSensorInstance,
+    AbsoluteOrientationReading
+  >("AbsoluteOrientationSensor", readAbsoluteOrientation, options);

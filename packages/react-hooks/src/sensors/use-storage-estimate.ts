@@ -10,7 +10,8 @@ export interface StorageEstimateState {
 }
 
 const isSupported = (): boolean =>
-  typeof navigator !== "undefined" && typeof navigator.storage?.estimate === "function";
+  typeof navigator !== "undefined" &&
+  typeof navigator.storage?.estimate === "function";
 
 interface EstimateData {
   quota?: number;

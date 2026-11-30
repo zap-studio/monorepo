@@ -5,9 +5,12 @@
  */
 
 import type { JitterMode, JitterOptions } from "./jitter.ts";
-import type { RetryDecision, RetryDecisionInput, RetryPolicy } from "./types.ts";
-
 import { applyJitter } from "./jitter.ts";
+import type {
+  RetryDecision,
+  RetryDecisionInput,
+  RetryPolicy,
+} from "./types.ts";
 
 /**
  * Configuration for `linearBackoff(...)`.
@@ -72,7 +75,10 @@ export const linearBackoff = (options: LinearBackoffOptions): RetryPolicy => {
         };
       }
 
-      const cappedDelayMs = Math.min(maxDelayMs, baseDelayMs + incrementMs * (input.attempt - 1));
+      const cappedDelayMs = Math.min(
+        maxDelayMs,
+        baseDelayMs + incrementMs * (input.attempt - 1)
+      );
       const delayMs = applyJitter(cappedDelayMs, jitter);
 
       return { delayMs, reason: "retry", shouldRetry: true };

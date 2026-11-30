@@ -39,7 +39,9 @@ const createSensorMock = (reading: { illuminance: number }) => {
   };
 };
 
-const stubAmbientLightSensor = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubAmbientLightSensor = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const AmbientLightSensorCtor = vi
     .fn<
       () =>
@@ -68,7 +70,9 @@ describe("useExperimentalAmbientLightSensor", () => {
   it("reports supported: false when the Generic Sensor API is unavailable", async () => {
     vi.stubGlobal("AmbientLightSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
 
     expect(result.current.supported).toBe(false);
     expect(result.current.reading).toBeUndefined();
@@ -77,7 +81,9 @@ describe("useExperimentalAmbientLightSensor", () => {
   it("reports supported: true when window.AmbientLightSensor exists", async () => {
     stubAmbientLightSensor();
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
 
     expect(result.current.supported).toBe(true);
   });
@@ -85,7 +91,9 @@ describe("useExperimentalAmbientLightSensor", () => {
   it("start() returns false without constructing a sensor when unsupported", async () => {
     vi.stubGlobal("AmbientLightSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
     let started = false;
     await act(() => {
       started = result.current.start();
@@ -98,7 +106,9 @@ describe("useExperimentalAmbientLightSensor", () => {
     const { sensor, fireReading } = createSensorMock({ illuminance: 300 });
     stubAmbientLightSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -117,9 +127,14 @@ describe("useExperimentalAmbientLightSensor", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ illuminance: 0 });
     stubAmbientLightSensor(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -136,7 +151,9 @@ describe("useExperimentalAmbientLightSensor", () => {
     const { sensor } = createSensorMock({ illuminance: 300 });
     stubAmbientLightSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalAmbientLightSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAmbientLightSensor()
+    );
 
     await act(() => {
       result.current.start();

@@ -45,7 +45,9 @@ const createSensorMock = (reading: { x: number; y: number; z: number }) => {
   };
 };
 
-const stubAccelerometer = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubAccelerometer = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const AccelerometerCtor = vi
     .fn<
       () =>
@@ -105,11 +107,13 @@ describe("useExperimentalAccelerometer", () => {
   it("start() catches a construction failure and reports it through error", async () => {
     const domException = new DOMException(
       "Permissions Policy blocks Accelerometer",
-      "SecurityError",
+      "SecurityError"
     );
-    const AccelerometerCtor = vi.fn<() => never>().mockImplementation(function Accelerometer() {
-      throw domException;
-    });
+    const AccelerometerCtor = vi
+      .fn<() => never>()
+      .mockImplementation(function Accelerometer() {
+        throw domException;
+      });
     vi.stubGlobal("Accelerometer", AccelerometerCtor);
 
     const { result } = await renderHook(() => useExperimentalAccelerometer());
@@ -123,9 +127,11 @@ describe("useExperimentalAccelerometer", () => {
   });
 
   it("start() catches a non-DOMException construction failure without reporting error", async () => {
-    const AccelerometerCtor = vi.fn<() => never>().mockImplementation(function Accelerometer() {
-      throw new TypeError("boom");
-    });
+    const AccelerometerCtor = vi
+      .fn<() => never>()
+      .mockImplementation(function Accelerometer() {
+        throw new TypeError("boom");
+      });
     vi.stubGlobal("Accelerometer", AccelerometerCtor);
 
     const { result } = await renderHook(() => useExperimentalAccelerometer());
@@ -142,7 +148,9 @@ describe("useExperimentalAccelerometer", () => {
     const { sensor } = createSensorMock({ x: 1, y: 2, z: 3 });
     const AccelerometerCtor = stubAccelerometer(sensor);
 
-    const { result } = await renderHook(() => useExperimentalAccelerometer({ frequency: 60 }));
+    const { result } = await renderHook(() =>
+      useExperimentalAccelerometer({ frequency: 60 })
+    );
     await act(() => {
       result.current.start();
     });
@@ -173,7 +181,10 @@ describe("useExperimentalAccelerometer", () => {
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock({ x: 0, y: 0, z: 0 });
     stubAccelerometer(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
     const { result } = await renderHook(() => useExperimentalAccelerometer());
 

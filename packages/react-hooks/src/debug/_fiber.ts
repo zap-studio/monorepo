@@ -60,7 +60,7 @@ export const readHostFiber = (node: Element): FiberLike | undefined => {
  */
 export const findOwnerFiber = (
   hostFiber: FiberLike,
-  maxWalk: number = DEFAULT_MAX_WALK,
+  maxWalk: number = DEFAULT_MAX_WALK
 ): FiberLike => {
   let current: FiberLike | null = hostFiber;
   let last = hostFiber;
@@ -90,7 +90,7 @@ export const findOwnerFiber = (
 export const collectStateHookValues = (
   head: HookNode | null,
   skip = 0,
-  maxWalk: number = DEFAULT_MAX_WALK,
+  maxWalk: number = DEFAULT_MAX_WALK
 ): unknown[] => {
   const values: unknown[] = [];
   let node = head;
@@ -113,7 +113,7 @@ export const collectStateHookValues = (
  */
 export const collectContextValues = (
   fiber: FiberLike,
-  maxWalk: number = DEFAULT_MAX_WALK,
+  maxWalk: number = DEFAULT_MAX_WALK
 ): unknown[] => {
   const values: unknown[] = [];
   let node = fiber.dependencies?.firstContext ?? null;
@@ -126,12 +126,13 @@ export const collectContextValues = (
 
 /** Compares two value snapshots (from `collectStateHookValues`/`collectContextValues`) and returns `true` if they differ. */
 export const arraysDiffer = (a: unknown[], b: unknown[]): boolean =>
-  a.length !== b.length || a.some((value, index) => !Object.is(value, b[index]));
+  a.length !== b.length ||
+  a.some((value, index) => !Object.is(value, b[index]));
 
 /** Compares two props objects key by key and returns `true` if they differ. Used with consecutive `memoizedProps` reads. */
 export const propsDiffer = (
   a: Record<string, unknown> | null,
-  b: Record<string, unknown> | null,
+  b: Record<string, unknown> | null
 ): boolean => {
   if (a === b) {
     return false;

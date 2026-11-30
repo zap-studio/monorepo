@@ -20,11 +20,15 @@ const getSnapshot = (): number => window.devicePixelRatio;
  */
 export const useDevicePixelRatio = (): number => {
   const subscribe = useCallback((onStoreChange: () => void) => {
-    let mediaQueryList = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    let mediaQueryList = window.matchMedia(
+      `(resolution: ${window.devicePixelRatio}dppx)`
+    );
 
     const handleChange = () => {
       mediaQueryList.removeEventListener("change", handleChange);
-      mediaQueryList = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      mediaQueryList = window.matchMedia(
+        `(resolution: ${window.devicePixelRatio}dppx)`
+      );
       mediaQueryList.addEventListener("change", handleChange);
       onStoreChange();
     };

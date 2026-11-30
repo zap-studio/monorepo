@@ -23,7 +23,10 @@ interface ScriptEntry {
 
 const registry = new Map<string, ScriptEntry>();
 
-const getOrCreateEntry = (src: string, async: boolean | undefined): ScriptEntry => {
+const getOrCreateEntry = (
+  src: string,
+  async: boolean | undefined
+): ScriptEntry => {
   const existing = registry.get(src);
   if (existing) {
     return existing;
@@ -66,7 +69,10 @@ const getOrCreateEntry = (src: string, async: boolean | undefined): ScriptEntry 
  */
 const getServerSnapshot = (): ScriptStatus => "loading";
 
-export const useScript = (src: string, options?: UseScriptOptions): UseScriptResult => {
+export const useScript = (
+  src: string,
+  options?: UseScriptOptions
+): UseScriptResult => {
   const async = options?.async;
   const removeOnUnmount = options?.removeOnUnmount;
 
@@ -80,15 +86,19 @@ export const useScript = (src: string, options?: UseScriptOptions): UseScriptRes
         entry.script.removeEventListener("error", onStoreChange);
       };
     },
-    [src, async],
+    [src, async]
   );
 
   const getSnapshot = useCallback(
     (): ScriptStatus => registry.get(src)?.status ?? "loading",
-    [src],
+    [src]
   );
 
-  const status = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const status = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
   useEffect(() => {
     const entry = getOrCreateEntry(src, async);

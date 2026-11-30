@@ -100,7 +100,9 @@ describe("useCounter", () => {
   });
 
   it("clamps set() within min/max", async () => {
-    const { result } = await renderHook(() => useCounter(5, { max: 10, min: 0 }));
+    const { result } = await renderHook(() =>
+      useCounter(5, { max: 10, min: 0 })
+    );
 
     await act(() => {
       result.current.set(999);

@@ -6,6 +6,7 @@
  * @module @zap-studio/store/store
  */
 
+import { ReactiveNode } from "./_reactive.ts";
 import type {
   ActionsFactory,
   GetState,
@@ -15,20 +16,22 @@ import type {
   StorageLike,
 } from "./types.ts";
 
-import { ReactiveNode } from "./_reactive.ts";
-
 const serverStorage: StorageLike = {
   getItem: () => null,
   setItem: () => undefined,
 };
 
 const getStorage = (storage: StorageLike | undefined): StorageLike =>
-  storage ?? (typeof window === "undefined" ? serverStorage : window.localStorage);
+  storage ??
+  (typeof window === "undefined" ? serverStorage : window.localStorage);
 
 const isPartialState = <S>(value: unknown): value is Partial<S> =>
   typeof value === "object" && value !== null;
 
-const readPersisted = <S>(options: StoreOptions | undefined, initialState: S): S => {
+const readPersisted = <S>(
+  options: StoreOptions | undefined,
+  initialState: S
+): S => {
   const persist = options?.persist;
   if (!persist) {
     return initialState;
@@ -41,7 +44,9 @@ const readPersisted = <S>(options: StoreOptions | undefined, initialState: S): S
 
   try {
     const parsed: unknown = JSON.parse(raw);
-    return isPartialState<S>(parsed) ? { ...initialState, ...parsed } : initialState;
+    return isPartialState<S>(parsed)
+      ? { ...initialState, ...parsed }
+      : initialState;
   } catch {
     return initialState;
   }
@@ -67,7 +72,7 @@ const readPersisted = <S>(options: StoreOptions | undefined, initialState: S): S
 export function createStore<S extends object>(
   initialState: S,
   actionsFactory?: undefined,
-  options?: StoreOptions,
+  options?: StoreOptions
 ): Store<S>;
 
 /**
@@ -94,16 +99,22 @@ export function createStore<S extends object>(
  * const unsubscribe = counter.subscribe((state) => console.log(state));
  * ```
  */
-export function createStore<S extends object, A extends Record<string, unknown>>(
+export function createStore<
+  S extends object,
+  A extends Record<string, unknown>,
+>(
   initialState: S,
   actionsFactory: ActionsFactory<S, A>,
-  options?: StoreOptions,
+  options?: StoreOptions
 ): Store<S, A>;
 
-export function createStore<S extends object, A extends Record<string, unknown>>(
+export function createStore<
+  S extends object,
+  A extends Record<string, unknown>,
+>(
   initialState: S,
   actionsFactory?: ActionsFactory<S, A>,
-  options?: StoreOptions,
+  options?: StoreOptions
 ): Store<S, A> {
   const node = new ReactiveNode<S>(readPersisted(options, initialState));
   const persist = options?.persist;
@@ -113,7 +124,10 @@ export function createStore<S extends object, A extends Record<string, unknown>>
     const next = { ...prev, ...updater(prev) };
     node.set(next);
     if (persist !== undefined) {
-      getStorage(persist.storage).setItem(persist.key, JSON.stringify(node.peek()));
+      getStorage(persist.storage).setItem(
+        persist.key,
+        JSON.stringify(node.peek())
+      );
     }
   };
 

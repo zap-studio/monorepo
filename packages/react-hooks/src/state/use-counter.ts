@@ -26,7 +26,10 @@ export interface UseCounterResult {
  * const { count, increment, decrement, reset } = useCounter(0, { min: 0, max: 10 });
  * ```
  */
-export const useCounter = (initialValue = 0, options: UseCounterOptions = {}): UseCounterResult => {
+export const useCounter = (
+  initialValue = 0,
+  options: UseCounterOptions = {}
+): UseCounterResult => {
   const { max, min } = options;
 
   const clamp = useCallback(
@@ -40,7 +43,7 @@ export const useCounter = (initialValue = 0, options: UseCounterOptions = {}): U
       }
       return next;
     },
-    [min, max],
+    [min, max]
   );
 
   const [count, setCount] = useState(() => clamp(initialValue));
@@ -49,19 +52,19 @@ export const useCounter = (initialValue = 0, options: UseCounterOptions = {}): U
     (step = 1) => {
       setCount((prev) => clamp(prev + step));
     },
-    [clamp],
+    [clamp]
   );
   const decrement = useCallback(
     (step = 1) => {
       setCount((prev) => clamp(prev - step));
     },
-    [clamp],
+    [clamp]
   );
   const set = useCallback(
     (value: number) => {
       setCount(clamp(value));
     },
-    [clamp],
+    [clamp]
   );
   const reset = useCallback(() => {
     setCount(clamp(initialValue));

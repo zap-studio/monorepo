@@ -10,14 +10,23 @@ Reusable retry policies and a shared runner, so retries don't need hand-written 
 ## Quick start
 
 ```ts
-import { exponentialBackoff, RetryError, runRetryPolicy } from "@zap-studio/retry";
+import {
+  exponentialBackoff,
+  RetryError,
+  runRetryPolicy,
+} from "@zap-studio/retry";
 
-const policy = exponentialBackoff({ maxAttempts: 5, baseDelayMs: 100, maxDelayMs: 2_000 });
+const policy = exponentialBackoff({
+  maxAttempts: 5,
+  baseDelayMs: 100,
+  maxDelayMs: 2_000,
+});
 
 try {
   const users = await runRetryPolicy(policy, async () => await fetchUsers());
 } catch (error) {
-  if (error instanceof RetryError) console.error(error.attempts, error.lastError);
+  if (error instanceof RetryError)
+    console.error(error.attempts, error.lastError);
   else throw error;
 }
 ```

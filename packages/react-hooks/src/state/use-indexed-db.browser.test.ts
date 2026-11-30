@@ -138,7 +138,9 @@ describe("useIndexedDB", () => {
   });
 
   it("setValue() writes through and is read back on the next mount", async () => {
-    const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
+    const { result, unmount } = await renderHook(() =>
+      useIndexedDB("count", 0)
+    );
     await vi.waitFor(() => {
       expect(result.current.status).toBe("ready");
     });
@@ -190,7 +192,9 @@ describe("useIndexedDB", () => {
   });
 
   it("skips creating the object store when onupgradeneeded reports it already exists", async () => {
-    const { createObjectStore, request } = makeControlledOpenRequest({ storeExists: true });
+    const { createObjectStore, request } = makeControlledOpenRequest({
+      storeExists: true,
+    });
     vi.spyOn(indexedDB, "open").mockReturnValue(request);
 
     await renderHook(() => useIndexedDB("count", 0));
@@ -217,7 +221,9 @@ describe("useIndexedDB", () => {
     });
     vi.spyOn(indexedDB, "open").mockReturnValue(request);
 
-    const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
+    const { result, unmount } = await renderHook(() =>
+      useIndexedDB("count", 0)
+    );
     await vi.waitFor(() => {
       expect(settleRead).toBeDefined();
     });
@@ -245,7 +251,9 @@ describe("useIndexedDB", () => {
     });
     vi.spyOn(indexedDB, "open").mockReturnValue(request);
 
-    const { result, unmount } = await renderHook(() => useIndexedDB("count", 0));
+    const { result, unmount } = await renderHook(() =>
+      useIndexedDB("count", 0)
+    );
     await vi.waitFor(() => {
       expect(settleRead).toBeDefined();
     });
@@ -282,7 +290,7 @@ describe("useIndexedDB", () => {
 describe("useIndexedDB errors", () => {
   it('becomes "error" when opening the database fails', async () => {
     vi.spyOn(indexedDB, "open").mockImplementation(() =>
-      asTestDouble<IDBOpenDBRequest>(makeFailingRequest("open boom")),
+      asTestDouble<IDBOpenDBRequest>(makeFailingRequest("open boom"))
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
@@ -295,7 +303,7 @@ describe("useIndexedDB errors", () => {
 
   it('becomes "error" when the initial read request fails', async () => {
     vi.spyOn(IDBObjectStore.prototype, "get").mockImplementation(() =>
-      makeFailingRequest("read boom"),
+      makeFailingRequest("read boom")
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
@@ -308,7 +316,7 @@ describe("useIndexedDB errors", () => {
 
   it("falls back to a default message when opening fails without an `error`", async () => {
     vi.spyOn(indexedDB, "open").mockImplementation(() =>
-      asTestDouble<IDBOpenDBRequest>(makeFailingRequest(undefined)),
+      asTestDouble<IDBOpenDBRequest>(makeFailingRequest(undefined))
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
@@ -321,7 +329,7 @@ describe("useIndexedDB errors", () => {
 
   it("falls back to a default message when the initial read fails without an `error`", async () => {
     vi.spyOn(IDBObjectStore.prototype, "get").mockImplementation(() =>
-      makeFailingRequest(undefined),
+      makeFailingRequest(undefined)
     );
 
     const { result } = await renderHook(() => useIndexedDB("count", 0));
@@ -339,7 +347,7 @@ describe("useIndexedDB errors", () => {
     });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
-      makeFailingTransaction("write boom"),
+      makeFailingTransaction("write boom")
     );
 
     await act(async () => {
@@ -357,7 +365,7 @@ describe("useIndexedDB errors", () => {
     });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
-      makeFailingTransaction(new Error("write boom (real)")),
+      makeFailingTransaction(new Error("write boom (real)"))
     );
 
     await act(async () => {
@@ -374,7 +382,7 @@ describe("useIndexedDB errors", () => {
     });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
-      makeFailingTransaction(new Error("delete boom (real)")),
+      makeFailingTransaction(new Error("delete boom (real)"))
     );
 
     await act(async () => {
@@ -391,7 +399,7 @@ describe("useIndexedDB errors", () => {
     });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
-      makeFailingTransaction("delete boom"),
+      makeFailingTransaction("delete boom")
     );
 
     await act(async () => {
@@ -409,14 +417,16 @@ describe("useIndexedDB errors", () => {
     });
 
     vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(() =>
-      makeFailingTransaction(undefined),
+      makeFailingTransaction(undefined)
     );
 
     await act(async () => {
       await result.current.setValue(5);
     });
 
-    expect(result.current.error?.message).toBe("The IndexedDB transaction failed.");
+    expect(result.current.error?.message).toBe(
+      "The IndexedDB transaction failed."
+    );
   });
 
   it('reports supported: false-equivalent "error" status when IndexedDB is unavailable', async () => {
@@ -430,6 +440,9 @@ describe("useIndexedDB errors", () => {
 
     expect(result.current.error).toBeInstanceOf(Error);
 
-    Object.defineProperty(window, "indexedDB", { configurable: true, value: original });
+    Object.defineProperty(window, "indexedDB", {
+      configurable: true,
+      value: original,
+    });
   });
 });

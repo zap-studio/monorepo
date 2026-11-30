@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** The shape returned by `useFullscreen`. */
@@ -32,7 +31,9 @@ const isSupported = (): boolean =>
  * return <div ref={ref}><button onClick={toggle}>{isFullscreen ? "Exit" : "Enter"}</button></div>;
  * ```
  */
-export const useFullscreen = <T extends Element = HTMLElement>(): UseFullscreenResult<T> => {
+export const useFullscreen = <
+  T extends Element = HTMLElement,
+>(): UseFullscreenResult<T> => {
   const supported = isSupported();
   const ref = useRef<T | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -65,7 +66,9 @@ export const useFullscreen = <T extends Element = HTMLElement>(): UseFullscreenR
     }
 
     const handleFullscreenChange = () => {
-      setIsFullscreen(ref.current !== null && document.fullscreenElement === ref.current);
+      setIsFullscreen(
+        ref.current !== null && document.fullscreenElement === ref.current
+      );
     };
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);

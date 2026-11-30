@@ -2,12 +2,16 @@ import { useCallback, useState } from "react";
 
 /** The shape returned by `useNotificationPermission`. */
 export interface UseNotificationPermissionResult {
-  notify: (title: string, options?: NotificationOptions) => Notification | undefined;
+  notify: (
+    title: string,
+    options?: NotificationOptions
+  ) => Notification | undefined;
   permission: NotificationPermission | "unsupported";
   requestPermission: () => Promise<NotificationPermission>;
 }
 
-const isSupported = (): boolean => typeof window !== "undefined" && Boolean(window.Notification);
+const isSupported = (): boolean =>
+  typeof window !== "undefined" && Boolean(window.Notification);
 
 const readPermission = (): NotificationPermission | "unsupported" =>
   isSupported() ? Notification.permission : "unsupported";
@@ -27,29 +31,34 @@ const readPermission = (): NotificationPermission | "unsupported" =>
  * notify("Done!", { body: "Your export finished." });
  * ```
  */
-export const useNotificationPermission = (): UseNotificationPermissionResult => {
-  const [permission, setPermission] = useState<NotificationPermission | "unsupported">(
-    readPermission,
-  );
+export const useNotificationPermission =
+  (): UseNotificationPermissionResult => {
+    const [permission, setPermission] = useState<
+      NotificationPermission | "unsupported"
+    >(readPermission);
 
-  const requestPermission = useCallback(async (): Promise<NotificationPermission> => {
-    if (!isSupported()) {
-      return "denied";
-    }
-    const result = await Notification.requestPermission();
-    setPermission(result);
-    return result;
-  }, []);
+    const requestPermission =
+      useCallback(async (): Promise<NotificationPermission> => {
+        if (!isSupported()) {
+          return "denied";
+        }
+        const result = await Notification.requestPermission();
+        setPermission(result);
+        return result;
+      }, []);
 
-  const notify = useCallback(
-    (title: string, options?: NotificationOptions): Notification | undefined => {
-      if (!isSupported() || Notification.permission !== "granted") {
-        return undefined;
-      }
-      return new Notification(title, options);
-    },
-    [],
-  );
+    const notify = useCallback(
+      (
+        title: string,
+        options?: NotificationOptions
+      ): Notification | undefined => {
+        if (!isSupported() || Notification.permission !== "granted") {
+          return undefined;
+        }
+        return new Notification(title, options);
+      },
+      []
+    );
 
-  return { notify, permission, requestPermission };
-};
+    return { notify, permission, requestPermission };
+  };

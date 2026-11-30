@@ -1,7 +1,10 @@
 import { useCallback, useMemo } from "react";
 
-import type { ContactInfo, ContactProperty, ContactSelectOptions } from "./_contact-picker-api.ts";
-
+import type {
+  ContactInfo,
+  ContactProperty,
+  ContactSelectOptions,
+} from "./_contact-picker-api.ts";
 import { getContactsManager } from "./_contact-picker-api.ts";
 
 export type {
@@ -16,7 +19,7 @@ export interface UseExperimentalContactPickerResult {
   getProperties: () => Promise<ContactProperty[] | undefined>;
   select: (
     properties: ContactProperty[],
-    options?: ContactSelectOptions,
+    options?: ContactSelectOptions
   ) => Promise<ContactInfo[] | undefined>;
   supported: boolean;
 }
@@ -42,34 +45,40 @@ const isAbortError = (error: unknown): boolean =>
  *   : undefined;
  * ```
  */
-export const useExperimentalContactPicker = (): UseExperimentalContactPickerResult => {
-  const supported = Boolean(getContactsManager());
+export const useExperimentalContactPicker =
+  (): UseExperimentalContactPickerResult => {
+    const supported = Boolean(getContactsManager());
 
-  const select = useCallback(
-    async (
-      properties: ContactProperty[],
-      options?: ContactSelectOptions,
-    ): Promise<ContactInfo[] | undefined> => {
-      const contacts = getContactsManager();
-      if (!contacts) {
-        return undefined;
-      }
-      try {
-        return await contacts.select(properties, options);
-      } catch (error) {
-        if (isAbortError(error)) {
+    const select = useCallback(
+      async (
+        properties: ContactProperty[],
+        options?: ContactSelectOptions
+      ): Promise<ContactInfo[] | undefined> => {
+        const contacts = getContactsManager();
+        if (!contacts) {
           return undefined;
         }
-        throw error;
-      }
-    },
-    [],
-  );
+        try {
+          return await contacts.select(properties, options);
+        } catch (error) {
+          if (isAbortError(error)) {
+            return undefined;
+          }
+          throw error;
+        }
+      },
+      []
+    );
 
-  const getProperties = useCallback(async (): Promise<ContactProperty[] | undefined> => {
-    const contacts = getContactsManager();
-    return contacts ? await contacts.getProperties() : undefined;
-  }, []);
+    const getProperties = useCallback(async (): Promise<
+      ContactProperty[] | undefined
+    > => {
+      const contacts = getContactsManager();
+      return contacts ? await contacts.getProperties() : undefined;
+    }, []);
 
-  return useMemo(() => ({ getProperties, select, supported }), [getProperties, select, supported]);
-};
+    return useMemo(
+      () => ({ getProperties, select, supported }),
+      [getProperties, select, supported]
+    );
+  };

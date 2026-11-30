@@ -1,11 +1,9 @@
 import type { RefObject } from "react";
-
 import { useRef, useState } from "react";
-
-import type { FiberLike } from "./_fiber.ts";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
 import { isProductionBuild } from "./_env.ts";
+import type { FiberLike } from "./_fiber.ts";
 import { findOwnerFiber, readHostFiber } from "./_fiber.ts";
 
 /** Options accepted by `useUnstableFiber`. */
@@ -38,7 +36,7 @@ export interface UseUnstableFiberResult<T extends Element> {
  * ```
  */
 export const useUnstableFiber = <T extends Element = HTMLElement>(
-  options?: UseUnstableFiberOptions,
+  options?: UseUnstableFiberOptions
 ): UseUnstableFiberResult<T> => {
   const ref = useRef<T | null>(null);
 
@@ -57,7 +55,10 @@ export const useUnstableFiber = <T extends Element = HTMLElement>(
 
   try {
     const hostFiber = readHostFiber(element);
-    return { fiber: hostFiber ? findOwnerFiber(hostFiber, options?.maxWalk) : null, ref };
+    return {
+      fiber: hostFiber ? findOwnerFiber(hostFiber, options?.maxWalk) : null,
+      ref,
+    };
   } catch {
     return { fiber: null, ref };
   }

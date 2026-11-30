@@ -5,9 +5,8 @@
  * @module @zap-studio/cache/mfu
  */
 
-import type { EvictionPolicy } from "./types.ts";
-
 import { createFrequencyPolicy } from "./_frequency.ts";
+import type { EvictionPolicy } from "./types.ts";
 
 /**
  * Creates an MFU (most-frequently-used) eviction policy.

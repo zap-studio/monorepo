@@ -5,7 +5,15 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { ConsoleLogger } from "./console.ts";
 import { jsonFormat } from "./format.ts";
@@ -14,9 +22,13 @@ describe("ConsoleLogger trace-log correlation", () => {
   let infoSpy: ReturnType<typeof vi.spyOn>;
 
   beforeAll(() => {
-    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+    context.setGlobalContextManager(
+      new AsyncLocalStorageContextManager().enable()
+    );
     const tracerProvider = new TracerProvider({
-      spanProcessors: [new SimpleSpanProcessor({ exporter: new InMemorySpanExporter() })],
+      spanProcessors: [
+        new SimpleSpanProcessor({ exporter: new InMemorySpanExporter() }),
+      ],
     });
     trace.setGlobalTracerProvider(tracerProvider);
   });

@@ -13,7 +13,7 @@ describe("createStore persist without a window", () => {
       }),
       {
         persist: { key: "counter" },
-      },
+      }
     );
 
     expect(store.getState()).toStrictEqual({ count: 0 });

@@ -13,7 +13,10 @@ describe("usePopState", () => {
 
     const { result } = await renderHook(() => usePopState());
 
-    expect(result.current).toEqual({ pathname: "/initial", state: { from: "test" } });
+    expect(result.current).toEqual({
+      pathname: "/initial",
+      state: { from: "test" },
+    });
   });
 
   it("updates on popstate", async () => {
@@ -21,7 +24,9 @@ describe("usePopState", () => {
 
     await act(async () => {
       window.history.pushState({ page: 2 }, "", "/next");
-      window.dispatchEvent(new PopStateEvent("popstate", { state: { page: 2 } }));
+      window.dispatchEvent(
+        new PopStateEvent("popstate", { state: { page: 2 } })
+      );
     });
 
     expect(result.current).toEqual({ pathname: "/next", state: { page: 2 } });
@@ -33,7 +38,9 @@ describe("usePopState", () => {
     const first = result.current;
 
     await act(async () => {
-      window.dispatchEvent(new PopStateEvent("popstate", { state: { page: 1 } }));
+      window.dispatchEvent(
+        new PopStateEvent("popstate", { state: { page: 1 } })
+      );
     });
 
     expect(result.current.pathname).toBe("/same");

@@ -5,7 +5,7 @@ import { asTestDouble } from "../../tests/_test-double.ts";
 import { usePointerLock } from "./use-pointer-lock.ts";
 
 const setPointerLockSupport = (
-  supported: boolean,
+  supported: boolean
 ): ReturnType<typeof vi.fn<() => void>> | undefined => {
   const exitPointerLock = supported ? vi.fn<() => void>() : undefined;
   Object.defineProperty(document, "exitPointerLock", {
@@ -47,7 +47,9 @@ describe("usePointerLock", () => {
 
   it("requests a lock on the ref'd element", async () => {
     setPointerLockSupport(true);
-    const requestPointerLock = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const requestPointerLock = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     const element = asTestDouble<HTMLDivElement>({ requestPointerLock });
 
     const { result } = await renderHook(() => usePointerLock<HTMLDivElement>());
@@ -146,7 +148,9 @@ describe("usePointerLock", () => {
       requestPointerLock: vi.fn<() => Promise<void>>(),
     });
 
-    const { result, unmount } = await renderHook(() => usePointerLock<HTMLDivElement>());
+    const { result, unmount } = await renderHook(() =>
+      usePointerLock<HTMLDivElement>()
+    );
     result.current.ref.current = element;
     await unmount();
 

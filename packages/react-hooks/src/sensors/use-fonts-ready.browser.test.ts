@@ -10,7 +10,10 @@ const stubFonts = (value: unknown) => {
   Object.defineProperty(document, "fonts", { configurable: true, value });
 
   return () => {
-    Object.defineProperty(document, "fonts", { configurable: true, value: original });
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: original,
+    });
   };
 };
 

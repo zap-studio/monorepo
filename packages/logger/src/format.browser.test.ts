@@ -1,8 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import {
+  classicFormat,
+  compactFormat,
+  jsonFormat,
+  prettyFormat,
+} from "./format.ts";
 import type { LogRecord } from "./types.ts";
-
-import { classicFormat, compactFormat, jsonFormat, prettyFormat } from "./format.ts";
 
 const STARTUP_MESSAGE = "server started";
 const CLOCK_TIME_PATTERN = /\d{2}:\d{2}:\d{2}\.\d{3}/u;
@@ -22,7 +26,10 @@ describe("classicFormat", () => {
 
   it("appends context as a second argument when present", () => {
     const record = baseRecord({ context: { port: 3000 } });
-    expect(classicFormat(record)).toStrictEqual([STARTUP_MESSAGE, { port: 3000 }]);
+    expect(classicFormat(record)).toStrictEqual([
+      STARTUP_MESSAGE,
+      { port: 3000 },
+    ]);
   });
 });
 
@@ -78,14 +85,16 @@ describe("jsonFormat", () => {
 describe("compactFormat", () => {
   it("produces a single logfmt line with pino-style field names", () => {
     const [line] = compactFormat(baseRecord());
-    expect(line).toBe(`level=info msg="${STARTUP_MESSAGE}" time=2024-01-01T00:00:00.000Z`);
+    expect(line).toBe(
+      `level=info msg="${STARTUP_MESSAGE}" time=2024-01-01T00:00:00.000Z`
+    );
   });
 
   it("flattens context fields to the top level", () => {
     const record = baseRecord({ context: { port: 3000 } });
     const [line] = compactFormat(record);
     expect(line).toBe(
-      `port=3000 level=info msg="${STARTUP_MESSAGE}" time=2024-01-01T00:00:00.000Z`,
+      `port=3000 level=info msg="${STARTUP_MESSAGE}" time=2024-01-01T00:00:00.000Z`
     );
   });
 

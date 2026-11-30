@@ -26,9 +26,9 @@ const isSupported = (): boolean =>
  */
 export const useServiceWorker = (): UseServiceWorkerResult => {
   const supported = isSupported();
-  const [registration, setRegistration] = useState<ServiceWorkerRegistration | undefined>(
-    undefined,
-  );
+  const [registration, setRegistration] = useState<
+    ServiceWorkerRegistration | undefined
+  >(undefined);
   const [updateAvailable, setUpdateAvailable] = useState(false);
 
   useEffect(() => {
@@ -45,7 +45,10 @@ export const useServiceWorker = (): UseServiceWorkerResult => {
         return;
       }
       const handleStateChange = () => {
-        if (installingWorker.state === "installed" && navigator.serviceWorker.controller) {
+        if (
+          installingWorker.state === "installed" &&
+          navigator.serviceWorker.controller
+        ) {
           setUpdateAvailable(true);
         }
       };

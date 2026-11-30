@@ -15,14 +15,14 @@ describe("useMap", () => {
       useMap<string, number>([
         ["a", 1],
         ["b", 2],
-      ]),
+      ])
     );
 
     expect(result.current.map).toEqual(
       new Map([
         ["a", 1],
         ["b", 2],
-      ]),
+      ])
     );
   });
 
@@ -55,7 +55,9 @@ describe("useMap", () => {
   });
 
   it("delete() removes an entry", async () => {
-    const { result } = await renderHook(() => useMap<string, number>([["a", 1]]));
+    const { result } = await renderHook(() =>
+      useMap<string, number>([["a", 1]])
+    );
 
     await act(() => {
       result.current.delete("a");
@@ -65,7 +67,9 @@ describe("useMap", () => {
   });
 
   it("delete() on a missing key is a no-op (same map reference)", async () => {
-    const { result } = await renderHook(() => useMap<string, number>([["a", 1]]));
+    const { result } = await renderHook(() =>
+      useMap<string, number>([["a", 1]])
+    );
     const before = result.current.map;
 
     await act(() => {
@@ -80,7 +84,7 @@ describe("useMap", () => {
       useMap<string, number>([
         ["a", 1],
         ["b", 2],
-      ]),
+      ])
     );
 
     await act(() => {

@@ -31,7 +31,10 @@ export interface ContactSelectOptions {
 
 interface ContactsManager {
   getProperties: () => Promise<ContactProperty[]>;
-  select: (properties: ContactProperty[], options?: ContactSelectOptions) => Promise<ContactInfo[]>;
+  select: (
+    properties: ContactProperty[],
+    options?: ContactSelectOptions
+  ) => Promise<ContactInfo[]>;
 }
 
 interface NavigatorWithContacts extends Navigator {

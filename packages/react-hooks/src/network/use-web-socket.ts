@@ -26,9 +26,11 @@ export interface UseWebSocketResult {
  */
 export const useWebSocket = (url: string | undefined): UseWebSocketResult => {
   const [status, setStatus] = useState<WebSocketStatus>(
-    url === undefined || url === "" ? "closed" : "connecting",
+    url === undefined || url === "" ? "closed" : "connecting"
   );
-  const [lastMessage, setLastMessage] = useState<MessageEvent | undefined>(undefined);
+  const [lastMessage, setLastMessage] = useState<MessageEvent | undefined>(
+    undefined
+  );
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {

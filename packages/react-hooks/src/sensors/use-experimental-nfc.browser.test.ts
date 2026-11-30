@@ -14,26 +14,31 @@ const createReaderMock = (
   overrides: {
     makeReadOnly?: () => Promise<void>;
     scan?: (options?: { signal?: AbortSignal }) => Promise<void>;
-    write?: (message: unknown, options?: { overwrite?: boolean }) => Promise<void>;
-  } = {},
+    write?: (
+      message: unknown,
+      options?: { overwrite?: boolean }
+    ) => Promise<void>;
+  } = {}
 ) => {
   const reader = asTestDouble<ReaderMock>(new EventTarget());
   reader.scan = vi.fn<(options?: { signal?: AbortSignal }) => Promise<void>>(
-    overrides.scan ?? (() => Promise.resolve()),
+    overrides.scan ?? (() => Promise.resolve())
   );
-  reader.write = vi.fn<(message: unknown, options?: { overwrite?: boolean }) => Promise<void>>(
-    overrides.write ?? (() => Promise.resolve()),
-  );
+  reader.write = vi.fn<
+    (message: unknown, options?: { overwrite?: boolean }) => Promise<void>
+  >(overrides.write ?? (() => Promise.resolve()));
   reader.makeReadOnly = vi.fn<() => Promise<void>>(
-    overrides.makeReadOnly ?? (() => Promise.resolve()),
+    overrides.makeReadOnly ?? (() => Promise.resolve())
   );
   return reader;
 };
 
 const stubNdefReader = (reader: ReaderMock) => {
-  const NDEFReaderCtor = vi.fn<() => ReaderMock>().mockImplementation(function NDEFReader() {
-    return reader;
-  });
+  const NDEFReaderCtor = vi
+    .fn<() => ReaderMock>()
+    .mockImplementation(function NDEFReader() {
+      return reader;
+    });
   vi.stubGlobal("NDEFReader", NDEFReaderCtor);
   return NDEFReaderCtor;
 };
@@ -41,7 +46,7 @@ const stubNdefReader = (reader: ReaderMock) => {
 const fireReading = (
   reader: ReaderMock,
   serialNumber: string,
-  records: { recordType: string }[],
+  records: { recordType: string }[]
 ) => {
   const event = asTestDouble<
     Event & {
@@ -129,12 +134,16 @@ describe("useExperimentalNfc", () => {
     });
 
     await vi.waitFor(() => {
-      expect(result.current.error?.message).toBe("The NFC tag in range could not be read.");
+      expect(result.current.error?.message).toBe(
+        "The NFC tag in range could not be read."
+      );
     });
   });
 
   it("reports a rejected scan as an error and stays not scanning", async () => {
-    const reader = createReaderMock({ scan: () => Promise.reject(new Error("denied")) });
+    const reader = createReaderMock({
+      scan: () => Promise.reject(new Error("denied")),
+    });
     stubNdefReader(reader);
 
     const { result } = await renderHook(() => useExperimentalNfc());
@@ -222,8 +231,14 @@ describe("useExperimentalNfc", () => {
     });
     await unmount();
 
-    expect(removeEventListener).toHaveBeenCalledWith("reading", expect.any(Function));
-    expect(removeEventListener).toHaveBeenCalledWith("readingerror", expect.any(Function));
+    expect(removeEventListener).toHaveBeenCalledWith(
+      "reading",
+      expect.any(Function)
+    );
+    expect(removeEventListener).toHaveBeenCalledWith(
+      "readingerror",
+      expect.any(Function)
+    );
   });
 
   it("writes a message to the next tag in range", async () => {
@@ -233,7 +248,9 @@ describe("useExperimentalNfc", () => {
     const { result } = await renderHook(() => useExperimentalNfc());
 
     await act(async () => {
-      await expect(result.current.write("hello", { overwrite: true })).resolves.toBe(true);
+      await expect(
+        result.current.write("hello", { overwrite: true })
+      ).resolves.toBe(true);
     });
 
     expect(reader.write).toHaveBeenCalledWith("hello", { overwrite: true });
@@ -241,7 +258,9 @@ describe("useExperimentalNfc", () => {
   });
 
   it("reports a failed write as an error", async () => {
-    const reader = createReaderMock({ write: () => Promise.reject(new Error("read-only tag")) });
+    const reader = createReaderMock({
+      write: () => Promise.reject(new Error("read-only tag")),
+    });
     stubNdefReader(reader);
 
     const { result } = await renderHook(() => useExperimentalNfc());

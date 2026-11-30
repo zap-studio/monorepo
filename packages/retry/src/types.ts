@@ -100,7 +100,10 @@ export interface RetryDecision {
  * @example
  * const input: RetryDecisionInput = { attempt: 2, error: new Error("timeout") };
  */
-export interface RetryDecisionInput<TError extends Error = Error, TData = unknown> {
+export interface RetryDecisionInput<
+  TError extends Error = Error,
+  TData = unknown,
+> {
   /**
    * One-based attempt number for the current failure.
    */
@@ -128,7 +131,10 @@ export interface RetryDecisionInput<TError extends Error = Error, TData = unknow
  * @example
  * const input: RetryExhaustedInput = { attempts: 5, error: new Error("timeout") };
  */
-export interface RetryExhaustedInput<TError extends Error = Error, TData = unknown> {
+export interface RetryExhaustedInput<
+  TError extends Error = Error,
+  TData = unknown,
+> {
   /**
    * Count of completed attempts that led to stopping retries.
    */

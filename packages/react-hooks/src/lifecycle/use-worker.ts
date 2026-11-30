@@ -27,7 +27,7 @@ const isSupported = (): boolean => typeof Worker !== "undefined";
  * ```
  */
 export const useWorker = <TMessage = unknown, TResult = unknown>(
-  createWorker: () => Worker,
+  createWorker: () => Worker
 ): UseWorkerResult<TMessage, TResult> => {
   const supported = isSupported();
   const workerRef = useRef<Worker | null>(null);
@@ -66,7 +66,7 @@ export const useWorker = <TMessage = unknown, TResult = unknown>(
         worker.addEventListener("error", handleError);
         worker.postMessage(message);
       }),
-    [],
+    []
   );
 
   useEffect(() => terminate, [terminate]);

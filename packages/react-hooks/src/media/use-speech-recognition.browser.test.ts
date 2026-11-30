@@ -9,7 +9,10 @@ interface MockRecognitionResult {
 }
 
 interface MockRecognitionEvent {
-  results: { length: number; [index: number]: MockRecognitionResult | undefined };
+  results: {
+    length: number;
+    [index: number]: MockRecognitionResult | undefined;
+  };
 }
 
 class MockRecognition {
@@ -96,7 +99,11 @@ describe("useSpeechRecognition", () => {
   it("start() creates a recognizer configured from options and begins listening", async () => {
     installMockSpeechRecognition();
     const { result } = await renderHook(() =>
-      useSpeechRecognition({ continuous: true, interimResults: true, lang: "fr-FR" }),
+      useSpeechRecognition({
+        continuous: true,
+        interimResults: true,
+        lang: "fr-FR",
+      })
     );
 
     await act(() => {
@@ -131,7 +138,9 @@ describe("useSpeechRecognition", () => {
     });
 
     await act(() => {
-      MockRecognition.instances[0]?.onresult?.(makeResultEvent(["hello", " world"]));
+      MockRecognition.instances[0]?.onresult?.(
+        makeResultEvent(["hello", " world"])
+      );
     });
 
     expect(result.current.transcript).toBe("hello world");
@@ -187,7 +196,7 @@ describe("useSpeechRecognition", () => {
     await expect(
       act(() => {
         result.current.start();
-      }),
+      })
     ).resolves.not.toThrow();
     expect(result.current.listening).toBe(false);
   });
@@ -214,7 +223,7 @@ describe("useSpeechRecognition", () => {
     await expect(
       act(() => {
         result.current.stop();
-      }),
+      })
     ).resolves.not.toThrow();
   });
 

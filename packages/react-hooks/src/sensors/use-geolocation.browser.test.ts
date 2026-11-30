@@ -20,14 +20,14 @@ const createGeolocationMock = () => ({
         timestamp: number;
       }) => void,
       errorCallback?: (error: { code: number; message: string }) => void,
-      options?: PositionOptions,
+      options?: PositionOptions
     ) => void
   >(),
   watchPosition: vi.fn<() => number>(() => 1),
 });
 
 const setNavigatorGeolocation = (
-  geolocation: ReturnType<typeof createGeolocationMock> | undefined,
+  geolocation: ReturnType<typeof createGeolocationMock> | undefined
 ) => {
   Object.defineProperty(navigator, "geolocation", {
     configurable: true,
@@ -120,7 +120,9 @@ describe("useGeolocation", () => {
 
     expect(result.current.loading).toBe(false);
     expect(result.current.coords).toBeUndefined();
-    expect(result.current.error?.message).toBe("Geolocation is not supported by this browser.");
+    expect(result.current.error?.message).toBe(
+      "Geolocation is not supported by this browser."
+    );
   });
 
   it("forwards enableHighAccuracy/maximumAge/timeout to getCurrentPosition", async () => {
@@ -128,7 +130,11 @@ describe("useGeolocation", () => {
     setNavigatorGeolocation(geolocation);
 
     await renderHook(() =>
-      useGeolocation({ enableHighAccuracy: true, maximumAge: 5000, timeout: 3000 }),
+      useGeolocation({
+        enableHighAccuracy: true,
+        maximumAge: 5000,
+        timeout: 3000,
+      })
     );
 
     expect(geolocation.getCurrentPosition.mock.calls[0]?.[2]).toEqual({

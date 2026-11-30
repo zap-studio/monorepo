@@ -8,7 +8,8 @@ export interface UseAppBadgeResult {
 }
 
 const isSupported = (): boolean =>
-  typeof navigator !== "undefined" && typeof navigator.setAppBadge === "function";
+  typeof navigator !== "undefined" &&
+  typeof navigator.setAppBadge === "function";
 
 /**
  * Wraps the Badging API (`navigator.setAppBadge`/`clearAppBadge`), the

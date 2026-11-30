@@ -7,9 +7,14 @@
  */
 
 import type { StandardSchemaV1 } from "@zap-studio/validation";
-
 import { standardValidateSync } from "@zap-studio/validation";
 
+import { mergeEnvironmentSchemas } from "./_merge.ts";
+import { withValidateSpan } from "./_otel.ts";
+import {
+  EnvironmentAccessError,
+  EnvironmentValidationError,
+} from "./errors.ts";
 import type {
   CreateEnvironmentOptions,
   EnvironmentSchema,
@@ -19,10 +24,6 @@ import type {
   InferEnvironmentVariableSchemaMapOutput,
   ResolvedEnvironmentVariableEntry,
 } from "./types.ts";
-
-import { mergeEnvironmentSchemas } from "./_merge.ts";
-import { withValidateSpan } from "./_otel.ts";
-import { EnvironmentAccessError, EnvironmentValidationError } from "./errors.ts";
 
 /**
  * Reads `runtimeEnvStrict` if it is given, or `runtimeEnv` otherwise.
@@ -34,14 +35,17 @@ const readDeclaredEnvironment = (
   options: Pick<
     CreateEnvironmentOptions,
     "emptyStringAsUndefined" | "runtimeEnv" | "runtimeEnvStrict"
-  >,
+  >
 ) => {
   const source = options.runtimeEnvStrict ?? options.runtimeEnv;
   const declared: Record<string, RawEnvironmentVariableValue> = {};
 
   for (const key of keys) {
     const value = source[key];
-    declared[key] = options.emptyStringAsUndefined === true && value === "" ? undefined : value;
+    declared[key] =
+      options.emptyStringAsUndefined === true && value === ""
+        ? undefined
+        : value;
   }
 
   return declared;
@@ -53,13 +57,15 @@ const readDeclaredEnvironment = (
  */
 const validateDeclaredEnvironment = (
   merged: ReadonlyMap<string, ResolvedEnvironmentVariableEntry>,
-  declared: Readonly<Record<string, RawEnvironmentVariableValue>>,
+  declared: Readonly<Record<string, RawEnvironmentVariableValue>>
 ) => {
   const parsed: Record<string, unknown> = {};
   const issues: Record<string, readonly StandardSchemaV1.Issue[]> = {};
 
   for (const [key, entry] of merged) {
-    const result = standardValidateSync(declared[key], entry.schema, { throwOnError: false });
+    const result = standardValidateSync(declared[key], entry.schema, {
+      throwOnError: false,
+    });
     if (result.issues) {
       issues[key] = result.issues;
     } else {
@@ -78,14 +84,14 @@ const validateDeclaredEnvironment = (
 const guardClientAccess = (
   parsed: Record<string, unknown>,
   merged: ReadonlyMap<string, ResolvedEnvironmentVariableEntry>,
-  onInvalidAccess: ((key: string) => never) | undefined,
+  onInvalidAccess: ((key: string) => never) | undefined
 ) => {
   const assertReadable = (prop: string): void => {
     if (merged.get(prop)?.bucket === "server") {
       if (onInvalidAccess) {
         onInvalidAccess(prop);
         throw new Error(
-          `onInvalidAccess did not throw for "${prop}"; it must throw or otherwise never return.`,
+          `onInvalidAccess did not throw for "${prop}"; it must throw or otherwise never return.`
         );
       }
       throw new EnvironmentAccessError(prop);
@@ -124,13 +130,16 @@ const createEnvironmentImpl = (options: CreateEnvironmentOptions): unknown => {
       ? readDeclaredEnvironment(keys, options)
       : withValidateSpan(() => {
           const declared = readDeclaredEnvironment(keys, options);
-          const { issues, parsed: validated } = validateDeclaredEnvironment(merged, declared);
+          const { issues, parsed: validated } = validateDeclaredEnvironment(
+            merged,
+            declared
+          );
 
           if (Object.keys(issues).length > 0) {
             if (options.onValidationError) {
               options.onValidationError(issues);
               throw new Error(
-                "onValidationError did not throw; it must throw or otherwise never return.",
+                "onValidationError did not throw; it must throw or otherwise never return."
               );
             }
             throw new EnvironmentValidationError(issues);
@@ -191,9 +200,16 @@ export const createEnvironment =
     TServer extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
     TClient extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
     const TClientPrefix extends string = string,
-    const TExtends extends readonly EnvironmentSchema[] = readonly EnvironmentSchema[],
+    const TExtends extends readonly EnvironmentSchema[] =
+      readonly EnvironmentSchema[],
   >(
-    options: CreateEnvironmentOptions<TShared, TServer, TClient, TClientPrefix, TExtends>,
+    options: CreateEnvironmentOptions<
+      TShared,
+      TServer,
+      TClient,
+      TClientPrefix,
+      TExtends
+    >
   ) => InferExtendsMergedOutput<TExtends> &
     InferEnvironmentVariableSchemaMapOutput<TShared> &
     InferEnvironmentVariableSchemaMapOutput<TServer> &

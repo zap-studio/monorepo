@@ -20,7 +20,10 @@ function parseAge(input: string): Result<number, string> {
 const message = pipe(
   parseAge("42"),
   Result.map((age) => age + 1),
-  Result.match({ ok: (age) => `Next year: ${age}`, err: (reason) => `Invalid: ${reason}` }),
+  Result.match({
+    ok: (age) => `Next year: ${age}`,
+    err: (reason) => `Invalid: ${reason}`,
+  })
 );
 ```
 

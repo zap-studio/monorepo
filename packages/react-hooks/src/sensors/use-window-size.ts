@@ -34,7 +34,10 @@ export const useWindowSize = (): WindowSize => {
   const cacheRef = useRef<WindowSize>(FALLBACK_SIZE);
 
   const getSnapshot = useCallback((): WindowSize => {
-    const next: WindowSize = { height: window.innerHeight, width: window.innerWidth };
+    const next: WindowSize = {
+      height: window.innerHeight,
+      width: window.innerWidth,
+    };
     if (!sizesEqual(cacheRef.current, next)) {
       cacheRef.current = next;
     }

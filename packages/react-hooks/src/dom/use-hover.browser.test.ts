@@ -2,9 +2,8 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UseHoverResult } from "./use-hover.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
+import type { UseHoverResult } from "./use-hover.ts";
 import { useHover } from "./use-hover.ts";
 
 const renderHoverDiv = async () => {
@@ -79,7 +78,9 @@ describe("useHover ref tracking", () => {
       latest = useHover<HTMLDivElement>();
       return show ? createElement("div", { ref: latest.ref }) : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     await rerender(createElement(TestComponent, { show: true }));
     const element = latest.ref.current;
@@ -96,7 +97,9 @@ describe("useHover ref tracking", () => {
       latest = useHover<HTMLDivElement>();
       return createElement("div", { key: which, ref: latest.ref });
     };
-    const { rerender } = await render(createElement(TestComponent, { which: "a" }));
+    const { rerender } = await render(
+      createElement(TestComponent, { which: "a" })
+    );
     const first = latest.ref.current;
 
     await rerender(createElement(TestComponent, { which: "b" }));

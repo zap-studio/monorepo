@@ -1,5 +1,4 @@
 import type { NetworkState } from "./_network.ts";
-
 import { useNetworkSnapshot } from "./_network.ts";
 
 export type { NetworkState } from "./_network.ts";

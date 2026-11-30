@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from "react";
 
 import type { EyeDropperOpenOptions } from "./_eye-dropper-api.ts";
-
 import { getEyeDropperConstructor } from "./_eye-dropper-api.ts";
 
 /** The shape returned by `useExperimentalEyeDropper`. */
@@ -28,24 +27,28 @@ const isAbortError = (error: unknown): boolean =>
  * const hex = supported ? await open() : undefined;
  * ```
  */
-export const useExperimentalEyeDropper = (): UseExperimentalEyeDropperResult => {
-  const supported = Boolean(getEyeDropperConstructor());
+export const useExperimentalEyeDropper =
+  (): UseExperimentalEyeDropperResult => {
+    const supported = Boolean(getEyeDropperConstructor());
 
-  const open = useCallback(async (options?: EyeDropperOpenOptions): Promise<string | undefined> => {
-    const EyeDropperCtor = getEyeDropperConstructor();
-    if (!EyeDropperCtor) {
-      return undefined;
-    }
-    try {
-      const result = await new EyeDropperCtor().open(options);
-      return result.sRGBHex;
-    } catch (error) {
-      if (isAbortError(error)) {
-        return undefined;
-      }
-      throw error;
-    }
-  }, []);
+    const open = useCallback(
+      async (options?: EyeDropperOpenOptions): Promise<string | undefined> => {
+        const EyeDropperCtor = getEyeDropperConstructor();
+        if (!EyeDropperCtor) {
+          return undefined;
+        }
+        try {
+          const result = await new EyeDropperCtor().open(options);
+          return result.sRGBHex;
+        } catch (error) {
+          if (isAbortError(error)) {
+            return undefined;
+          }
+          throw error;
+        }
+      },
+      []
+    );
 
-  return useMemo(() => ({ open, supported }), [open, supported]);
-};
+    return useMemo(() => ({ open, supported }), [open, supported]);
+  };

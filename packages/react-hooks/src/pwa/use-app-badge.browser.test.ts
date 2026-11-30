@@ -5,8 +5,11 @@ import { useAppBadge } from "./use-app-badge.ts";
 
 const setBadgeSupport = (
   api:
-    | { clearAppBadge: () => Promise<void>; setAppBadge: (count?: number) => Promise<void> }
-    | undefined,
+    | {
+        clearAppBadge: () => Promise<void>;
+        setAppBadge: (count?: number) => Promise<void>;
+      }
+    | undefined
 ) => {
   Object.defineProperty(navigator, "setAppBadge", {
     configurable: true,
@@ -75,7 +78,9 @@ describe("useAppBadge", () => {
   });
 
   it("calls navigator.clearAppBadge()", async () => {
-    const clearAppBadge = vi.fn<() => Promise<undefined>>(async () => undefined);
+    const clearAppBadge = vi.fn<() => Promise<undefined>>(
+      async () => undefined
+    );
     setBadgeSupport({
       clearAppBadge,
       setAppBadge: vi.fn<() => Promise<undefined>>(async () => undefined),

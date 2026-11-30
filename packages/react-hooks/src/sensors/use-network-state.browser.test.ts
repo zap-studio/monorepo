@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { NetworkInformation } from "./_network.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
+import type { NetworkInformation } from "./_network.ts";
 import { useNetworkState } from "./use-network-state.ts";
 
 const setNavigatorOnLine = (value: boolean) => {
@@ -13,7 +12,10 @@ const setNavigatorOnLine = (value: boolean) => {
 };
 
 const createConnectionMock = (
-  initial: Pick<NetworkInformation, "downlink" | "effectiveType" | "rtt" | "saveData">,
+  initial: Pick<
+    NetworkInformation,
+    "downlink" | "effectiveType" | "rtt" | "saveData"
+  >
 ) => {
   const connection: NetworkInformation = new EventTarget();
   let state = { ...initial };

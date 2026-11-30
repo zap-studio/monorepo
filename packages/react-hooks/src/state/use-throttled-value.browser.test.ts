@@ -19,9 +19,12 @@ describe("useThrottledValue", () => {
   });
 
   it("updates immediately on the first change (leading edge)", async () => {
-    const { result, rerender } = await renderHook(({ value }) => useThrottledValue(value, 500), {
-      initialProps: { value: "a" },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => useThrottledValue(value, 500),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
 
@@ -29,9 +32,12 @@ describe("useThrottledValue", () => {
   });
 
   it("does not update again within the cooldown window", async () => {
-    const { result, rerender } = await renderHook(({ value }) => useThrottledValue(value, 500), {
-      initialProps: { value: "a" },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => useThrottledValue(value, 500),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
     await rerender({ value: "c" });
@@ -40,9 +46,12 @@ describe("useThrottledValue", () => {
   });
 
   it("applies the latest value once the cooldown elapses", async () => {
-    const { result, rerender } = await renderHook(({ value }) => useThrottledValue(value, 500), {
-      initialProps: { value: "a" },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => useThrottledValue(value, 500),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
     await rerender({ value: "c" });
@@ -54,9 +63,12 @@ describe("useThrottledValue", () => {
   });
 
   it("updates immediately again once a fresh cooldown window starts", async () => {
-    const { result, rerender } = await renderHook(({ value }) => useThrottledValue(value, 500), {
-      initialProps: { value: "a" },
-    });
+    const { result, rerender } = await renderHook(
+      ({ value }) => useThrottledValue(value, 500),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
     await act(() => {
@@ -68,9 +80,12 @@ describe("useThrottledValue", () => {
   });
 
   it("clears the pending timer on unmount", async () => {
-    const { rerender, unmount } = await renderHook(({ value }) => useThrottledValue(value, 500), {
-      initialProps: { value: "a" },
-    });
+    const { rerender, unmount } = await renderHook(
+      ({ value }) => useThrottledValue(value, 500),
+      {
+        initialProps: { value: "a" },
+      }
+    );
 
     await rerender({ value: "b" });
     await rerender({ value: "c" });

@@ -39,7 +39,7 @@ describe("useBeforeUnload", () => {
       },
       {
         initialProps: { handler: firstHandler },
-      },
+      }
     );
 
     await rerender({ handler: secondHandler });
@@ -73,7 +73,7 @@ describe("useBeforeUnload", () => {
       },
       {
         initialProps: { enabled: false },
-      },
+      }
     );
 
     await rerender({ enabled: true });

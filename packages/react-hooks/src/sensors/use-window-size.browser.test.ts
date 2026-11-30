@@ -4,8 +4,14 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { useWindowSize } from "./use-window-size.ts";
 
 const setWindowSize = (width: number, height: number) => {
-  Object.defineProperty(window, "innerWidth", { configurable: true, value: width });
-  Object.defineProperty(window, "innerHeight", { configurable: true, value: height });
+  Object.defineProperty(window, "innerWidth", {
+    configurable: true,
+    value: width,
+  });
+  Object.defineProperty(window, "innerHeight", {
+    configurable: true,
+    value: height,
+  });
 };
 
 describe("useWindowSize", () => {

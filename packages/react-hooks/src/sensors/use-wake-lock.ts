@@ -8,7 +8,8 @@ export interface UseWakeLockResult {
   supported: boolean;
 }
 
-const isSupported = (): boolean => typeof navigator !== "undefined" && Boolean(navigator.wakeLock);
+const isSupported = (): boolean =>
+  typeof navigator !== "undefined" && Boolean(navigator.wakeLock);
 
 /**
  * Wraps the Screen Wake Lock API. It does not turn on automatically when

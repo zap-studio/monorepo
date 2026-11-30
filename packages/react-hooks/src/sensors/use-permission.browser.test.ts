@@ -13,7 +13,10 @@ const createPermissionStatusMock = (initialState: PermissionState) => {
   const status = asTestDouble<PermissionStatus>(new EventTarget());
   let state = initialState;
 
-  Object.defineProperty(status, "state", { configurable: true, get: () => state });
+  Object.defineProperty(status, "state", {
+    configurable: true,
+    get: () => state,
+  });
 
   return {
     setState: (next: PermissionState) => {
@@ -25,7 +28,9 @@ const createPermissionStatusMock = (initialState: PermissionState) => {
 };
 
 const setNavigatorPermissions = (
-  query: ((descriptor: PermissionDescriptor) => Promise<PermissionStatus>) | undefined,
+  query:
+    | ((descriptor: PermissionDescriptor) => Promise<PermissionStatus>)
+    | undefined
 ) => {
   Object.defineProperty(navigator, "permissions", {
     configurable: true,
@@ -70,14 +75,17 @@ describe("usePermission", () => {
   });
 
   it("queries again when the permission name changes", async () => {
-    const query = vi.fn<(_descriptor: PermissionDescriptor) => Promise<PermissionStatus>>(
-      (_descriptor: PermissionDescriptor) =>
-        Promise.resolve(createPermissionStatusMock("granted").status),
+    const query = vi.fn<
+      (_descriptor: PermissionDescriptor) => Promise<PermissionStatus>
+    >((_descriptor: PermissionDescriptor) =>
+      Promise.resolve(createPermissionStatusMock("granted").status)
     );
     setNavigatorPermissions(query);
 
     const initialProps: PermissionNameProps = { name: "geolocation" };
-    const { rerender } = await renderHook(({ name }) => usePermission(name), { initialProps });
+    const { rerender } = await renderHook(({ name }) => usePermission(name), {
+      initialProps,
+    });
 
     await vi.waitFor(() => {
       expect(query).toHaveBeenCalledTimes(1);

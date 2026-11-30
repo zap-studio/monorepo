@@ -19,7 +19,9 @@ const makeStream = (): StreamFixture => {
 };
 
 const setGetUserMedia = (
-  fn: ((constraints?: MediaStreamConstraints) => Promise<MediaStream>) | undefined,
+  fn:
+    | ((constraints?: MediaStreamConstraints) => Promise<MediaStream>)
+    | undefined
 ) => {
   Object.defineProperty(navigator, "mediaDevices", {
     configurable: true,
@@ -43,7 +45,9 @@ describe("useUserMedia", () => {
 
   it('start() resolves the stream and becomes "active"', async () => {
     const { stream } = makeStream();
-    const getUserMedia = vi.fn<() => Promise<MediaStream>>(() => Promise.resolve(stream));
+    const getUserMedia = vi.fn<() => Promise<MediaStream>>(() =>
+      Promise.resolve(stream)
+    );
     setGetUserMedia(getUserMedia);
 
     const { result } = await renderHook(() => useUserMedia({ video: true }));
@@ -120,7 +124,9 @@ describe("useUserMedia", () => {
     const { stop, stream } = makeStream();
     setGetUserMedia(() => Promise.resolve(stream));
 
-    const { result, unmount } = await renderHook(() => useUserMedia({ video: true }));
+    const { result, unmount } = await renderHook(() =>
+      useUserMedia({ video: true })
+    );
     await act(async () => {
       await result.current.start();
     });
@@ -132,15 +138,19 @@ describe("useUserMedia", () => {
 
   it("stops a stream that resolves after unmount instead of keeping it running", async () => {
     const { stop, stream } = makeStream();
-    let resolveGetUserMedia: (value: MediaStream) => void = (_value: MediaStream) => undefined;
+    let resolveGetUserMedia: (value: MediaStream) => void = (
+      _value: MediaStream
+    ) => undefined;
     setGetUserMedia(
       () =>
         new Promise((resolve) => {
           resolveGetUserMedia = resolve;
-        }),
+        })
     );
 
-    const { result, unmount } = await renderHook(() => useUserMedia({ video: true }));
+    const { result, unmount } = await renderHook(() =>
+      useUserMedia({ video: true })
+    );
     const started = act(async () => {
       await result.current.start();
     });
@@ -155,7 +165,9 @@ describe("useUserMedia", () => {
 
 describe("useUserMedia constraint stability", () => {
   it("keeps start stable across renders with an inline constraints object", async () => {
-    const { rerender, result } = await renderHook(() => useUserMedia({ audio: true, video: true }));
+    const { rerender, result } = await renderHook(() =>
+      useUserMedia({ audio: true, video: true })
+    );
     const first = result.current.start;
 
     await rerender();

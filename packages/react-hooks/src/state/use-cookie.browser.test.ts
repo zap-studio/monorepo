@@ -4,33 +4,46 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
 import { useCookie } from "./use-cookie.ts";
 
-const cookieItem = (name: string, value: string): CookieListItem => ({ name, value });
+const cookieItem = (name: string, value: string): CookieListItem => ({
+  name,
+  value,
+});
 
 const createCookieStoreMock = (initial: Record<string, string> = {}) => {
   const target = new EventTarget();
   const cookies = new Map<string, CookieListItem>(
-    Object.entries(initial).map(([name, value]) => [name, cookieItem(name, value)]),
+    Object.entries(initial).map(([name, value]) => [
+      name,
+      cookieItem(name, value),
+    ])
   );
 
-  const dispatchChange = (changed: CookieListItem[], deleted: CookieListItem[]) => {
-    store.dispatchEvent(Object.assign(new Event("change"), { changed, deleted }));
+  const dispatchChange = (
+    changed: CookieListItem[],
+    deleted: CookieListItem[]
+  ) => {
+    store.dispatchEvent(
+      Object.assign(new Event("change"), { changed, deleted })
+    );
   };
 
-  const deleteCookie = vi.fn<(name: string) => Promise<void>>((name: string): Promise<void> => {
-    const existing = cookies.get(name);
-    cookies.delete(name);
-    if (existing) {
-      dispatchChange([], [existing]);
+  const deleteCookie = vi.fn<(name: string) => Promise<void>>(
+    (name: string): Promise<void> => {
+      const existing = cookies.get(name);
+      cookies.delete(name);
+      if (existing) {
+        dispatchChange([], [existing]);
+      }
+      return Promise.resolve();
     }
-    return Promise.resolve();
-  });
+  );
   const setCookie = vi.fn<(options: CookieInit) => Promise<void>>(
     (options: CookieInit): Promise<void> => {
       const item = cookieItem(options.name, options.value);
       cookies.set(options.name, item);
       dispatchChange([item], []);
       return Promise.resolve();
-    },
+    }
   );
 
   const store: CookieStore = asTestDouble<CookieStore>(
@@ -38,10 +51,10 @@ const createCookieStoreMock = (initial: Record<string, string> = {}) => {
       delete: deleteCookie,
       get: vi.fn<(name: string) => Promise<CookieListItem | null>>(
         (name: string): Promise<CookieListItem | null> =>
-          Promise.resolve(cookies.get(name) ?? null),
+          Promise.resolve(cookies.get(name) ?? null)
       ),
       set: setCookie,
-    }),
+    })
   );
 
   return { deleteCookie, dispatchChange, setCookie, store };
@@ -99,7 +112,11 @@ describe("useCookie", () => {
       await result.current.set("dark", { path: "/" });
     });
 
-    expect(setCookie).toHaveBeenCalledWith({ name: "theme", path: "/", value: "dark" });
+    expect(setCookie).toHaveBeenCalledWith({
+      name: "theme",
+      path: "/",
+      value: "dark",
+    });
     expect(result.current.value).toBe("dark");
   });
 
@@ -158,10 +175,10 @@ describe("useCookie", () => {
           () =>
             new Promise<CookieListItem | null>((resolve) => {
               resolveGet = resolve;
-            }),
+            })
         ),
         set: vi.fn<(...args: any[]) => any>(),
-      }),
+      })
     );
     setCookieStore(store);
 

@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -10,7 +9,9 @@ export interface UseFileDropResult<T extends HTMLElement> {
   ref: RefObject<T | null>;
 }
 
-const filesFrom = (event: DragEvent): File[] => [...(event.dataTransfer?.files ?? [])];
+const filesFrom = (event: DragEvent): File[] => [
+  ...(event.dataTransfer?.files ?? []),
+];
 
 /**
  * Tracks drag-and-drop file uploads for one element, using the browser's
@@ -33,7 +34,7 @@ const filesFrom = (event: DragEvent): File[] => [...(event.dataTransfer?.files ?
  * ```
  */
 export const useFileDrop = <T extends HTMLElement = HTMLElement>(
-  onDrop: (files: File[]) => void,
+  onDrop: (files: File[]) => void
 ): UseFileDropResult<T> => {
   const ref = useRef<T | null>(null);
   const onDropRef = useRef(onDrop);

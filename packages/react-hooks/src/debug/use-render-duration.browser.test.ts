@@ -50,6 +50,8 @@ describe("useRenderDuration", () => {
     });
 
     expect(result.current.samples).toHaveLength(2);
-    expect(result.current.samples.map((sample) => sample.actualDuration)).toEqual([2, 3]);
+    expect(
+      result.current.samples.map((sample) => sample.actualDuration)
+    ).toEqual([2, 3]);
   });
 });

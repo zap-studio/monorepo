@@ -4,10 +4,11 @@
  * @module @zap-studio/retry/base-policy
  */
 
+import { trace } from "@opentelemetry/api";
 import type { Logger } from "@zap-studio/logger";
 
-import { trace } from "@opentelemetry/api";
-
+import { recordRetryAttempt } from "./_otel.ts";
+import { AbortError, RetryError } from "./errors.ts";
 import type {
   ResolvedRetryPolicy,
   RetryDecision,
@@ -16,9 +17,6 @@ import type {
   RetryRunOptions,
   RetryRunResult,
 } from "./types.ts";
-
-import { recordRetryAttempt } from "./_otel.ts";
-import { AbortError, RetryError } from "./errors.ts";
 
 /**
  * Awaits a timer-based delay, unless `delayMs` is non-positive.
@@ -98,7 +96,7 @@ const throwIfAborted = (signal?: AbortSignal, logger?: Logger): void => {
 const sleepWithAbortSignal = async (
   sleep: (delayMs: number) => Promise<void>,
   delayMs: number,
-  signal: AbortSignal,
+  signal: AbortSignal
 ): Promise<void> => {
   if (signal.aborted) {
     throw toAbortError(signal.reason);
@@ -132,7 +130,7 @@ const logRetryDecision = (
   logger: Logger | undefined,
   attempt: number,
   decision: RetryDecision,
-  error: unknown,
+  error: unknown
 ): void => {
   if (decision.shouldRetry) {
     logger?.debug("retry scheduled", {
@@ -184,7 +182,7 @@ const runThrowMode = async <T, TError extends Error, TData>(
   execute: (attempt: number) => Promise<T>,
   sleep: (delayMs: number) => Promise<void>,
   signal?: AbortSignal,
-  logger?: Logger,
+  logger?: Logger
 ): Promise<T> => {
   let attempt = 1;
 
@@ -200,7 +198,13 @@ const runThrowMode = async <T, TError extends Error, TData>(
         throw error;
       }
 
-      await handleThrowModeRetry(policy, { attempt, error, logger, signal, sleep });
+      await handleThrowModeRetry(policy, {
+        attempt,
+        error,
+        logger,
+        signal,
+        sleep,
+      });
       attempt += 1;
     }
   }
@@ -233,7 +237,7 @@ const handleThrowModeRetry = async <TError extends Error, TData>(
     sleep: (delayMs: number) => Promise<void>;
     signal: AbortSignal | undefined;
     logger: Logger | undefined;
-  },
+  }
 ): Promise<void> => {
   const { attempt, error, sleep, signal, logger } = params;
   const decision = policy.next({
@@ -268,7 +272,7 @@ const handleThrowModeRetry = async <TError extends Error, TData>(
 const buildAbortResult = (
   signal: AbortSignal | undefined,
   attempts: number,
-  logger?: Logger,
+  logger?: Logger
 ): RetryRunResult<never> | undefined => {
   if (signal?.aborted !== true) {
     return undefined;
@@ -293,7 +297,7 @@ const buildAbortResult = (
  */
 const runAttempt = async <T>(
   execute: (attempt: number) => Promise<T>,
-  attempt: number,
+  attempt: number
 ): Promise<{ ok: true; value: T } | { ok: false; error: unknown }> => {
   try {
     return {
@@ -326,7 +330,7 @@ const waitForDelay = async (
   delayMs: number,
   signal: AbortSignal | undefined,
   attempts: number,
-  logger?: Logger,
+  logger?: Logger
 ): Promise<RetryRunResult<never> | undefined> => {
   if (signal === undefined) {
     await sleep(delayMs);
@@ -370,7 +374,7 @@ const handleFailure = async <TError extends Error, TData>(
     sleep: (delayMs: number) => Promise<void>;
     signal: AbortSignal | undefined;
     logger: Logger | undefined;
-  },
+  }
 ): Promise<RetryRunResult<never> | undefined> => {
   const { attempt, error, sleep, signal, logger } = params;
   const abortResult = buildAbortResult(signal, attempt, logger);
@@ -398,7 +402,13 @@ const handleFailure = async <TError extends Error, TData>(
   }
 
   if (decision.delayMs > 0) {
-    const delayAbortResult = await waitForDelay(sleep, decision.delayMs, signal, attempt, logger);
+    const delayAbortResult = await waitForDelay(
+      sleep,
+      decision.delayMs,
+      signal,
+      attempt,
+      logger
+    );
     if (delayAbortResult !== undefined) {
       return delayAbortResult;
     }
@@ -429,12 +439,16 @@ const runResultMode = async <T, TError extends Error, TData>(
   execute: (attempt: number) => Promise<T>,
   sleep: (delayMs: number) => Promise<void>,
   signal?: AbortSignal,
-  logger?: Logger,
+  logger?: Logger
 ): Promise<RetryRunResult<T>> => {
   let attempt = 1;
 
   while (true) {
-    const abortResult = buildAbortResult(signal, Math.max(0, attempt - 1), logger);
+    const abortResult = buildAbortResult(
+      signal,
+      Math.max(0, attempt - 1),
+      logger
+    );
     if (abortResult !== undefined) {
       return abortResult;
     }
@@ -480,7 +494,7 @@ const runResultMode = async <T, TError extends Error, TData>(
  * context in a generic `RetryError`.
  */
 const defaultOnExhausted = <TError extends Error, TData>(
-  input: RetryExhaustedInput<TError, TData>,
+  input: RetryExhaustedInput<TError, TData>
 ): RetryError =>
   new RetryError("Retry policy exhausted all attempts.", {
     attempts: input.attempts,
@@ -492,8 +506,9 @@ const defaultOnExhausted = <TError extends Error, TData>(
  * Default `isKnownError` used when a policy omits it: accepts any `Error`
  * instance and rejects everything else.
  */
-const defaultIsKnownError = <TError extends Error>(error: unknown): error is TError =>
-  error instanceof Error;
+const defaultIsKnownError = <TError extends Error>(
+  error: unknown
+): error is TError => error instanceof Error;
 
 /**
  * Runs retry orchestration in non-throw mode.
@@ -507,10 +522,14 @@ const defaultIsKnownError = <TError extends Error>(error: unknown): error is TEr
  *   `RetryError` and returned as the terminal failure instead of thrown.
  * @throws {Error} Any error thrown by `next`, `onExhausted`, or a custom `sleep`.
  */
-export function runRetryPolicy<T, TError extends Error = Error, TData = unknown>(
+export function runRetryPolicy<
+  T,
+  TError extends Error = Error,
+  TData = unknown,
+>(
   policy: RetryPolicy<TError, TData>,
   execute: (attempt: number) => Promise<T>,
-  options: RetryRunOptions & { throwOnExhausted: false },
+  options: RetryRunOptions & { throwOnExhausted: false }
 ): Promise<RetryRunResult<T>>;
 
 /**
@@ -543,10 +562,14 @@ export function runRetryPolicy<T, TError extends Error = Error, TData = unknown>
  * const data = await runRetryPolicy(linearBackoff, async () => fetchFlakyResource());
  * ```
  */
-export function runRetryPolicy<T, TError extends Error = Error, TData = unknown>(
+export function runRetryPolicy<
+  T,
+  TError extends Error = Error,
+  TData = unknown,
+>(
   policy: RetryPolicy<TError, TData>,
   execute: (attempt: number) => Promise<T>,
-  options?: RetryRunOptions & { throwOnExhausted?: true },
+  options?: RetryRunOptions & { throwOnExhausted?: true }
 ): Promise<T>;
 
 /**
@@ -571,19 +594,27 @@ export function runRetryPolicy<T, TError extends Error = Error, TData = unknown>
  * const result = await runRetryPolicy(policy, doWork, { throwOnExhausted: false });
  * if (!result.ok) console.error(result.error);
  */
-export async function runRetryPolicy<T, TError extends Error = Error, TData = unknown>(
+export async function runRetryPolicy<
+  T,
+  TError extends Error = Error,
+  TData = unknown,
+>(
   policy: RetryPolicy<TError, TData>,
   execute: (attempt: number) => Promise<T>,
-  options: RetryRunOptions = {},
+  options: RetryRunOptions = {}
 ): Promise<T | RetryRunResult<T>> {
   const sleep = options.sleep ?? defaultSleep;
   const { signal, logger } = options;
   const resolvedPolicy: ResolvedRetryPolicy<TError, TData> = {
     isKnownError: (error): error is TError =>
-      policy.isKnownError ? policy.isKnownError(error) : defaultIsKnownError(error),
+      policy.isKnownError
+        ? policy.isKnownError(error)
+        : defaultIsKnownError(error),
     next: (input) => policy.next(input),
     onExhausted: (input) =>
-      policy.onExhausted ? policy.onExhausted(input) : defaultOnExhausted(input),
+      policy.onExhausted
+        ? policy.onExhausted(input)
+        : defaultOnExhausted(input),
   };
 
   if (options.throwOnExhausted === false) {

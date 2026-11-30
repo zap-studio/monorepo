@@ -5,7 +5,6 @@ import type {
   IdleScreenState,
   IdleUserState,
 } from "./_idle-detection-api.ts";
-
 import { getIdleDetectorConstructor } from "./_idle-detection-api.ts";
 
 export type {
@@ -28,7 +27,9 @@ interface IdleSession {
 export interface UseExperimentalIdleDetectorResult {
   requestPermission: () => Promise<boolean>;
   screenState: IdleScreenState | undefined;
-  start: (options?: Omit<IdleDetectorStartOptions, "signal">) => Promise<boolean>;
+  start: (
+    options?: Omit<IdleDetectorStartOptions, "signal">
+  ) => Promise<boolean>;
   stop: () => void;
   supported: boolean;
   userState: IdleUserState | undefined;
@@ -54,70 +55,84 @@ export interface UseExperimentalIdleDetectorResult {
  * </button>
  * ```
  */
-export const useExperimentalIdleDetector = (): UseExperimentalIdleDetectorResult => {
-  const supported = Boolean(getIdleDetectorConstructor());
-  const [userState, setUserState] = useState<IdleUserState | undefined>(undefined);
-  const [screenState, setScreenState] = useState<IdleScreenState | undefined>(undefined);
-  const [session, setSession] = useState<IdleSession | null>(null);
+export const useExperimentalIdleDetector =
+  (): UseExperimentalIdleDetectorResult => {
+    const supported = Boolean(getIdleDetectorConstructor());
+    const [userState, setUserState] = useState<IdleUserState | undefined>(
+      undefined
+    );
+    const [screenState, setScreenState] = useState<IdleScreenState | undefined>(
+      undefined
+    );
+    const [session, setSession] = useState<IdleSession | null>(null);
 
-  const stop = useCallback(() => {
-    setSession(null);
-    setUserState(undefined);
-    setScreenState(undefined);
-  }, []);
+    const stop = useCallback(() => {
+      setSession(null);
+      setUserState(undefined);
+      setScreenState(undefined);
+    }, []);
 
-  const requestPermission = useCallback(async (): Promise<boolean> => {
-    const IdleDetectorCtor = getIdleDetectorConstructor();
-    if (!IdleDetectorCtor) {
-      return false;
-    }
-    return (await IdleDetectorCtor.requestPermission()) === "granted";
-  }, []);
-
-  const start = useCallback(
-    async (options?: Omit<IdleDetectorStartOptions, "signal">): Promise<boolean> => {
+    const requestPermission = useCallback(async (): Promise<boolean> => {
       const IdleDetectorCtor = getIdleDetectorConstructor();
       if (!IdleDetectorCtor) {
         return false;
       }
-      if ((await IdleDetectorCtor.requestPermission()) !== "granted") {
-        return false;
+      return (await IdleDetectorCtor.requestPermission()) === "granted";
+    }, []);
+
+    const start = useCallback(
+      async (
+        options?: Omit<IdleDetectorStartOptions, "signal">
+      ): Promise<boolean> => {
+        const IdleDetectorCtor = getIdleDetectorConstructor();
+        if (!IdleDetectorCtor) {
+          return false;
+        }
+        if ((await IdleDetectorCtor.requestPermission()) !== "granted") {
+          return false;
+        }
+
+        const abortController = new AbortController();
+        const detector = new IdleDetectorCtor();
+
+        try {
+          await detector.start({ ...options, signal: abortController.signal });
+          setSession({ abortController, detector });
+          setUserState(detector.userState);
+          setScreenState(detector.screenState);
+          return true;
+        } catch {
+          return false;
+        }
+      },
+      []
+    );
+
+    useEffect(() => {
+      if (!session) {
+        return undefined;
       }
-
-      const abortController = new AbortController();
-      const detector = new IdleDetectorCtor();
-
-      try {
-        await detector.start({ ...options, signal: abortController.signal });
-        setSession({ abortController, detector });
+      const { abortController, detector } = session;
+      const handleChange = () => {
         setUserState(detector.userState);
         setScreenState(detector.screenState);
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    [],
-  );
+      };
+      detector.addEventListener("change", handleChange);
+      return () => {
+        abortController.abort();
+        detector.removeEventListener("change", handleChange);
+      };
+    }, [session]);
 
-  useEffect(() => {
-    if (!session) {
-      return undefined;
-    }
-    const { abortController, detector } = session;
-    const handleChange = () => {
-      setUserState(detector.userState);
-      setScreenState(detector.screenState);
-    };
-    detector.addEventListener("change", handleChange);
-    return () => {
-      abortController.abort();
-      detector.removeEventListener("change", handleChange);
-    };
-  }, [session]);
-
-  return useMemo(
-    () => ({ requestPermission, screenState, start, stop, supported, userState }),
-    [requestPermission, screenState, start, stop, supported, userState],
-  );
-};
+    return useMemo(
+      () => ({
+        requestPermission,
+        screenState,
+        start,
+        stop,
+        supported,
+        userState,
+      }),
+      [requestPermission, screenState, start, stop, supported, userState]
+    );
+  };

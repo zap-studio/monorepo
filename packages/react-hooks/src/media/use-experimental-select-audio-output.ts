@@ -5,7 +5,9 @@ export interface SelectAudioOutputOptions {
   deviceId?: string;
 }
 
-type SelectAudioOutput = (options?: SelectAudioOutputOptions) => Promise<MediaDeviceInfo>;
+type SelectAudioOutput = (
+  options?: SelectAudioOutputOptions
+) => Promise<MediaDeviceInfo>;
 
 interface MediaDevicesWithSelectAudioOutput {
   selectAudioOutput?: SelectAudioOutput;
@@ -22,13 +24,16 @@ const getSelectAudioOutput = (): SelectAudioOutput | undefined => {
     return undefined;
   }
   // SAFETY: selectAudioOutput is not declared on MediaDevices. We read it as optional, so a browser without support (Safari, Firefox) gives undefined instead of throwing.
-  return (navigator.mediaDevices as MediaDevicesWithSelectAudioOutput | undefined)
-    ?.selectAudioOutput;
+  return (
+    navigator.mediaDevices as MediaDevicesWithSelectAudioOutput | undefined
+  )?.selectAudioOutput;
 };
 
 /** The shape returned by `useExperimentalSelectAudioOutput`. */
 export interface UseExperimentalSelectAudioOutputResult {
-  selectAudioOutput: (options?: SelectAudioOutputOptions) => Promise<MediaDeviceInfo | undefined>;
+  selectAudioOutput: (
+    options?: SelectAudioOutputOptions
+  ) => Promise<MediaDeviceInfo | undefined>;
   supported: boolean;
 }
 
@@ -50,26 +55,29 @@ export interface UseExperimentalSelectAudioOutputResult {
  * </button>
  * ```
  */
-export const useExperimentalSelectAudioOutput = (): UseExperimentalSelectAudioOutputResult => {
-  const supported = Boolean(getSelectAudioOutput());
+export const useExperimentalSelectAudioOutput =
+  (): UseExperimentalSelectAudioOutputResult => {
+    const supported = Boolean(getSelectAudioOutput());
 
-  const selectAudioOutput = useCallback(
-    async (options?: SelectAudioOutputOptions): Promise<MediaDeviceInfo | undefined> => {
-      const select = getSelectAudioOutput();
-      if (!select) {
-        return undefined;
-      }
-      try {
-        return await select(options);
-      } catch (error) {
-        if (error instanceof Error && error.name === "NotAllowedError") {
+    const selectAudioOutput = useCallback(
+      async (
+        options?: SelectAudioOutputOptions
+      ): Promise<MediaDeviceInfo | undefined> => {
+        const select = getSelectAudioOutput();
+        if (!select) {
           return undefined;
         }
-        throw error;
-      }
-    },
-    [],
-  );
+        try {
+          return await select(options);
+        } catch (error) {
+          if (error instanceof Error && error.name === "NotAllowedError") {
+            return undefined;
+          }
+          throw error;
+        }
+      },
+      []
+    );
 
-  return { selectAudioOutput, supported };
-};
+    return { selectAudioOutput, supported };
+  };

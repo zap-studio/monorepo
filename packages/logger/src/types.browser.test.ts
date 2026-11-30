@@ -15,8 +15,10 @@ describe("types", () => {
         calls.push({ context: context ?? null, level: "trace", message }),
       debug: (message, context) =>
         calls.push({ context: context ?? null, level: "debug", message }),
-      info: (message, context) => calls.push({ context: context ?? null, level: "info", message }),
-      warn: (message, context) => calls.push({ context: context ?? null, level: "warn", message }),
+      info: (message, context) =>
+        calls.push({ context: context ?? null, level: "info", message }),
+      warn: (message, context) =>
+        calls.push({ context: context ?? null, level: "warn", message }),
       error: (message, context) =>
         calls.push({ context: context ?? null, level: "error", message }),
       fatal: (message, context) =>
@@ -41,7 +43,16 @@ describe("types", () => {
   });
 
   it("accepts every LogLevel value, including all/none boundaries", () => {
-    const levels: LogLevel[] = ["all", "trace", "debug", "info", "warn", "error", "fatal", "none"];
+    const levels: LogLevel[] = [
+      "all",
+      "trace",
+      "debug",
+      "info",
+      "warn",
+      "error",
+      "fatal",
+      "none",
+    ];
 
     expect(levels).toHaveLength(8);
   });

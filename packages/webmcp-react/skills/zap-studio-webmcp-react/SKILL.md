@@ -19,7 +19,7 @@ function LikeButton({ postId }: { postId: string }) {
       description: "Like a post by ID",
       execute: async () => ({ liked: await likePost(postId) }),
     },
-    [postId],
+    [postId]
   );
   return <button onClick={() => likePost(postId)}>Like</button>;
 }

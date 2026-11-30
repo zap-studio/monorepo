@@ -43,7 +43,9 @@ describe("useFullscreen", () => {
 
   it("enter() requests fullscreen on the ref'd element", async () => {
     setFullscreenSupport(true);
-    const requestFullscreen = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const requestFullscreen = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     const element = asTestDouble<HTMLDivElement>({ requestFullscreen });
 
     const { result } = await renderHook(() => useFullscreen<HTMLDivElement>());
@@ -165,7 +167,9 @@ describe("useFullscreen", () => {
 
   it("toggle() enters when not fullscreen", async () => {
     setFullscreenSupport(true);
-    const requestFullscreen = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const requestFullscreen = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     const element = asTestDouble<HTMLDivElement>({ requestFullscreen });
 
     const { result } = await renderHook(() => useFullscreen<HTMLDivElement>());
@@ -204,7 +208,9 @@ describe("useFullscreen", () => {
       requestFullscreen: vi.fn<() => Promise<void>>(),
     });
 
-    const { result, unmount } = await renderHook(() => useFullscreen<HTMLDivElement>());
+    const { result, unmount } = await renderHook(() =>
+      useFullscreen<HTMLDivElement>()
+    );
     result.current.ref.current = element;
     await unmount();
 

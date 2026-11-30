@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -54,7 +53,10 @@ export const useResizeObserver = <
       if (!entry) {
         return;
       }
-      setSize({ height: entry.contentRect.height, width: entry.contentRect.width });
+      setSize({
+        height: entry.contentRect.height,
+        width: entry.contentRect.width,
+      });
     });
 
     observer.observe(element);
