@@ -4,8 +4,10 @@ import react from "ultracite/oxlint/react";
 import vitest from "ultracite/oxlint/vitest";
 
 export default defineConfig({
+  env: core.env,
   extends: [core, react, vitest],
   ignorePatterns: [
+    ...(core.ignorePatterns ?? []),
     "**/*.astro",
     // Not migrated to the ultracite rules yet. Each follow-up PR removes its packages from this list.
     "packages/cache/**",
