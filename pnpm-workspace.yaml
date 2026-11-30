@@ -44,7 +44,17 @@ catalog:
 permissions:
   "@varlock/bumpy":
     skills: true
+  "@zap-studio/logger":
+    skills: true
+  "@zap-studio/store":
+    skills: true
+  "@zap-studio/validation":
+    skills: true
+  "@zap-studio/webmcp":
+    skills: true
   arktype:
     skills: true
   tsdown:
+    skills: true
+  ultracite:
     skills: true
