@@ -560,6 +560,37 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
     expect(failure.error).toBeInstanceOf(AbortError);
   });
 
+  it("does not leave the abort rejection unhandled when sleep aborts and then throws synchronously", async () => {
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockRejectedValue(new Error("fail"));
+    const controller = new AbortController();
+    const sleepError = new Error("sleep-failed-after-abort");
+    const sleep = vi.fn<() => Promise<void>>(() => {
+      controller.abort("aborted-inside-sleep");
+      throw sleepError;
+    });
+    const unhandled = vi.fn<(event: PromiseRejectionEvent) => void>();
+    globalThis.addEventListener("unhandledrejection", unhandled);
+
+    try {
+      await expect(
+        runRetryPolicy(policy, execute, { signal: controller.signal, sleep })
+      ).rejects.toBe(sleepError);
+      // Unhandled rejections are reported after a macrotask.
+      const tick = Promise.withResolvers<undefined>();
+      setTimeout(tick.resolve, 0);
+      await tick.promise;
+    } finally {
+      globalThis.removeEventListener("unhandledrejection", unhandled);
+    }
+
+    expect(unhandled).not.toHaveBeenCalled();
+  });
+
   it("returns abort result when the signal aborts during the delay race itself", async () => {
     const policy = createSequencePolicy([
       { delayMs: 10, reason: "retry", shouldRetry: true },

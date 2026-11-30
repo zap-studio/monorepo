@@ -108,8 +108,15 @@ const sleepWithAbortSignal = async (
   };
   signal.addEventListener("abort", onAbort, { once: true });
 
+  // The async wrapper turns a synchronous throw from `sleep` into a rejection,
+  // so `race` always subscribes to `aborted.promise`, even when `sleep` aborted
+  // the signal before throwing. Otherwise that rejection would go unhandled.
+  const slept = (async (): Promise<void> => {
+    await sleep(delayMs);
+  })();
+
   try {
-    await Promise.race([sleep(delayMs), aborted.promise]);
+    await Promise.race([slept, aborted.promise]);
   } finally {
     signal.removeEventListener("abort", onAbort);
   }
