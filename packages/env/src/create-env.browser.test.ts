@@ -99,7 +99,9 @@ describe("createEnvironment: validation failures", () => {
   });
 
   it("calls onValidationError instead of throwing EnvironmentValidationError", () => {
-    const onValidationError = vi.fn<(issues: unknown) => never>(() => {
+    const onValidationError = vi.fn<
+      (issues: Readonly<Record<string, readonly unknown[]>>) => never
+    >(() => {
       throw new Error("custom handler");
     });
 
@@ -111,9 +113,10 @@ describe("createEnvironment: validation failures", () => {
       })
     ).toThrow("custom handler");
     expect(onValidationError).toHaveBeenCalledOnce();
-    expect(
-      Object.keys(onValidationError.mock.lastCall?.[0] ?? {})
-    ).toStrictEqual(["PORT"]);
+    const issues = onValidationError.mock.lastCall?.[0] ?? {};
+    expect(Object.keys(issues)).toStrictEqual(["PORT"]);
+    expect(issues.PORT).toBeInstanceOf(Array);
+    expect(issues.PORT).not.toHaveLength(0);
   });
 });
 
