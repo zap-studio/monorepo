@@ -1,6 +1,6 @@
 # Runtimes
 
-Every package targets the same baseline. Four packages need more than it, because of the browser API they build on.
+Every package targets the same baseline. Some packages need more than it, because of the browser API they build on.
 
 ## The Baseline
 
@@ -22,7 +22,7 @@ Deno 1.42 is the first release that installs packages from JSR, which is how Den
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `fetch`    | A global `fetch`. Native from Node.js 18.                                                                                                                                                                                          |
 | `webhooks` | The verification helper needs `globalThis.crypto.subtle`: global from Node.js 19, or Node.js 18 with `--experimental-global-webcrypto`. Browsers need a secure context (HTTPS). The router itself only needs `Request`/`Response`. |
-| `retry`    | Cancellation reads `AbortSignal.reason`, which sets the browser minimums in the table above.                                                                                                                                       |
+| `retry`    | Delays and cancellation use `Promise.withResolvers`: Node.js 22, Chrome/Edge 119, Firefox 121, Safari 17.4.
 | `webmcp`   | A browser with the native WebMCP API — today Chrome/Edge behind a flag. Everywhere else it is a safe no-op, so server rendering never breaks.                                                                                      |
 
 `react-hooks` runs wherever React runs. Individual hooks wrap browser APIs of varying maturity, and each one fails closed — a hook reports `supported: false` instead of throwing when its API is missing. The `useExperimental*` prefix marks those.

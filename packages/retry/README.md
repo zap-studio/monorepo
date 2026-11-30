@@ -39,15 +39,15 @@ const data = await runRetryPolicy(
 
 ## Runtime Support
 
-| Runtime            | Minimum version                         |
-| ------------------ | --------------------------------------- |
-| Node.js            | 18.0.0                                  |
-| Bun                | 1.0.0                                   |
-| Deno               | 1.42                                    |
-| Cloudflare Workers | Any current release                     |
-| Browsers           | Chrome/Edge 98, Firefox 97, Safari 15.4 |
+| Runtime            | Minimum version                           |
+| ------------------ | ----------------------------------------- |
+| Node.js            | 22.0.0                                    |
+| Bun                | 1.0.0                                     |
+| Deno               | 1.42                                      |
+| Cloudflare Workers | Any current release                       |
+| Browsers           | Chrome/Edge 119, Firefox 121, Safari 17.4 |
 
-Cancellation relies on `AbortSignal.reason`, which sets the browser minimums above. Deno 1.42 is the first release that can install packages from JSR (`deno add jsr:@zap-studio/retry`).
+Delays and cancellation use `Promise.withResolvers`, which sets the Node.js and browser minimums above. Deno 1.42 is the first release that can install packages from JSR (`deno add jsr:@zap-studio/retry`).
 
 ## License
 

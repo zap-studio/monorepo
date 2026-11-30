@@ -4,7 +4,7 @@ import { runRetryPolicy } from "./base-policy.ts";
 import { AbortError } from "./errors.ts";
 import { fixedDelay } from "./fixed-delay.ts";
 
-describe("fixedDelay", () => {
+describe(fixedDelay, () => {
   it("retries with constant delay before max attempts", () => {
     const policy = fixedDelay({
       delayMs: 300,
@@ -69,9 +69,10 @@ describe("@zap-studio/retry browser runtime", () => {
       }
     );
 
+    const anyAbortError: unknown = expect.any(AbortError);
     expect(result).toMatchObject({
       attempts: 1,
-      error: expect.any(AbortError),
+      error: anyAbortError,
       ok: false,
     });
   });

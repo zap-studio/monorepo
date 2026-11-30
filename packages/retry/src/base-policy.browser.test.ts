@@ -1,5 +1,5 @@
 import type { Logger } from "@zap-studio/logger";
-import { describe, expect, it, vi } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import {
   createCustomTerminalPolicy,
@@ -10,9 +10,37 @@ import { defaultSleep, runRetryPolicy } from "./base-policy.ts";
 import { AbortError, RetryError } from "./errors.ts";
 import type { RetryPolicy } from "./types.ts";
 
-// SAFETY: one place to cast test doubles and fake fixtures to a type they do not
-// fully match. This keeps `as unknown as X` chains out of the test body.
-const asTestDouble = <T>(value: unknown): T => value as T;
+interface FakeAbortSignalOptions {
+  /** Read on every `signal.aborted` access. */
+  readonly aborted: () => boolean;
+  /** Called instead of registering a listener. */
+  readonly onAddEventListener?: (listener: () => void) => void;
+  readonly reason?: unknown;
+}
+
+/** A real `AbortSignal` whose `aborted`, `reason` and listeners are scripted. */
+const fakeAbortSignal = ({
+  aborted,
+  onAddEventListener,
+  reason,
+}: FakeAbortSignalOptions): AbortSignal =>
+  Object.defineProperties(new AbortController().signal, {
+    aborted: { get: aborted },
+    addEventListener: {
+      value: (_type: string, listener: () => void): void => {
+        onAddEventListener?.(listener);
+      },
+    },
+    reason: { value: reason },
+    removeEventListener: {
+      value: (): void => {
+        // Nothing was registered, so there is nothing to remove.
+      },
+    },
+  });
+
+// Typed `unknown` so the matcher's `any` does not spread into the expectations.
+const anyError: unknown = expect.any(Error);
 
 const MAX_ATTEMPTS_REASON = "max-attempts-reached";
 const ABORTED_BEFORE_START_MESSAGE = "aborted-before-start";
@@ -50,7 +78,7 @@ const createRecordingLogger = (): Logger & {
   };
 };
 
-describe("defaultSleep", () => {
+describe(defaultSleep, () => {
   it("resolves immediately when delay is non-positive", async () => {
     await expect(defaultSleep(0)).resolves.toBeUndefined();
   });
@@ -192,20 +220,12 @@ describe("throw mode (runRetryPolicy default)", () => {
       .mockRejectedValue(new Error("fail"));
 
     let readCount = 0;
-    const fakeSignal = asTestDouble<AbortSignal>({
-      get aborted() {
+    const fakeSignal = fakeAbortSignal({
+      aborted: () => {
         readCount += 1;
         return readCount >= 3;
       },
-      addEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
       reason: "abort-immediate-sleep-check",
-      removeEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
     });
 
     await expect(
@@ -241,7 +261,7 @@ describe("throw mode (runRetryPolicy default)", () => {
       .mockRejectedValue("not-an-error");
 
     await expect(runRetryPolicy(policy, execute)).rejects.toBe("not-an-error");
-    expect(execute).toHaveBeenCalledTimes(1);
+    expect(execute).toHaveBeenCalledOnce();
     expect(policy.seen).toStrictEqual([]);
   });
 });
@@ -378,17 +398,9 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
       .mockResolvedValue("ok");
     const abortError = new AbortError("already-aborted");
 
-    const fakeSignal = asTestDouble<AbortSignal>({
-      aborted: true,
-      addEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
+    const fakeSignal = fakeAbortSignal({
+      aborted: () => true,
       reason: abortError,
-      removeEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -408,9 +420,10 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
 
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
-      .mockImplementation(() => {
+      .mockImplementation(async () => {
         controller.abort("aborted-during-execute");
-        return Promise.reject(new Error("failed"));
+        await Promise.resolve();
+        throw new Error("failed");
       });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -455,17 +468,7 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
       .fn<(attempt: number) => Promise<string>>()
       .mockResolvedValue("ok");
 
-    const fakeSignal = asTestDouble<AbortSignal>({
-      aborted: true,
-      addEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
-      removeEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
-    });
+    const fakeSignal = fakeAbortSignal({ aborted: () => true });
 
     const result = await runRetryPolicy(policy, execute, {
       signal: fakeSignal,
@@ -537,20 +540,12 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
       .mockResolvedValue();
 
     let readCount = 0;
-    const fakeSignal = asTestDouble<AbortSignal>({
-      get aborted() {
+    const fakeSignal = fakeAbortSignal({
+      aborted: () => {
         readCount += 1;
         return readCount >= 3;
       },
-      addEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
       reason: "aborted-from-wait-catch",
-      removeEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -572,21 +567,19 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
       .mockRejectedValue(new Error("fail"));
-    const sleep = vi.fn<() => Promise<void>>(() => new Promise<void>(() => {}));
+    // Never settles: only the abort can end the wait.
+    const sleep = vi.fn<() => Promise<void>>(async () => {
+      await Promise.withResolvers<undefined>().promise;
+    });
 
-    const fakeSignal = asTestDouble<AbortSignal & { aborted: boolean }>({
-      aborted: false,
-      addEventListener: vi.fn<(_type: string, listener: () => void) => void>(
-        (_type: string, listener: () => void) => {
-          fakeSignal.aborted = true;
-          listener();
-        }
-      ),
+    let aborted = false;
+    const fakeSignal = fakeAbortSignal({
+      aborted: () => aborted,
+      onAddEventListener: (listener) => {
+        aborted = true;
+        listener();
+      },
       reason: "aborted-during-wait-race",
-      removeEventListener:
-        vi.fn<
-          (type: string, listener: EventListenerOrEventListenerObject) => void
-        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -616,10 +609,9 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
 
     const failure = expectFailureResult(result);
     expect(failure.attempts).toBe(1);
-    expect(failure.error).toBeInstanceOf(RetryError);
-    // SAFETY: the toBeInstanceOf check above guarantees failure.error is a RetryError.
-    expect((failure.error as RetryError).lastError).toBe(notAnError);
-    expect(execute).toHaveBeenCalledTimes(1);
+    assert(failure.error instanceof RetryError);
+    expect(failure.error.lastError).toBe(notAnError);
+    expect(execute).toHaveBeenCalledOnce();
     expect(policy.seen).toStrictEqual([]);
   });
 });
@@ -648,7 +640,7 @@ describe("logging", () => {
       {
         context: {
           attempts: 2,
-          error: expect.any(Error),
+          error: anyError,
           reason: MAX_ATTEMPTS_REASON,
         },
         level: "warn",
@@ -682,7 +674,7 @@ describe("logging", () => {
       {
         context: {
           attempts: 2,
-          error: expect.any(Error),
+          error: anyError,
           reason: MAX_ATTEMPTS_REASON,
         },
         level: "warn",
@@ -708,7 +700,7 @@ describe("logging", () => {
 
     expect(logger.calls).toStrictEqual([
       {
-        context: { reason: expect.any(Error) },
+        context: { reason: anyError },
         level: "debug",
         message: "retry aborted",
       },
@@ -775,7 +767,7 @@ describe("runRetryPolicy defaults", () => {
 });
 
 describe("test helpers", () => {
-  describe("createSequencePolicy", () => {
+  describe(createSequencePolicy, () => {
     it("falls back to a terminal decision when constructed without decisions", () => {
       const policy = createSequencePolicy([]);
 
@@ -808,7 +800,7 @@ describe("test helpers", () => {
     });
   });
 
-  describe("expectFailureResult", () => {
+  describe(expectFailureResult, () => {
     it("returns the failure result unchanged", () => {
       const policy = createSequencePolicy([]);
       const failure = {

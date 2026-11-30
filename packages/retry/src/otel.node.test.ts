@@ -18,6 +18,16 @@ import { runRetryPolicy } from "./base-policy.ts";
 
 const MAX_ATTEMPTS_REASON = "max-attempts-reached";
 
+/** Runs `run` with a "caller" span active, ends it, and returns its finished record. */
+const runWithActiveSpan = async <T>(run: () => Promise<T>): Promise<T> => {
+  const callerSpan = trace.getTracer("retry-otel-test").startSpan("caller");
+  try {
+    return await context.with(trace.setSpan(context.active(), callerSpan), run);
+  } finally {
+    callerSpan.end();
+  }
+};
+
 describe("retry OpenTelemetry", () => {
   const spanExporter = new InMemorySpanExporter();
   const metricExporter = new InMemoryMetricExporter(
@@ -51,19 +61,6 @@ describe("retry OpenTelemetry", () => {
     metricExporter.reset();
   });
 
-  /** Runs `run` with a "caller" span active, ends it, and returns its finished record. */
-  const runWithActiveSpan = async <T>(run: () => Promise<T>): Promise<T> => {
-    const callerSpan = trace.getTracer("retry-otel-test").startSpan("caller");
-    try {
-      return await context.with(
-        trace.setSpan(context.active(), callerSpan),
-        run
-      );
-    } finally {
-      callerSpan.end();
-    }
-  };
-
   const getCallerSpan = () =>
     spanExporter.getFinishedSpans().find((span) => span.name === "caller");
 
@@ -75,7 +72,7 @@ describe("retry OpenTelemetry", () => {
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
 
-    await runWithActiveSpan(() => runRetryPolicy(policy, execute));
+    await runWithActiveSpan(async () => await runRetryPolicy(policy, execute));
 
     const event = getCallerSpan()?.events.find(
       (e) => e.name === "retry.scheduled"
@@ -90,7 +87,7 @@ describe("retry OpenTelemetry", () => {
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
 
-    await runWithActiveSpan(() => runRetryPolicy(policy, execute));
+    await runWithActiveSpan(async () => await runRetryPolicy(policy, execute));
 
     const event = getCallerSpan()?.events.find(
       (e) => e.name === "retry.scheduled"
@@ -105,8 +102,9 @@ describe("retry OpenTelemetry", () => {
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValue(new Error("fail"));
 
-    await runWithActiveSpan(() =>
-      runRetryPolicy(policy, execute, { throwOnExhausted: false })
+    await runWithActiveSpan(
+      async () =>
+        await runRetryPolicy(policy, execute, { throwOnExhausted: false })
     );
 
     const event = getCallerSpan()?.events.find(
@@ -121,8 +119,9 @@ describe("retry OpenTelemetry", () => {
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValue(new Error("fail"));
 
-    await runWithActiveSpan(() =>
-      runRetryPolicy(policy, execute, { throwOnExhausted: false })
+    await runWithActiveSpan(
+      async () =>
+        await runRetryPolicy(policy, execute, { throwOnExhausted: false })
     );
 
     const event = getCallerSpan()?.events.find(
