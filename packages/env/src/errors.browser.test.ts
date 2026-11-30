@@ -6,7 +6,7 @@ import {
   EnvironmentValidationError,
 } from "./errors.ts";
 
-describe("EnvironmentError", () => {
+describe(EnvironmentError, () => {
   it("sets the message and name", () => {
     const error = new EnvironmentError("bad config");
 
@@ -16,14 +16,14 @@ describe("EnvironmentError", () => {
   });
 });
 
-describe("EnvironmentValidationError", () => {
+describe(EnvironmentValidationError, () => {
   it("collects and sorts the invalid keys", () => {
     const error = new EnvironmentValidationError({
       PORT: [{ message: "Expected number" }],
       DATABASE_URL: [{ message: "Required" }],
     });
 
-    expect(error.invalidKeys).toEqual(["DATABASE_URL", "PORT"]);
+    expect(error.invalidKeys).toStrictEqual(["DATABASE_URL", "PORT"]);
     expect(error.name).toBe("EnvironmentValidationError");
     expect(error).toBeInstanceOf(Error);
   });
@@ -44,7 +44,7 @@ describe("EnvironmentValidationError", () => {
   });
 });
 
-describe("EnvironmentAccessError", () => {
+describe(EnvironmentAccessError, () => {
   it("names the accessed key in the message", () => {
     const error = new EnvironmentAccessError("DATABASE_URL");
 

@@ -11,7 +11,6 @@ export default defineConfig({
     "**/*.astro",
     // Not migrated to the ultracite rules yet. Each follow-up PR removes its packages from this list.
     "packages/cache/**",
-    "packages/env/**",
     "packages/fetch/**",
     "packages/logger/**",
     "packages/monads/**",

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { createEnvironment } from "./create-env.ts";
@@ -28,7 +28,7 @@ describe("createEnvironment: shared/server/client", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({
+    expect(env).toStrictEqual({
       NODE_ENV: "production",
       DATABASE_URL: "https://db.example.com",
       PUBLIC_API_URL: "https://api.example.com",
@@ -94,12 +94,8 @@ describe("createEnvironment: validation failures", () => {
       caught = error;
     }
 
-    expect(caught).toBeInstanceOf(EnvironmentValidationError);
-    // SAFETY: the check above confirms that `caught` is an `EnvironmentValidationError`.
-    expect((caught as EnvironmentValidationError).invalidKeys).toEqual([
-      "DATABASE_URL",
-      "PORT",
-    ]);
+    assert(caught instanceof EnvironmentValidationError);
+    expect(caught.invalidKeys).toStrictEqual(["DATABASE_URL", "PORT"]);
   });
 
   it("calls onValidationError instead of throwing EnvironmentValidationError", () => {
@@ -114,7 +110,10 @@ describe("createEnvironment: validation failures", () => {
         onValidationError,
       })
     ).toThrow("custom handler");
-    expect(onValidationError).toHaveBeenCalledWith({ PORT: expect.any(Array) });
+    expect(onValidationError).toHaveBeenCalledOnce();
+    expect(
+      Object.keys(onValidationError.mock.lastCall?.[0] ?? {})
+    ).toStrictEqual(["PORT"]);
   });
 });
 
@@ -270,7 +269,7 @@ describe("createEnvironment: extends", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({ DATABASE_URL: "postgres://x", PORT: 3000 });
+    expect(env).toStrictEqual({ DATABASE_URL: "postgres://x", PORT: 3000 });
   });
 
   it("allows the exact same schema reference reused across sources", () => {
@@ -326,6 +325,6 @@ describe("createEnvironment: extends", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({ DATABASE_URL: "db", REDIS_URL: "redis" });
+    expect(env).toStrictEqual({ DATABASE_URL: "db", REDIS_URL: "redis" });
   });
 });
