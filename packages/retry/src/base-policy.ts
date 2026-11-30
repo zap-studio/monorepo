@@ -36,9 +36,9 @@ export const defaultSleep = async (delayMs: number): Promise<void> => {
     return;
   }
 
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, delayMs);
-  });
+  const { promise, resolve } = Promise.withResolvers<undefined>();
+  setTimeout(resolve, delayMs);
+  await promise;
 };
 
 /**
@@ -102,23 +102,23 @@ const sleepWithAbortSignal = async (
     throw toAbortError(signal.reason);
   }
 
-  let onAbort: (() => void) | undefined;
+  const aborted = Promise.withResolvers<never>();
+  const onAbort = (): void => {
+    aborted.reject(toAbortError(signal.reason));
+  };
+  signal.addEventListener("abort", onAbort, { once: true });
+
+  // The async wrapper turns a synchronous throw from `sleep` into a rejection,
+  // so `race` always subscribes to `aborted.promise`, even when `sleep` aborted
+  // the signal before throwing. Otherwise that rejection would go unhandled.
+  const slept = (async (): Promise<void> => {
+    await sleep(delayMs);
+  })();
 
   try {
-    await Promise.race([
-      sleep(delayMs),
-      new Promise<never>((_resolve, reject) => {
-        onAbort = (): void => {
-          reject(toAbortError(signal.reason));
-        };
-
-        signal.addEventListener("abort", onAbort, { once: true });
-      }),
-    ]);
+    await Promise.race([slept, aborted.promise]);
   } finally {
-    if (onAbort) {
-      signal.removeEventListener("abort", onAbort);
-    }
+    signal.removeEventListener("abort", onAbort);
   }
 };
 
@@ -190,6 +190,7 @@ const runThrowMode = async <T, TError extends Error, TData>(
     throwIfAborted(signal, logger);
 
     try {
+      // oxlint-disable-next-line eslint/no-await-in-loop -- attempts run one after another by design.
       return await execute(attempt);
     } catch (error) {
       throwIfAborted(signal, logger);
@@ -198,6 +199,7 @@ const runThrowMode = async <T, TError extends Error, TData>(
         throw error;
       }
 
+      // oxlint-disable-next-line eslint/no-await-in-loop -- attempts run one after another by design.
       await handleThrowModeRetry(policy, {
         attempt,
         error,
@@ -453,6 +455,7 @@ const runResultMode = async <T, TError extends Error, TData>(
       return abortResult;
     }
 
+    // oxlint-disable-next-line eslint/no-await-in-loop -- attempts run one after another by design.
     const execution = await runAttempt(execute, attempt);
     if (execution.ok) {
       return { ok: true, value: execution.value };
@@ -474,6 +477,7 @@ const runResultMode = async <T, TError extends Error, TData>(
       };
     }
 
+    // oxlint-disable-next-line eslint/no-await-in-loop -- attempts run one after another by design.
     const failure = await handleFailure(policy, {
       attempt,
       error: execution.error,
@@ -506,9 +510,7 @@ const defaultOnExhausted = <TError extends Error, TData>(
  * Default `isKnownError` used when a policy omits it: accepts any `Error`
  * instance and rejects everything else.
  */
-const defaultIsKnownError = <TError extends Error>(
-  error: unknown
-): error is TError => error instanceof Error;
+const defaultIsKnownError = (error: unknown): boolean => error instanceof Error;
 
 /**
  * Runs retry orchestration in non-throw mode.

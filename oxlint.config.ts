@@ -16,7 +16,6 @@ export default defineConfig({
     "packages/monads/**",
     "packages/permit/**",
     "packages/react-hooks/**",
-    "packages/retry/**",
     "packages/webhooks/**",
     "packages/webmcp/**",
     "packages/webmcp-react/**",
