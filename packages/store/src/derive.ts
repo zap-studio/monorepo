@@ -27,6 +27,16 @@ type DepValues<Deps extends readonly unknown[]> = {
 const readDep = <T>(dep: Dependency<T>): T =>
   dep.getState ? dep.getState() : dep.get();
 
+// `map` keeps the order and length of `deps`, so each value lines up with its
+// dependency. TypeScript cannot map a tuple type through `map`, so the overload
+// states the result type.
+function readDeps<Deps extends readonly Dependency[]>(
+  deps: Deps
+): DepValues<Deps>;
+function readDeps(deps: readonly Dependency[]): unknown[] {
+  return deps.map(readDep);
+}
+
 /**
  * Creates a derived, cached value.
  *
@@ -59,12 +69,7 @@ export const derive = <const Deps extends readonly Dependency[], T>(
   const upstreamUnsubscribes = new Map<Trackable, () => void>();
 
   const compute = (): ReactiveNode<T> => {
-    // SAFETY: `deps` and the parameters of `fn` are always in the same order,
-    // with the same length. `readDep` reads the value out of each `Dependency<T>`,
-    // one by one, in that same order.
-    const { value, deps: discovered } = track(() =>
-      fn(...(deps.map(readDep) as DepValues<Deps>))
-    );
+    const { value, deps: discovered } = track(() => fn(...readDeps(deps)));
 
     for (const [dep, unsubscribe] of upstreamUnsubscribes) {
       if (!discovered.has(dep)) {

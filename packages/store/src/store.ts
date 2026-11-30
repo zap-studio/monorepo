@@ -18,7 +18,9 @@ import type {
 
 const serverStorage: StorageLike = {
   getItem: () => null,
-  setItem: () => undefined,
+  setItem: () => {
+    // There is no storage on the server, so writes are dropped.
+  },
 };
 
 const getStorage = (storage: StorageLike | undefined): StorageLike =>
@@ -108,14 +110,11 @@ export function createStore<
   options?: StoreOptions
 ): Store<S, A>;
 
-export function createStore<
-  S extends object,
-  A extends Record<string, unknown>,
->(
+export function createStore<S extends object>(
   initialState: S,
-  actionsFactory?: ActionsFactory<S, A>,
+  actionsFactory?: ActionsFactory<S, Record<string, unknown>>,
   options?: StoreOptions
-): Store<S, A> {
+): Store<S, Record<string, unknown>> {
   const node = new ReactiveNode<S>(readPersisted(options, initialState));
   const persist = options?.persist;
 
@@ -133,16 +132,12 @@ export function createStore<
 
   const getState: GetState<S> = () => node.peek();
 
-  // SAFETY: the two overloads above make sure `actionsFactory` is either missing
-  // or present. If it is missing, `A` is `Record<string, never>`, and `{}` fits
-  // that type. If it is present, its return value already matches `A`. This
-  // function's own type is wider than both overloads, so TypeScript cannot
-  // check this on its own — we check it by hand instead.
-  const actions = (actionsFactory?.(set, getState) ?? {}) as A;
+  const actions: Record<string, unknown> =
+    actionsFactory?.(set, getState) ?? {};
 
-  let cache: { state: S; snapshot: S & A } | undefined;
+  let cache: { state: S; snapshot: S & Record<string, unknown> } | undefined;
 
-  const snapshot = (state: S): S & A => {
+  const snapshot = (state: S): S & Record<string, unknown> => {
     if (cache === undefined || cache.state !== state) {
       cache = { state, snapshot: { ...state, ...actions } };
     }

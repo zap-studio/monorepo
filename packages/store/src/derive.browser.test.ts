@@ -124,8 +124,9 @@ describe("derive subscribe", () => {
 
     expect(listener).not.toHaveBeenCalled();
 
-    counter.get().increment(); // count: 1, isEven: false -> changed, notifies
-    counter.get().increment(); // count: 2, isEven: true -> changed, notifies
+    // count 1 makes isEven false, and count 2 makes it true: both notify.
+    counter.get().increment();
+    counter.get().increment();
 
     expect(listener).toHaveBeenCalledTimes(2);
     expect(listener).toHaveBeenNthCalledWith(1, false);
@@ -176,9 +177,8 @@ describe("derive subscribe", () => {
     }));
     const double = derive([counter], (s) => s.count * 2);
 
-    let unsubscribe: (() => void) | undefined;
-    unsubscribe = double.subscribe(() => {
-      unsubscribe?.();
+    const unsubscribe = double.subscribe(() => {
+      unsubscribe();
     });
 
     counter.get().increment();
