@@ -51,7 +51,10 @@ describe("env OpenTelemetry", () => {
 
     const [span] = spanExporter.getFinishedSpans();
     expect(span?.status.code).toBe(SpanStatusCode.ERROR);
-    expect(span?.attributes["env.invalid_keys"]).toEqual(["PORT", "SECRET"]);
+    expect(span?.attributes["env.invalid_keys"]).toStrictEqual([
+      "PORT",
+      "SECRET",
+    ]);
     expect(JSON.stringify(span?.events)).not.toContain(INVALID_PORT);
   });
 
@@ -81,13 +84,14 @@ describe("env OpenTelemetry", () => {
   });
 
   it("still marks the span as an error when a non-Error value is thrown", () => {
+    const failure: unknown = "custom string failure";
     let caught: unknown;
     try {
       createEnvironment({
         server: { PORT: z.coerce.number() },
         runtimeEnv: { PORT: "nope" },
         onValidationError: (): never => {
-          throw "custom string failure";
+          throw failure;
         },
       });
     } catch (error) {

@@ -51,7 +51,7 @@ describe("presets", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({
+    expect(env).toStrictEqual({
       CF_PAGES: "1",
       CF_PAGES_BRANCH: "main",
       CF_PAGES_COMMIT_SHA: "abc123",

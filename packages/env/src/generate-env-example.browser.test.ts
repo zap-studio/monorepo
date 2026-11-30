@@ -18,13 +18,16 @@ const throwingSchema: StandardSchemaV1<string> = {
 
 const asyncSchema: StandardSchemaV1<string> = {
   "~standard": {
-    validate: (value: unknown) => Promise.resolve({ value: String(value) }),
+    validate: async (value: unknown) => {
+      await Promise.resolve();
+      return { value: String(value) };
+    },
     vendor: "test",
     version: 1,
   },
 };
 
-describe("generateEnvironmentExample", () => {
+describe(generateEnvironmentExample, () => {
   it("returns an empty string for an empty schema", () => {
     expect(generateEnvironmentExample({})).toBe("");
   });

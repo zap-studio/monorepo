@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { createEnvironment } from "./create-env.ts";
@@ -28,7 +28,7 @@ describe("createEnvironment: shared/server/client", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({
+    expect(env).toStrictEqual({
       NODE_ENV: "production",
       DATABASE_URL: "https://db.example.com",
       PUBLIC_API_URL: "https://api.example.com",
@@ -94,16 +94,14 @@ describe("createEnvironment: validation failures", () => {
       caught = error;
     }
 
-    expect(caught).toBeInstanceOf(EnvironmentValidationError);
-    // SAFETY: the check above confirms that `caught` is an `EnvironmentValidationError`.
-    expect((caught as EnvironmentValidationError).invalidKeys).toEqual([
-      "DATABASE_URL",
-      "PORT",
-    ]);
+    assert(caught instanceof EnvironmentValidationError);
+    expect(caught.invalidKeys).toStrictEqual(["DATABASE_URL", "PORT"]);
   });
 
   it("calls onValidationError instead of throwing EnvironmentValidationError", () => {
-    const onValidationError = vi.fn<(issues: unknown) => never>(() => {
+    const onValidationError = vi.fn<
+      (issues: Readonly<Record<string, readonly unknown[]>>) => never
+    >(() => {
       throw new Error("custom handler");
     });
 
@@ -114,7 +112,11 @@ describe("createEnvironment: validation failures", () => {
         onValidationError,
       })
     ).toThrow("custom handler");
-    expect(onValidationError).toHaveBeenCalledWith({ PORT: expect.any(Array) });
+    expect(onValidationError).toHaveBeenCalledOnce();
+    const issues = onValidationError.mock.lastCall?.[0] ?? {};
+    expect(Object.keys(issues)).toStrictEqual(["PORT"]);
+    expect(issues.PORT).toBeInstanceOf(Array);
+    expect(issues.PORT).not.toHaveLength(0);
   });
 });
 
@@ -270,7 +272,7 @@ describe("createEnvironment: extends", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({ DATABASE_URL: "postgres://x", PORT: 3000 });
+    expect(env).toStrictEqual({ DATABASE_URL: "postgres://x", PORT: 3000 });
   });
 
   it("allows the exact same schema reference reused across sources", () => {
@@ -326,6 +328,6 @@ describe("createEnvironment: extends", () => {
       isServer: true,
     });
 
-    expect(env).toEqual({ DATABASE_URL: "db", REDIS_URL: "redis" });
+    expect(env).toStrictEqual({ DATABASE_URL: "db", REDIS_URL: "redis" });
   });
 });

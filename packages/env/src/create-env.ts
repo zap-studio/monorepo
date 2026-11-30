@@ -100,12 +100,10 @@ const guardClientAccess = (
 
   return new Proxy(parsed, {
     get(target, prop) {
-      if (typeof prop !== "string") {
-        return undefined;
+      if (typeof prop === "string") {
+        assertReadable(prop);
       }
-
-      assertReadable(prop);
-      return target[prop];
+      return typeof prop === "string" ? target[prop] : undefined;
     },
     getOwnPropertyDescriptor(target, prop) {
       if (typeof prop === "string") {
@@ -188,29 +186,25 @@ const createEnvironmentImpl = (options: CreateEnvironmentOptions): unknown => {
  * @throws {EnvironmentValidationError} If validation fails and `onValidationError`
  *   is not provided.
  */
-export const createEnvironment =
-  // SAFETY: this declared type comes from `TExtends`, `TShared`, `TServer`,
-  // and `TClient`. TypeScript cannot write that type as the plain
-  // `unknown` that `createEnvironmentImpl` returns. But `createEnvironmentImpl` reads and
-  // checks exactly the keys `mergeEnvironmentSchemas` builds from those same type
-  // parameters (through `options`). So the real value always matches this
-  // declared type.
-  createEnvironmentImpl as <
-    TShared extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
-    TServer extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
-    TClient extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
-    const TClientPrefix extends string = string,
-    const TExtends extends readonly EnvironmentSchema[] =
-      readonly EnvironmentSchema[],
-  >(
-    options: CreateEnvironmentOptions<
-      TShared,
-      TServer,
-      TClient,
-      TClientPrefix,
-      TExtends
-    >
-  ) => InferExtendsMergedOutput<TExtends> &
-    InferEnvironmentVariableSchemaMapOutput<TShared> &
-    InferEnvironmentVariableSchemaMapOutput<TServer> &
-    InferEnvironmentVariableSchemaMapOutput<TClient>;
+export function createEnvironment<
+  TShared extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
+  TServer extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
+  TClient extends EnvironmentVariableSchemaMap = EnvironmentVariableSchemaMap,
+  const TClientPrefix extends string = string,
+  const TExtends extends readonly EnvironmentSchema[] =
+    readonly EnvironmentSchema[],
+>(
+  options: CreateEnvironmentOptions<
+    TShared,
+    TServer,
+    TClient,
+    TClientPrefix,
+    TExtends
+  >
+): InferExtendsMergedOutput<TExtends> &
+  InferEnvironmentVariableSchemaMapOutput<TShared> &
+  InferEnvironmentVariableSchemaMapOutput<TServer> &
+  InferEnvironmentVariableSchemaMapOutput<TClient>;
+export function createEnvironment(options: CreateEnvironmentOptions): unknown {
+  return createEnvironmentImpl(options);
+}
