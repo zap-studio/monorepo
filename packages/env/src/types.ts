@@ -31,7 +31,9 @@ type PrefixedClientVariableSchemas<
   TClient extends EnvironmentVariableSchemaMap,
   TClientPrefix extends string,
 > = {
-  [K in keyof TClient]: K extends `${TClientPrefix}${string}` ? TClient[K] : never;
+  [K in keyof TClient]: K extends `${TClientPrefix}${string}`
+    ? TClient[K]
+    : never;
 };
 
 /**
@@ -110,9 +112,10 @@ type UnionToIntersection<TUnion> = (
 /**
  * Gets the merged output type of every schema added through `extends`.
  */
-export type InferExtendsMergedOutput<TExtends> = TExtends extends readonly EnvironmentSchema[]
-  ? UnionToIntersection<InferEnvironmentSchemaOutput<TExtends[number]>>
-  : Record<string, never>;
+export type InferExtendsMergedOutput<TExtends> =
+  TExtends extends readonly EnvironmentSchema[]
+    ? UnionToIntersection<InferEnvironmentSchemaOutput<TExtends[number]>>
+    : Record<string, never>;
 
 /**
  * Options for `createEnvironment`. Extends `EnvironmentSchema` with the runtime parts a
@@ -140,7 +143,9 @@ export interface CreateEnvironmentOptions<
    * otherwise need to be spread — for example, when framework-injected
    * values are merged with `process.env`.
    */
-  readonly runtimeEnvStrict?: Readonly<Record<string, RawEnvironmentVariableValue>>;
+  readonly runtimeEnvStrict?: Readonly<
+    Record<string, RawEnvironmentVariableValue>
+  >;
   /**
    * Adds other reusable `EnvironmentSchema` definitions to this one before
    * validation. If a key is declared in more than one source (an `extends`
@@ -168,7 +173,7 @@ export interface CreateEnvironmentOptions<
    * out, `createEnvironment` throws an `EnvironmentValidationError`.
    */
   readonly onValidationError?: (
-    issues: Readonly<Record<string, readonly StandardSchemaV1.Issue[]>>,
+    issues: Readonly<Record<string, readonly StandardSchemaV1.Issue[]>>
   ) => never;
   /**
    * Called when client-side code reads a server-only key. Must throw, or
@@ -183,11 +188,12 @@ export interface CreateEnvironmentOptions<
  * options object: first the `extends` sources, then `shared`, `server`,
  * and `client`.
  */
-export type InferCreateEnvironmentOutput<TOptions extends CreateEnvironmentOptions> =
-  InferExtendsMergedOutput<TOptions["extends"]> &
-    InferEnvironmentVariableSchemaMapOutput<TOptions["shared"]> &
-    InferEnvironmentVariableSchemaMapOutput<TOptions["server"]> &
-    InferEnvironmentVariableSchemaMapOutput<TOptions["client"]>;
+export type InferCreateEnvironmentOutput<
+  TOptions extends CreateEnvironmentOptions,
+> = InferExtendsMergedOutput<TOptions["extends"]> &
+  InferEnvironmentVariableSchemaMapOutput<TOptions["shared"]> &
+  InferEnvironmentVariableSchemaMapOutput<TOptions["server"]> &
+  InferEnvironmentVariableSchemaMapOutput<TOptions["client"]>;
 
 /**
  * One merged env var: which bucket it came from, its schema, and, for a

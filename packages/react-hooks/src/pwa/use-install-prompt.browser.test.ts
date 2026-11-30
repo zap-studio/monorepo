@@ -9,7 +9,7 @@ type BeforeInstallPromptTestEvent = Event & {
 };
 
 const makeBeforeInstallPromptEvent = (
-  outcome: "accepted" | "dismissed",
+  outcome: "accepted" | "dismissed"
 ): BeforeInstallPromptTestEvent => {
   const event = new Event("beforeinstallprompt", { cancelable: true });
   return Object.assign(event, {

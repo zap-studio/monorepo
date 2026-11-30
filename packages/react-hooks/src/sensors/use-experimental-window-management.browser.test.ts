@@ -7,7 +7,10 @@ const BUILT_IN_DISPLAY_LABEL = "Built-in Display";
 const EXTERNAL_DISPLAY_LABEL = "External Display";
 
 const stubIsExtended = (isExtended: boolean) => {
-  Object.defineProperty(window.screen, "isExtended", { configurable: true, value: isExtended });
+  Object.defineProperty(window.screen, "isExtended", {
+    configurable: true,
+    value: isExtended,
+  });
 };
 
 class MockScreenDetails extends EventTarget {
@@ -21,7 +24,9 @@ class MockScreenDetails extends EventTarget {
   }
 }
 
-const stubGetScreenDetails = (details: MockScreenDetails | (() => Promise<MockScreenDetails>)) => {
+const stubGetScreenDetails = (
+  details: MockScreenDetails | (() => Promise<MockScreenDetails>)
+) => {
   const getScreenDetails =
     typeof details === "function"
       ? details
@@ -39,7 +44,9 @@ describe("useExperimentalWindowManagement", () => {
   it("reports supported: false when getScreenDetails is unavailable", async () => {
     vi.stubGlobal("getScreenDetails", undefined);
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     expect(result.current.supported).toBe(false);
     expect(result.current.screens).toEqual([]);
@@ -49,7 +56,9 @@ describe("useExperimentalWindowManagement", () => {
   it("resolves false from requestPermission when unsupported", async () => {
     vi.stubGlobal("getScreenDetails", undefined);
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     await expect(result.current.requestPermission()).resolves.toBe(false);
   });
@@ -57,7 +66,9 @@ describe("useExperimentalWindowManagement", () => {
   it("reports supported: true when window.getScreenDetails exists", async () => {
     stubGetScreenDetails(new MockScreenDetails([], {}));
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     expect(result.current.supported).toBe(true);
   });
@@ -67,7 +78,9 @@ describe("useExperimentalWindowManagement", () => {
     const secondary = { isPrimary: false, label: EXTERNAL_DISPLAY_LABEL };
     stubGetScreenDetails(new MockScreenDetails([primary, secondary], primary));
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     await act(async () => {
       await expect(result.current.requestPermission()).resolves.toBe(true);
@@ -82,7 +95,9 @@ describe("useExperimentalWindowManagement", () => {
     const details = new MockScreenDetails([primary], primary);
     stubGetScreenDetails(details);
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
     await act(async () => {
       await result.current.requestPermission();
     });
@@ -104,7 +119,9 @@ describe("useExperimentalWindowManagement", () => {
     const details = new MockScreenDetails([primary, secondary], primary);
     stubGetScreenDetails(details);
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
     await act(async () => {
       await result.current.requestPermission();
     });
@@ -122,7 +139,9 @@ describe("useExperimentalWindowManagement", () => {
   it("resolves false from requestPermission when the user denies the prompt", async () => {
     stubGetScreenDetails(() => Promise.reject(new Error("Permission denied")));
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     await expect(result.current.requestPermission()).resolves.toBe(false);
   });
@@ -132,21 +151,31 @@ describe("useExperimentalWindowManagement", () => {
     stubGetScreenDetails(details);
     const removeSpy = vi.spyOn(details, "removeEventListener");
 
-    const { result, unmount } = await renderHook(() => useExperimentalWindowManagement());
+    const { result, unmount } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
     await act(async () => {
       await result.current.requestPermission();
     });
 
     await unmount();
 
-    expect(removeSpy).toHaveBeenCalledWith("screenschange", expect.any(Function));
-    expect(removeSpy).toHaveBeenCalledWith("currentscreenchange", expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith(
+      "screenschange",
+      expect.any(Function)
+    );
+    expect(removeSpy).toHaveBeenCalledWith(
+      "currentscreenchange",
+      expect.any(Function)
+    );
   });
 
   it("reflects window.screen.isExtended without requiring permission", async () => {
     stubIsExtended(true);
 
-    const { result } = await renderHook(() => useExperimentalWindowManagement());
+    const { result } = await renderHook(() =>
+      useExperimentalWindowManagement()
+    );
 
     expect(result.current.isExtended).toBe(true);
   });

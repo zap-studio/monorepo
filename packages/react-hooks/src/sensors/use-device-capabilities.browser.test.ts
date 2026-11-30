@@ -4,11 +4,17 @@ import { renderHook } from "../../tests/_react.ts";
 import { useDeviceCapabilities } from "./use-device-capabilities.ts";
 
 const setHardwareConcurrency = (value: number) => {
-  Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value });
+  Object.defineProperty(navigator, "hardwareConcurrency", {
+    configurable: true,
+    value,
+  });
 };
 
 const setDeviceMemory = (value: number | undefined) => {
-  Object.defineProperty(navigator, "deviceMemory", { configurable: true, value });
+  Object.defineProperty(navigator, "deviceMemory", {
+    configurable: true,
+    value,
+  });
 };
 
 describe("useDeviceCapabilities", () => {

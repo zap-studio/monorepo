@@ -50,7 +50,7 @@ describe("useTimeout", () => {
       },
       {
         initialProps: { delay: 1000 },
-      },
+      }
     );
 
     await act(() => {
@@ -78,7 +78,7 @@ describe("useTimeout", () => {
       },
       {
         initialProps: { callback: firstCallback },
-      },
+      }
     );
 
     await rerender({ callback: secondCallback });

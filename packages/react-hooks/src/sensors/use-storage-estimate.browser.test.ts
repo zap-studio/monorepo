@@ -3,7 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "../../tests/_react.ts";
 import { useStorageEstimate } from "./use-storage-estimate.ts";
 
-const setNavigatorStorage = (estimate: (() => Promise<StorageEstimate>) | undefined) => {
+const setNavigatorStorage = (
+  estimate: (() => Promise<StorageEstimate>) | undefined
+) => {
   Object.defineProperty(navigator, "storage", {
     configurable: true,
     value: estimate ? { estimate } : undefined,
@@ -20,12 +22,18 @@ describe("useStorageEstimate", () => {
   });
 
   it("reports usage/quota once estimate resolves", async () => {
-    setNavigatorStorage(() => Promise.resolve({ quota: 1_000_000, usage: 250_000 }));
+    setNavigatorStorage(() =>
+      Promise.resolve({ quota: 1_000_000, usage: 250_000 })
+    );
 
     const { result } = await renderHook(() => useStorageEstimate());
 
     await vi.waitFor(() => {
-      expect(result.current).toEqual({ quota: 1_000_000, supported: true, usage: 250_000 });
+      expect(result.current).toEqual({
+        quota: 1_000_000,
+        supported: true,
+        usage: 250_000,
+      });
     });
   });
 
@@ -56,8 +64,8 @@ describe("useStorageEstimate", () => {
   });
 
   it("does not call estimate a second time on re-render", async () => {
-    const estimate = vi.fn<() => Promise<{ quota: number; usage: number }>>(() =>
-      Promise.resolve({ quota: 1, usage: 1 }),
+    const estimate = vi.fn<() => Promise<{ quota: number; usage: number }>>(
+      () => Promise.resolve({ quota: 1, usage: 1 })
     );
     setNavigatorStorage(estimate);
 

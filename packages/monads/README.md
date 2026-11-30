@@ -26,12 +26,12 @@ const message = pipe(
   Result.match({
     ok: (age) => `Age next year: ${age}`,
     err: (reason) => `Invalid input: ${reason}`,
-  }),
+  })
 );
 
 pipe(
   parseAge("not a number"),
-  Result.orElse(() => ok(0)),
+  Result.orElse(() => ok(0))
 ); // Ok(0), recovered from Err
 ```
 

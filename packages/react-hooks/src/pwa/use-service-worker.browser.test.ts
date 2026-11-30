@@ -14,9 +14,16 @@ const createInstallingWorker = (): ServiceWorker => {
   return worker;
 };
 
-const createRegistration = (installing: ServiceWorker | null): ServiceWorkerRegistration => {
-  const registration = asTestDouble<ServiceWorkerRegistration>(new EventTarget());
-  Object.defineProperty(registration, "installing", { configurable: true, value: installing });
+const createRegistration = (
+  installing: ServiceWorker | null
+): ServiceWorkerRegistration => {
+  const registration = asTestDouble<ServiceWorkerRegistration>(
+    new EventTarget()
+  );
+  Object.defineProperty(registration, "installing", {
+    configurable: true,
+    value: installing,
+  });
   return registration;
 };
 
@@ -26,9 +33,12 @@ const setServiceWorkerContainer = (
         controller: ServiceWorker | null;
         getRegistration: () => Promise<ServiceWorkerRegistration | undefined>;
       }
-    | undefined,
+    | undefined
 ) => {
-  Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: container });
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: container,
+  });
 };
 
 afterEach(() => {
@@ -94,7 +104,10 @@ describe("useServiceWorker", () => {
     });
 
     await act(async () => {
-      Object.defineProperty(worker, "state", { configurable: true, value: "installed" });
+      Object.defineProperty(worker, "state", {
+        configurable: true,
+        value: "installed",
+      });
       worker.dispatchEvent(new Event("statechange"));
     });
 
@@ -117,7 +130,10 @@ describe("useServiceWorker", () => {
     });
 
     await act(async () => {
-      Object.defineProperty(worker, "state", { configurable: true, value: "installed" });
+      Object.defineProperty(worker, "state", {
+        configurable: true,
+        value: "installed",
+      });
       worker.dispatchEvent(new Event("statechange"));
     });
 
@@ -142,12 +158,18 @@ describe("useServiceWorker", () => {
   });
 
   it("ignores a resolved registration if the component unmounted first", async () => {
-    let resolveRegistration: (value: ServiceWorkerRegistration | undefined) => void =
-      vi.fn<(value: ServiceWorkerRegistration | undefined) => void>();
-    const pending = new Promise<ServiceWorkerRegistration | undefined>((resolve) => {
-      resolveRegistration = resolve;
+    let resolveRegistration: (
+      value: ServiceWorkerRegistration | undefined
+    ) => void = vi.fn<(value: ServiceWorkerRegistration | undefined) => void>();
+    const pending = new Promise<ServiceWorkerRegistration | undefined>(
+      (resolve) => {
+        resolveRegistration = resolve;
+      }
+    );
+    setServiceWorkerContainer({
+      controller: null,
+      getRegistration: () => pending,
     });
-    setServiceWorkerContainer({ controller: null, getRegistration: () => pending });
 
     const { result, unmount } = await renderHook(() => useServiceWorker());
     await unmount();

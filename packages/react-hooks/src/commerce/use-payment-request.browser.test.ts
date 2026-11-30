@@ -27,7 +27,10 @@ class MockPaymentRequest {
   }
 
   show() {
-    return MockPaymentRequest.state.nextShow?.() ?? Promise.resolve(new MockPaymentResponse());
+    return (
+      MockPaymentRequest.state.nextShow?.() ??
+      Promise.resolve(new MockPaymentResponse())
+    );
   }
 }
 

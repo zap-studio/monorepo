@@ -18,7 +18,7 @@ import { usePendingTimeoutRef } from "./_pending-timeout-ref.ts";
  */
 export const useThrottle = <Args extends unknown[]>(
   callback: (...args: Args) => void,
-  delayMs: number,
+  delayMs: number
 ): ((...args: Args) => void) => {
   const callbackRef = useRef(callback);
   useIsomorphicLayoutEffect(() => {
@@ -39,6 +39,6 @@ export const useThrottle = <Args extends unknown[]>(
         timeoutRef.current = null;
       }, delayMs);
     },
-    [delayMs, timeoutRef],
+    [delayMs, timeoutRef]
   );
 };

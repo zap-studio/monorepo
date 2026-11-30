@@ -30,7 +30,10 @@ const readNavigation = (): NavigationSnapshot => {
   };
 };
 
-const navigationsEqual = (a: NavigationSnapshot, b: NavigationSnapshot): boolean =>
+const navigationsEqual = (
+  a: NavigationSnapshot,
+  b: NavigationSnapshot
+): boolean =>
   a.canGoBack === b.canGoBack &&
   a.canGoForward === b.canGoForward &&
   a.currentEntry === b.currentEntry &&

@@ -7,11 +7,11 @@ import { useNavigationBlocker } from "./use-navigation-blocker.ts";
 const createNavigationMock = () => {
   const listeners = new Map<string, (event: NavigateEvent) => void>();
 
-  const addEventListener = vi.fn<(type: string, listener: (event: NavigateEvent) => void) => void>(
-    (type: string, listener: (event: NavigateEvent) => void) => {
-      listeners.set(type, listener);
-    },
-  );
+  const addEventListener = vi.fn<
+    (type: string, listener: (event: NavigateEvent) => void) => void
+  >((type: string, listener: (event: NavigateEvent) => void) => {
+    listeners.set(type, listener);
+  });
   const removeEventListener = vi.fn<(type: string) => void>((type: string) => {
     listeners.delete(type);
   });
@@ -30,7 +30,8 @@ const createNavigationMock = () => {
 };
 
 const fakeNavigateEvent = (overrides: Partial<NavigateEvent> = {}) => {
-  const intercept = vi.fn<(options: { handler: () => Promise<void> }) => void>();
+  const intercept =
+    vi.fn<(options: { handler: () => Promise<void> }) => void>();
 
   const event = asTestDouble<NavigateEvent>({
     canIntercept: true,
@@ -72,7 +73,9 @@ describe("useNavigationBlocker", () => {
     setWindowNavigation(nav);
     const { event, intercept } = fakeNavigateEvent();
 
-    const { result } = await renderHook(() => useNavigationBlocker(() => false));
+    const { result } = await renderHook(() =>
+      useNavigationBlocker(() => false)
+    );
 
     await act(() => {
       fireNavigate(event);
@@ -115,7 +118,9 @@ describe("useNavigationBlocker", () => {
   it("ignores download requests", async () => {
     const { nav, fireNavigate } = createNavigationMock();
     setWindowNavigation(nav);
-    const { event, intercept } = fakeNavigateEvent({ downloadRequest: "file.zip" });
+    const { event, intercept } = fakeNavigateEvent({
+      downloadRequest: "file.zip",
+    });
 
     const { result } = await renderHook(() => useNavigationBlocker(() => true));
 
@@ -134,7 +139,9 @@ describe("useNavigationBlocker", () => {
     // SAFETY: handleNavigate only reads destination.url (see use-navigation-blocker.ts),
     // so an override with just `url` is enough. It does not match the full
     // NavigateDestination shape.
-    const { event } = fakeNavigateEvent({ destination: { url: "/somewhere" } as never });
+    const { event } = fakeNavigateEvent({
+      destination: { url: "/somewhere" } as never,
+    });
 
     await renderHook(() => useNavigationBlocker(shouldBlock));
 
@@ -217,7 +224,9 @@ describe("useNavigationBlocker", () => {
   it("does nothing when the Navigation API is unsupported", async () => {
     setWindowNavigation(undefined);
 
-    const { result, unmount } = await renderHook(() => useNavigationBlocker(() => true));
+    const { result, unmount } = await renderHook(() =>
+      useNavigationBlocker(() => true)
+    );
 
     expect(result.current.blocked).toBe(false);
     await act(() => {
@@ -232,10 +241,15 @@ describe("useNavigationBlocker", () => {
     const { nav, removeEventListener } = createNavigationMock();
     setWindowNavigation(nav);
 
-    const { unmount } = await renderHook(() => useNavigationBlocker(() => true));
+    const { unmount } = await renderHook(() =>
+      useNavigationBlocker(() => true)
+    );
     await unmount();
 
-    expect(removeEventListener).toHaveBeenCalledWith("navigate", expect.any(Function));
+    expect(removeEventListener).toHaveBeenCalledWith(
+      "navigate",
+      expect.any(Function)
+    );
   });
 
   it("uses the latest shouldBlock without re-subscribing", async () => {
@@ -246,7 +260,7 @@ describe("useNavigationBlocker", () => {
     const { rerender, result } = await renderHook(
       ({ shouldBlock }: { shouldBlock: (url: string) => boolean }) =>
         useNavigationBlocker(shouldBlock),
-      { initialProps: { shouldBlock: (): boolean => false } },
+      { initialProps: { shouldBlock: (): boolean => false } }
     );
 
     await rerender({ shouldBlock: () => true });

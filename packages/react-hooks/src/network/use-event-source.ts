@@ -22,9 +22,11 @@ export interface UseEventSourceResult {
  * const { status, data } = useEventSource("https://example.com/stream");
  * ```
  */
-export const useEventSource = (url: string | undefined): UseEventSourceResult => {
+export const useEventSource = (
+  url: string | undefined
+): UseEventSourceResult => {
   const [status, setStatus] = useState<EventSourceStatus>(
-    url === undefined || url === "" ? "closed" : "connecting",
+    url === undefined || url === "" ? "closed" : "connecting"
   );
   const [data, setData] = useState<string | undefined>(undefined);
   const sourceRef = useRef<EventSource | null>(null);

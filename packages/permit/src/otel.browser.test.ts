@@ -1,5 +1,3 @@
-import type { StandardSchemaV1 } from "@zap-studio/validation";
-
 import { SpanKind, SpanStatusCode, metrics, trace } from "@opentelemetry/api";
 import {
   AggregationTemporality,
@@ -12,11 +10,11 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
+import type { StandardSchemaV1 } from "@zap-studio/validation";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-import type { Actions, Resources } from "./types.ts";
-
 import { allow, createPolicy, deny, mergePoliciesOr } from "./index.ts";
+import type { Actions, Resources } from "./types.ts";
 
 // SAFETY: one place to cast test doubles and fake fixtures to a type they do not
 // fully match. This keeps `as unknown as X` chains out of the test body.
@@ -46,7 +44,9 @@ interface TestContext {
 
 describe("permit OpenTelemetry", () => {
   const spanExporter = new InMemorySpanExporter();
-  const metricExporter = new InMemoryMetricExporter(AggregationTemporality.CUMULATIVE);
+  const metricExporter = new InMemoryMetricExporter(
+    AggregationTemporality.CUMULATIVE
+  );
   let meterProvider: MeterProvider;
 
   beforeAll(() => {
@@ -74,7 +74,7 @@ describe("permit OpenTelemetry", () => {
     await meterProvider.forceFlush();
     const resourceMetrics = metricExporter.getMetrics().at(-1);
     const metric = resourceMetrics?.scopeMetrics[0]?.metrics.find(
-      (m) => m.descriptor.name === "permit.checks",
+      (m) => m.descriptor.name === "permit.checks"
     );
 
     const counts: Record<string, number> = {};
@@ -120,16 +120,20 @@ describe("permit OpenTelemetry", () => {
   });
 
   it("wraps a merged policy's check in its own span", async () => {
-    const policyA = createPolicy<TestContext, typeof resources, typeof actions>({
-      actions,
-      resources,
-      rules: { post: { read: deny(), write: deny() } },
-    });
-    const policyB = createPolicy<TestContext, typeof resources, typeof actions>({
-      actions,
-      resources,
-      rules: { post: { read: allow(), write: deny() } },
-    });
+    const policyA = createPolicy<TestContext, typeof resources, typeof actions>(
+      {
+        actions,
+        resources,
+        rules: { post: { read: deny(), write: deny() } },
+      }
+    );
+    const policyB = createPolicy<TestContext, typeof resources, typeof actions>(
+      {
+        actions,
+        resources,
+        rules: { post: { read: allow(), write: deny() } },
+      }
+    );
     const merged = mergePoliciesOr(policyA, policyB);
 
     await merged.can({ user: { id: "user-1" } }, "post:read", post);

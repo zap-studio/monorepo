@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "../../tests/_react.ts";
 import { useCopyToClipboard } from "./use-copy-to-clipboard.ts";
 
-const setClipboardSupport = (writeText: ((text: string) => Promise<void>) | undefined) => {
+const setClipboardSupport = (
+  writeText: ((text: string) => Promise<void>) | undefined
+) => {
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
     value: writeText ? { writeText } : undefined,

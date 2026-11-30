@@ -5,9 +5,8 @@
  * @module @zap-studio/cache/lfu
  */
 
-import type { EvictionPolicy } from "./types.ts";
-
 import { createFrequencyPolicy } from "./_frequency.ts";
+import type { EvictionPolicy } from "./types.ts";
 
 /**
  * Creates an LFU (least-frequently-used) eviction policy.
@@ -26,4 +25,5 @@ import { createFrequencyPolicy } from "./_frequency.ts";
  * const cache = createCache<string, number>(2, { policy: lfu() });
  * ```
  */
-export const lfu = <K>(): EvictionPolicy<K> => createFrequencyPolicy<K>("least");
+export const lfu = <K>(): EvictionPolicy<K> =>
+  createFrequencyPolicy<K>("least");

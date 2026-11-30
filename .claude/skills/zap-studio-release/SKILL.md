@@ -20,12 +20,12 @@ Releases are fully driven by CI. Nobody publishes from a laptop in the normal fl
 
 The config (`updateInternalDependencies: "patch"`, plus the `dependencyBumpRules` in `.bumpy/_config.json`) gives these results. They come from `bumpy status` on the real repo:
 
-| When this is bumped | `dependencies` dependents                                         | `peerDependencies` dependents                                                                                                                       |
-| ------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| any level           | `validation` → `env`, `fetch`, `permit`, `webhooks` get **patch** | —                                                                                                                                                   |
-| patch               | —                                                                 | nothing cascades                                                                                                                                    |
-| minor               | —                                                                 | `logger` → `fetch`, `permit`, `retry`, `webhooks` get **patch**; `store` → `store-react` and `webmcp` → `webmcp-react` get **patch**                |
-| major               | —                                                                 | dependents get **major** too: `logger@3` makes `fetch`, `permit`, `retry`, `webhooks` all major; `store` → `store-react`, `webmcp` → `webmcp-react` |
+| When this is bumped | `dependencies` dependents | `peerDependencies` dependents |
+| --- | --- | --- |
+| any level | `validation` → `env`, `fetch`, `permit`, `webhooks` get **patch** | — |
+| patch | — | nothing cascades |
+| minor | — | `logger` → `fetch`, `permit`, `retry`, `webhooks` get **patch**; `store` → `store-react` and `webmcp` → `webmcp-react` get **patch** |
+| major | — | dependents get **major** too: `logger@3` makes `fetch`, `permit`, `retry`, `webhooks` all major; `store` → `store-react`, `webmcp` → `webmcp-react` |
 
 Why the major case matters: a peer range `^2` no longer admits `3.0.0`, so bumpy has to release the dependent with a new range, and for a peer dependency that is a breaking change for its users. So a major on `logger` is really a major on five packages. Raise it with the user before you write a `major` bump file for `validation`, `logger`, `store` or `webmcp`, and say which packages it drags along.
 

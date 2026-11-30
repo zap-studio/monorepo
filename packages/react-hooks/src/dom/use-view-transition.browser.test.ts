@@ -15,7 +15,10 @@ describe("useViewTransition", () => {
   it("reports supported: true when startViewTransition exists", async () => {
     Object.defineProperty(document, "startViewTransition", {
       configurable: true,
-      value: vi.fn<(update: () => Promise<void> | void) => { finished: Promise<void> }>(),
+      value:
+        vi.fn<
+          (update: () => Promise<void> | void) => { finished: Promise<void> }
+        >(),
     });
 
     const { result } = await renderHook(() => useViewTransition());

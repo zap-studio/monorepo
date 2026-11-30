@@ -19,7 +19,9 @@ describe("useWindowMessage", () => {
     const { result } = await renderHook(() => useWindowMessage<string>());
 
     await act(async () => {
-      window.dispatchEvent(new MessageEvent("message", { data: "hello", origin: MESSAGE_ORIGIN }));
+      window.dispatchEvent(
+        new MessageEvent("message", { data: "hello", origin: MESSAGE_ORIGIN })
+      );
     });
 
     expect(result.current.lastMessage).toEqual({
@@ -30,18 +32,23 @@ describe("useWindowMessage", () => {
   });
 
   it("filters out messages from other origins when originFilter is set", async () => {
-    const { result } = await renderHook(() => useWindowMessage<string>(TRUSTED_ORIGIN));
+    const { result } = await renderHook(() =>
+      useWindowMessage<string>(TRUSTED_ORIGIN)
+    );
 
     await act(async () => {
       window.dispatchEvent(
-        new MessageEvent("message", { data: "untrusted", origin: "https://evil.example" }),
+        new MessageEvent("message", {
+          data: "untrusted",
+          origin: "https://evil.example",
+        })
       );
     });
     expect(result.current.lastMessage).toBeUndefined();
 
     await act(async () => {
       window.dispatchEvent(
-        new MessageEvent("message", { data: "trusted", origin: TRUSTED_ORIGIN }),
+        new MessageEvent("message", { data: "trusted", origin: TRUSTED_ORIGIN })
       );
     });
     expect(result.current.lastMessage?.data).toBe("trusted");
@@ -54,14 +61,17 @@ describe("useWindowMessage", () => {
     const { rerender, result } = await renderHook(
       ({ originFilter }: { originFilter: string | undefined }) =>
         useWindowMessage<string>(originFilter),
-      { initialProps: { originFilter: undefined as string | undefined } },
+      { initialProps: { originFilter: undefined as string | undefined } }
     );
 
     await rerender({ originFilter: TRUSTED_ORIGIN });
 
     await act(async () => {
       window.dispatchEvent(
-        new MessageEvent("message", { data: "untrusted", origin: "https://evil.example" }),
+        new MessageEvent("message", {
+          data: "untrusted",
+          origin: "https://evil.example",
+        })
       );
     });
 
@@ -70,7 +80,9 @@ describe("useWindowMessage", () => {
 
   it("records a messageerror event", async () => {
     const { result } = await renderHook(() => useWindowMessage<string>());
-    const errorEvent = new MessageEvent("messageerror", { origin: MESSAGE_ORIGIN });
+    const errorEvent = new MessageEvent("messageerror", {
+      origin: MESSAGE_ORIGIN,
+    });
 
     await act(async () => {
       window.dispatchEvent(errorEvent);
@@ -82,24 +94,34 @@ describe("useWindowMessage", () => {
   it("postMessage() forwards to the target window", async () => {
     const { result } = await renderHook(() => useWindowMessage<string>());
     const target = {
-      postMessage: (message: unknown, targetOrigin: string) => calls.push([message, targetOrigin]),
+      postMessage: (message: unknown, targetOrigin: string) =>
+        calls.push([message, targetOrigin]),
     };
     const calls: [unknown, string][] = [];
 
     await act(() => {
-      result.current.postMessage(asTestDouble<Window>(target), "hi", MESSAGE_ORIGIN);
+      result.current.postMessage(
+        asTestDouble<Window>(target),
+        "hi",
+        MESSAGE_ORIGIN
+      );
     });
 
     expect(calls).toEqual([["hi", MESSAGE_ORIGIN]]);
   });
 
   it("removes the message/messageerror listeners on unmount", async () => {
-    const { result, unmount } = await renderHook(() => useWindowMessage<string>());
+    const { result, unmount } = await renderHook(() =>
+      useWindowMessage<string>()
+    );
     await unmount();
 
     await act(async () => {
       window.dispatchEvent(
-        new MessageEvent("message", { data: "after-unmount", origin: MESSAGE_ORIGIN }),
+        new MessageEvent("message", {
+          data: "after-unmount",
+          origin: MESSAGE_ORIGIN,
+        })
       );
     });
 

@@ -8,7 +8,10 @@ export interface PopState {
 
 const FALLBACK_POP_STATE: PopState = { pathname: "/", state: null };
 
-const readPopState = (): PopState => ({ pathname: location.pathname, state: history.state });
+const readPopState = (): PopState => ({
+  pathname: location.pathname,
+  state: history.state,
+});
 
 const popStatesEqual = (a: PopState, b: PopState): boolean =>
   a.pathname === b.pathname && Object.is(a.state, b.state);

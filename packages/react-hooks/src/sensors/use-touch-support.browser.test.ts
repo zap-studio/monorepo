@@ -4,7 +4,10 @@ import { renderHook } from "../../tests/_react.ts";
 import { useTouchSupport } from "./use-touch-support.ts";
 
 const setMaxTouchPoints = (value: number) => {
-  Object.defineProperty(navigator, "maxTouchPoints", { configurable: true, value });
+  Object.defineProperty(navigator, "maxTouchPoints", {
+    configurable: true,
+    value,
+  });
 };
 
 describe("useTouchSupport", () => {

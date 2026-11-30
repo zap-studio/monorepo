@@ -55,7 +55,9 @@ interface BarcodeDetectionWindow {
  * calls this directly in the hook body on every render, including during
  * server-side rendering, not only inside an effect.
  */
-export const getBarcodeDetectorConstructor = (): BarcodeDetectorConstructor | undefined => {
+export const getBarcodeDetectorConstructor = ():
+  | BarcodeDetectorConstructor
+  | undefined => {
   if (typeof window === "undefined") {
     return undefined;
   }

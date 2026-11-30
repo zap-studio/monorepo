@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -27,7 +26,9 @@ export interface UseHoverResult<T extends HTMLElement> {
  * return <div ref={ref}>{hovered ? "Hovering" : "Not hovering"}</div>;
  * ```
  */
-export const useHover = <T extends HTMLElement = HTMLElement>(): UseHoverResult<T> => {
+export const useHover = <
+  T extends HTMLElement = HTMLElement,
+>(): UseHoverResult<T> => {
   const ref = useRef<T | null>(null);
   const [hovered, setHovered] = useState(false);
 

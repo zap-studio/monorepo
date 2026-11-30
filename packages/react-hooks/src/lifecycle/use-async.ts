@@ -1,5 +1,4 @@
 import type { DependencyList } from "react";
-
 import { useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
@@ -39,9 +38,12 @@ export interface UseAsyncState<T> {
  */
 export const useAsync = <T>(
   asyncFn: () => Promise<T>,
-  deps: DependencyList = [],
+  deps: DependencyList = []
 ): UseAsyncState<T> => {
-  const [state, setState] = useState<{ deps: DependencyList; value: UseAsyncState<T> }>({
+  const [state, setState] = useState<{
+    deps: DependencyList;
+    value: UseAsyncState<T>;
+  }>({
     deps,
     value: { loading: true },
   });
@@ -58,7 +60,7 @@ export const useAsync = <T>(
       setState((current) =>
         current.deps === deps && current.value.loading
           ? current
-          : { deps, value: { loading: true } },
+          : { deps, value: { loading: true } }
       );
       try {
         const data = await asyncFnRef.current();
@@ -70,7 +72,8 @@ export const useAsync = <T>(
           setState({
             deps,
             value: {
-              error: caught instanceof Error ? caught : new Error(String(caught)),
+              error:
+                caught instanceof Error ? caught : new Error(String(caught)),
               loading: false,
             },
           });

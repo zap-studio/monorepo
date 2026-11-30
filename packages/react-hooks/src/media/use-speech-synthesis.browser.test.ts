@@ -22,7 +22,7 @@ const installMockSpeechSynthesis = () => {
   const speak = vi.fn<(utterance: SpeechSynthesisUtterance) => void>(
     (utterance: SpeechSynthesisUtterance) => {
       utterance.dispatchEvent(new Event("start"));
-    },
+    }
   );
   const cancel = vi.fn<() => void>();
   Object.defineProperty(window, "speechSynthesis", {
@@ -75,7 +75,12 @@ describe("useSpeechSynthesis", () => {
     const voice = asTestDouble<SpeechSynthesisVoice>({});
 
     await act(async () => {
-      result.current.speak("hello", { lang: "fr-FR", pitch: 1.5, rate: 0.5, voice });
+      result.current.speak("hello", {
+        lang: "fr-FR",
+        pitch: 1.5,
+        rate: 0.5,
+        voice,
+      });
     });
 
     const [utterance] = speak.mock.calls[0] ?? [];
@@ -123,7 +128,7 @@ describe("useSpeechSynthesis", () => {
     await expect(
       act(() => {
         result.current.speak("hello");
-      }),
+      })
     ).resolves.not.toThrow();
     expect(result.current.speaking).toBe(false);
   });
@@ -151,7 +156,7 @@ describe("useSpeechSynthesis", () => {
     await expect(
       act(() => {
         result.current.cancel();
-      }),
+      })
     ).resolves.not.toThrow();
   });
 

@@ -1,5 +1,4 @@
 import type { WebStorageResult } from "./_web-storage.ts";
-
 import { useWebStorage } from "./_web-storage.ts";
 
 export type { SetStoredValue } from "./_web-storage.ts";
@@ -24,5 +23,8 @@ const getLocalStorage = (): Storage => window.localStorage;
  * const [theme, setTheme, clearTheme, themeError] = useLocalStorage("theme", "light");
  * ```
  */
-export const useLocalStorage = <T>(key: string, initialValue: T): UseLocalStorageResult<T> =>
+export const useLocalStorage = <T>(
+  key: string,
+  initialValue: T
+): UseLocalStorageResult<T> =>
   useWebStorage(getLocalStorage, key, initialValue);

@@ -29,7 +29,10 @@ const parseCombo = (combo: string): ParsedCombo => {
     alt: parts.includes("alt"),
     ctrl: parts.includes("ctrl") || parts.includes("control"),
     key,
-    meta: parts.includes("meta") || parts.includes("cmd") || parts.includes("command"),
+    meta:
+      parts.includes("meta") ||
+      parts.includes("cmd") ||
+      parts.includes("command"),
     shift: parts.includes("shift"),
   };
 };
@@ -61,7 +64,10 @@ const matchesCombo = (event: KeyboardEvent, combo: ParsedCombo): boolean =>
  * useHotkeys({ "ctrl+s": save, "shift+enter": submit }, { preventDefault: true });
  * ```
  */
-export const useHotkeys = (bindings: HotkeyBindings, options: UseHotkeysOptions = {}): void => {
+export const useHotkeys = (
+  bindings: HotkeyBindings,
+  options: UseHotkeysOptions = {}
+): void => {
   const { enabled = true, preventDefault = false } = options;
   const bindingsRef = useRef(bindings);
   useIsomorphicLayoutEffect(() => {

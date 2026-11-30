@@ -1,8 +1,5 @@
 import type { Logger } from "@zap-studio/logger";
-
 import { describe, expect, it, vi } from "vitest";
-
-import type { RetryPolicy } from "./types.ts";
 
 import {
   createCustomTerminalPolicy,
@@ -11,6 +8,7 @@ import {
 } from "./_sequence-policy.ts";
 import { defaultSleep, runRetryPolicy } from "./base-policy.ts";
 import { AbortError, RetryError } from "./errors.ts";
+import type { RetryPolicy } from "./types.ts";
 
 // SAFETY: one place to cast test doubles and fake fixtures to a type they do not
 // fully match. This keeps `as unknown as X` chains out of the test body.
@@ -77,8 +75,12 @@ describe("defaultSleep", () => {
 
 describe("throw mode (runRetryPolicy default)", () => {
   it("returns successful execution result without retrying", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
 
     const result = await runRetryPolicy(policy, execute);
 
@@ -92,7 +94,9 @@ describe("throw mode (runRetryPolicy default)", () => {
       { delayMs: 10, reason: "retry", shouldRetry: true },
       { delayMs: 20, reason: "retry", shouldRetry: true },
     ]);
-    const sleep = vi.fn<(delayMs: number) => Promise<void>>().mockResolvedValue();
+    const sleep = vi
+      .fn<(delayMs: number) => Promise<void>>()
+      .mockResolvedValue();
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail-1"));
     execute.mockRejectedValueOnce(new Error("fail-2"));
@@ -132,7 +136,9 @@ describe("throw mode (runRetryPolicy default)", () => {
 
   it("uses default sleep when delay is positive and no custom sleep is provided", async () => {
     vi.useFakeTimers();
-    const policy = createSequencePolicy([{ delayMs: 25, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 25, reason: "retry", shouldRetry: true },
+    ]);
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
@@ -144,19 +150,25 @@ describe("throw mode (runRetryPolicy default)", () => {
   });
 
   it("throws immediately when signal is already aborted", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
     const controller = new AbortController();
     controller.abort(new Error(ABORTED_BEFORE_START_MESSAGE));
 
-    await expect(runRetryPolicy(policy, execute, { signal: controller.signal })).rejects.toThrow(
-      ABORTED_BEFORE_START_MESSAGE,
-    );
+    await expect(
+      runRetryPolicy(policy, execute, { signal: controller.signal })
+    ).rejects.toThrow(ABORTED_BEFORE_START_MESSAGE);
     expect(execute).not.toHaveBeenCalled();
   });
 
   it("throws when signal aborts while waiting between retries", async () => {
-    const policy = createSequencePolicy([{ delayMs: 50, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 50, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
@@ -172,7 +184,9 @@ describe("throw mode (runRetryPolicy default)", () => {
   });
 
   it("covers immediate abort check during abort-aware sleep", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
       .mockRejectedValue(new Error("fail"));
@@ -184,35 +198,47 @@ describe("throw mode (runRetryPolicy default)", () => {
         return readCount >= 3;
       },
       addEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
       reason: "abort-immediate-sleep-check",
       removeEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
     });
 
-    await expect(runRetryPolicy(policy, execute, { signal: fakeSignal })).rejects.toThrow(
-      "abort-immediate-sleep-check",
-    );
+    await expect(
+      runRetryPolicy(policy, execute, { signal: fakeSignal })
+    ).rejects.toThrow("abort-immediate-sleep-check");
   });
 
   it("propagates sync sleep failure before abort listener registration", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
       .mockRejectedValue(new Error("fail"));
-    const sleep = vi.fn<(delayMs: number) => Promise<void>>().mockImplementation(() => {
-      throw new Error("sleep-sync-fail");
-    });
+    const sleep = vi
+      .fn<(delayMs: number) => Promise<void>>()
+      .mockImplementation(() => {
+        throw new Error("sleep-sync-fail");
+      });
 
     await expect(
-      runRetryPolicy(policy, execute, { signal: controller.signal, sleep }),
+      runRetryPolicy(policy, execute, { signal: controller.signal, sleep })
     ).rejects.toThrow("sleep-sync-fail");
   });
 
   it("rethrows a rejection immediately when it fails policy.isKnownError, bypassing retry", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockRejectedValue("not-an-error");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockRejectedValue("not-an-error");
 
     await expect(runRetryPolicy(policy, execute)).rejects.toBe("not-an-error");
     expect(execute).toHaveBeenCalledTimes(1);
@@ -242,8 +268,12 @@ describe("result mode (throwOnExhausted: false): success paths", () => {
   });
 
   it("returns success result object on first success", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
 
     const result = await runRetryPolicy(policy, execute, {
       throwOnExhausted: false,
@@ -253,8 +283,12 @@ describe("result mode (throwOnExhausted: false): success paths", () => {
   });
 
   it("retries with positive delay and custom sleep until success", async () => {
-    const policy = createSequencePolicy([{ delayMs: 15, reason: "retry", shouldRetry: true }]);
-    const sleep = vi.fn<(delayMs: number) => Promise<void>>().mockResolvedValue();
+    const policy = createSequencePolicy([
+      { delayMs: 15, reason: "retry", shouldRetry: true },
+    ]);
+    const sleep = vi
+      .fn<(delayMs: number) => Promise<void>>()
+      .mockResolvedValue();
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
@@ -271,9 +305,13 @@ describe("result mode (throwOnExhausted: false): success paths", () => {
   });
 
   it("retries with signal and positive delay until success", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
-    const sleep = vi.fn<(delayMs: number) => Promise<void>>().mockResolvedValue();
+    const sleep = vi
+      .fn<(delayMs: number) => Promise<void>>()
+      .mockResolvedValue();
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
@@ -289,7 +327,9 @@ describe("result mode (throwOnExhausted: false): success paths", () => {
   });
 
   it("retries with signal and zero delay until success", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail"));
@@ -308,8 +348,12 @@ describe("result mode (throwOnExhausted: false): success paths", () => {
 
 describe("result mode (throwOnExhausted: false): abort before and during execution", () => {
   it("returns terminal result when signal is already aborted", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
     const controller = new AbortController();
     controller.abort(ABORTED_BEFORE_START_MESSAGE);
 
@@ -326,17 +370,25 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
   });
 
   it("preserves AbortError reason instance in abort result", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
     const abortError = new AbortError("already-aborted");
 
     const fakeSignal = asTestDouble<AbortSignal>({
       aborted: true,
       addEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
       reason: abortError,
       removeEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -349,13 +401,17 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
   });
 
   it("returns terminal result when signal is aborted during execute", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
 
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockImplementation(() => {
-      controller.abort("aborted-during-execute");
-      return Promise.reject(new Error("failed"));
-    });
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockImplementation(() => {
+        controller.abort("aborted-during-execute");
+        return Promise.reject(new Error("failed"));
+      });
 
     const result = await runRetryPolicy(policy, execute, {
       signal: controller.signal,
@@ -369,8 +425,12 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
   });
 
   it("normalizes non-serializable abort reasons to fallback message", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
     const circular: CircularFixture = {};
     circular.self = circular;
     const controller = new AbortController();
@@ -388,15 +448,23 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
   });
 
   it("handles undefined abort reason fallback message", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
 
     const fakeSignal = asTestDouble<AbortSignal>({
       aborted: true,
       addEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
       removeEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -413,7 +481,9 @@ describe("result mode (throwOnExhausted: false): abort before and during executi
 
 describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, and non-retryable failures", () => {
   it("returns failure result when signal aborts during backoff sleep", async () => {
-    const policy = createSequencePolicy([{ delayMs: 50, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 50, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
@@ -435,7 +505,9 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
   });
 
   it("rethrows non-abort sleep errors", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const controller = new AbortController();
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
@@ -449,16 +521,20 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
         signal: controller.signal,
         sleep,
         throwOnExhausted: false,
-      }),
+      })
     ).rejects.toThrow("sleep-fail");
   });
 
   it("returns abort result from waitForDelay catch path", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
       .mockRejectedValue(new Error("fail"));
-    const sleep = vi.fn<(delayMs: number) => Promise<void>>().mockResolvedValue();
+    const sleep = vi
+      .fn<(delayMs: number) => Promise<void>>()
+      .mockResolvedValue();
 
     let readCount = 0;
     const fakeSignal = asTestDouble<AbortSignal>({
@@ -467,10 +543,14 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
         return readCount >= 3;
       },
       addEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
       reason: "aborted-from-wait-catch",
       removeEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -486,7 +566,9 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
   });
 
   it("returns abort result when the signal aborts during the delay race itself", async () => {
-    const policy = createSequencePolicy([{ delayMs: 10, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 10, reason: "retry", shouldRetry: true },
+    ]);
     const execute = vi
       .fn<(attempt: number) => Promise<string>>()
       .mockRejectedValue(new Error("fail"));
@@ -498,11 +580,13 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
         (_type: string, listener: () => void) => {
           fakeSignal.aborted = true;
           listener();
-        },
+        }
       ),
       reason: "aborted-during-wait-race",
       removeEventListener:
-        vi.fn<(type: string, listener: EventListenerOrEventListenerObject) => void>(),
+        vi.fn<
+          (type: string, listener: EventListenerOrEventListenerObject) => void
+        >(),
     });
 
     const result = await runRetryPolicy(policy, execute, {
@@ -518,9 +602,13 @@ describe("result mode (throwOnExhausted: false): backoff aborts, sleep errors, a
   });
 
   it("returns a wrapped failure result immediately when it fails policy.isKnownError, bypassing retry", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
     const notAnError = { message: "plain-object-rejection" };
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockRejectedValue(notAnError);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockRejectedValue(notAnError);
 
     const result = await runRetryPolicy(policy, execute, {
       throwOnExhausted: false,
@@ -547,7 +635,9 @@ describe("logging", () => {
     execute.mockRejectedValueOnce(new Error("fail-1"));
     execute.mockRejectedValueOnce(new Error("fail-2"));
 
-    await expect(runRetryPolicy(policy, execute, { logger })).rejects.toBeInstanceOf(RetryError);
+    await expect(
+      runRetryPolicy(policy, execute, { logger })
+    ).rejects.toBeInstanceOf(RetryError);
 
     expect(logger.calls).toStrictEqual([
       {
@@ -603,13 +693,17 @@ describe("logging", () => {
 
   it("logs an abort at debug when the signal is already aborted", async () => {
     const logger = createRecordingLogger();
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
-    const execute = vi.fn<(attempt: number) => Promise<string>>().mockResolvedValue("ok");
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
+    const execute = vi
+      .fn<(attempt: number) => Promise<string>>()
+      .mockResolvedValue("ok");
     const controller = new AbortController();
     controller.abort(new Error("stop"));
 
     await expect(
-      runRetryPolicy(policy, execute, { logger, signal: controller.signal }),
+      runRetryPolicy(policy, execute, { logger, signal: controller.signal })
     ).rejects.toBeInstanceOf(AbortError);
 
     expect(logger.calls).toStrictEqual([
@@ -622,7 +716,9 @@ describe("logging", () => {
   });
 
   it("does not log anything when no logger is provided", async () => {
-    const policy = createSequencePolicy([{ delayMs: 0, reason: "retry", shouldRetry: true }]);
+    const policy = createSequencePolicy([
+      { delayMs: 0, reason: "retry", shouldRetry: true },
+    ]);
     const execute = vi.fn<(attempt: number) => Promise<string>>();
     execute.mockRejectedValueOnce(new Error("fail"));
     execute.mockResolvedValueOnce("ok");
@@ -696,7 +792,9 @@ describe("test helpers", () => {
     });
 
     it("repeats the last decision once the sequence is exhausted", () => {
-      const policy = createSequencePolicy([{ delayMs: 5, reason: "retry", shouldRetry: true }]);
+      const policy = createSequencePolicy([
+        { delayMs: 5, reason: "retry", shouldRetry: true },
+      ]);
       const input = {
         attempt: 1,
         error: new Error("boom"),
@@ -727,7 +825,7 @@ describe("test helpers", () => {
 
     it("fails the test when given a success result", () => {
       expect(() => expectFailureResult({ ok: true, value: "done" })).toThrow(
-        "Expected failure result",
+        "Expected failure result"
       );
     });
   });

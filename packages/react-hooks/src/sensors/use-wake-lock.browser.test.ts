@@ -13,7 +13,10 @@ const createSentinelMock = () => {
     sentinel.dispatchEvent(new Event("release"));
   });
 
-  Object.defineProperty(sentinel, "released", { configurable: true, get: () => released });
+  Object.defineProperty(sentinel, "released", {
+    configurable: true,
+    get: () => released,
+  });
   Object.defineProperty(sentinel, "release", {
     configurable: true,
     value: release,
@@ -23,7 +26,7 @@ const createSentinelMock = () => {
 };
 
 const setNavigatorWakeLock = (
-  request: ((type: "screen") => Promise<WakeLockSentinel>) | undefined,
+  request: ((type: "screen") => Promise<WakeLockSentinel>) | undefined
 ) => {
   Object.defineProperty(navigator, "wakeLock", {
     configurable: true,

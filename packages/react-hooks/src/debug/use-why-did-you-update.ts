@@ -26,8 +26,13 @@ const noop = (): void => {};
  * }
  * ```
  */
-export const useWhyDidYouUpdate = (name: string, props: Record<string, unknown>): void => {
-  const previousPropsRef = useRef<Record<string, unknown> | undefined>(undefined);
+export const useWhyDidYouUpdate = (
+  name: string,
+  props: Record<string, unknown>
+): void => {
+  const previousPropsRef = useRef<Record<string, unknown> | undefined>(
+    undefined
+  );
   const skip = isProductionBuild();
 
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- no deps array on purpose: this effect must compare props on every render, not just when some dependency changes. The rule cannot see that intent because the callback sits behind `skip ? noop : ...`, not a plain arrow function.
@@ -38,7 +43,10 @@ export const useWhyDidYouUpdate = (name: string, props: Record<string, unknown>)
           const previousProps = previousPropsRef.current;
           if (previousProps) {
             const changed: Record<string, ChangedProp> = {};
-            const keys = new Set([...Object.keys(previousProps), ...Object.keys(props)]);
+            const keys = new Set([
+              ...Object.keys(previousProps),
+              ...Object.keys(props),
+            ]);
             for (const key of keys) {
               if (!Object.is(previousProps[key], props[key])) {
                 changed[key] = { from: previousProps[key], to: props[key] };
@@ -50,6 +58,6 @@ export const useWhyDidYouUpdate = (name: string, props: Record<string, unknown>)
           }
 
           previousPropsRef.current = props;
-        },
+        }
   );
 };

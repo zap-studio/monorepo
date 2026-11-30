@@ -22,7 +22,7 @@ const readHash = (): string => location.hash;
  */
 export const useHashState = (): [string, SetHash] => {
   const [hash, setHashState] = useState<string>(() =>
-    typeof window === "undefined" ? "" : readHash(),
+    typeof window === "undefined" ? "" : readHash()
   );
   const hashRef = useRef(hash);
   useEffect(() => {

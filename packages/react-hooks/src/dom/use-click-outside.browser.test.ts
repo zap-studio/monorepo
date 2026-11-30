@@ -10,7 +10,9 @@ describe("useClickOutside", () => {
     const outside = document.createElement("span");
     document.body.append(inside, outside);
 
-    const { result } = await renderHook(() => useClickOutside<HTMLDivElement>(onOutside));
+    const { result } = await renderHook(() =>
+      useClickOutside<HTMLDivElement>(onOutside)
+    );
     result.current.current = inside;
 
     outside.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
@@ -27,7 +29,9 @@ describe("useClickOutside", () => {
     inside.append(child);
     document.body.append(inside);
 
-    const { result } = await renderHook(() => useClickOutside<HTMLDivElement>(onOutside));
+    const { result } = await renderHook(() =>
+      useClickOutside<HTMLDivElement>(onOutside)
+    );
     result.current.current = inside;
 
     child.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
@@ -42,7 +46,9 @@ describe("useClickOutside", () => {
     const outside = document.createElement("span");
     document.body.append(inside, outside);
 
-    const { result } = await renderHook(() => useClickOutside<HTMLDivElement>(onOutside));
+    const { result } = await renderHook(() =>
+      useClickOutside<HTMLDivElement>(onOutside)
+    );
     result.current.current = inside;
 
     outside.dispatchEvent(new TouchEvent("touchstart", { bubbles: true }));
@@ -66,7 +72,9 @@ describe("useClickOutside", () => {
     const inside = document.createElement("div");
     document.body.append(inside);
 
-    const { result } = await renderHook(() => useClickOutside<HTMLDivElement>(onOutside));
+    const { result } = await renderHook(() =>
+      useClickOutside<HTMLDivElement>(onOutside)
+    );
     result.current.current = inside;
 
     const event = new MouseEvent("mousedown", { bubbles: true });
@@ -84,9 +92,12 @@ describe("useClickOutside", () => {
     document.body.append(outside);
 
     const { rerender, result } = await renderHook(
-      ({ onOutside }: { onOutside: (event: MouseEvent | TouchEvent) => void }) =>
-        useClickOutside<HTMLDivElement>(onOutside),
-      { initialProps: { onOutside: first } },
+      ({
+        onOutside,
+      }: {
+        onOutside: (event: MouseEvent | TouchEvent) => void;
+      }) => useClickOutside<HTMLDivElement>(onOutside),
+      { initialProps: { onOutside: first } }
     );
     result.current.current = document.createElement("div");
 
@@ -103,7 +114,9 @@ describe("useClickOutside", () => {
     const outside = document.createElement("span");
     document.body.append(outside);
 
-    const { result, unmount } = await renderHook(() => useClickOutside<HTMLDivElement>(onOutside));
+    const { result, unmount } = await renderHook(() =>
+      useClickOutside<HTMLDivElement>(onOutside)
+    );
     result.current.current = document.createElement("div");
     await unmount();
 

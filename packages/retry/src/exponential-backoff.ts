@@ -5,9 +5,12 @@
  */
 
 import type { JitterMode, JitterOptions } from "./jitter.ts";
-import type { RetryDecision, RetryDecisionInput, RetryPolicy } from "./types.ts";
-
 import { applyJitter } from "./jitter.ts";
+import type {
+  RetryDecision,
+  RetryDecisionInput,
+  RetryPolicy,
+} from "./types.ts";
 
 /**
  * Configuration for `exponentialBackoff(...)`.
@@ -50,7 +53,9 @@ export interface ExponentialBackoffOptions {
  *   maxDelayMs: 2_000,
  * });
  */
-export const exponentialBackoff = (options: ExponentialBackoffOptions): RetryPolicy => {
+export const exponentialBackoff = (
+  options: ExponentialBackoffOptions
+): RetryPolicy => {
   const { maxAttempts, baseDelayMs, maxDelayMs, jitter } = options;
 
   return {

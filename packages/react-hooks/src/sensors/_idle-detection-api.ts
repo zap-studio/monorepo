@@ -29,7 +29,9 @@ interface IdleDetectionWindow {
  * reads this directly in the hook body on every render, including
  * server-side rendering, not only inside an effect.
  */
-export const getIdleDetectorConstructor = (): IdleDetectorConstructor | undefined => {
+export const getIdleDetectorConstructor = ():
+  | IdleDetectorConstructor
+  | undefined => {
   if (typeof window === "undefined") {
     return undefined;
   }

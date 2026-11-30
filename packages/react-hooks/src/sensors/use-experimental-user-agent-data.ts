@@ -19,15 +19,28 @@ interface NavigatorWithUserAgentData extends Navigator {
 
 const subscribe = () => () => {};
 
-const brandsEqual = (a: readonly UserAgentDataBrand[], b: readonly UserAgentDataBrand[]): boolean =>
+const brandsEqual = (
+  a: readonly UserAgentDataBrand[],
+  b: readonly UserAgentDataBrand[]
+): boolean =>
   a.length === b.length &&
-  a.every((brand, index) => brand.brand === b[index]?.brand && brand.version === b[index]?.version);
+  a.every(
+    (brand, index) =>
+      brand.brand === b[index]?.brand && brand.version === b[index]?.version
+  );
 
-const dataEqual = (a: UserAgentData | undefined, b: UserAgentData | undefined): boolean => {
+const dataEqual = (
+  a: UserAgentData | undefined,
+  b: UserAgentData | undefined
+): boolean => {
   if (a === undefined || b === undefined) {
     return a === b;
   }
-  return a.mobile === b.mobile && a.platform === b.platform && brandsEqual(a.brands, b.brands);
+  return (
+    a.mobile === b.mobile &&
+    a.platform === b.platform &&
+    brandsEqual(a.brands, b.brands)
+  );
 };
 
 /**

@@ -14,10 +14,13 @@ export const useMediaQueryMatch = (query: string): boolean => {
         mediaQueryList.removeEventListener("change", onStoreChange);
       };
     },
-    [query],
+    [query]
   );
 
-  const getSnapshot = useCallback(() => window.matchMedia(query).matches, [query]);
+  const getSnapshot = useCallback(
+    () => window.matchMedia(query).matches,
+    [query]
+  );
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };

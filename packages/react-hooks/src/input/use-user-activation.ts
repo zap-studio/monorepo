@@ -6,14 +6,20 @@ export interface UserActivationState {
   isActive: boolean;
 }
 
-const FALLBACK_STATE: UserActivationState = { hasBeenActive: false, isActive: false };
+const FALLBACK_STATE: UserActivationState = {
+  hasBeenActive: false,
+  isActive: false,
+};
 
 const readState = (): UserActivationState => {
   const activation: UserActivation | undefined = navigator.userActivation;
   if (activation === undefined) {
     return FALLBACK_STATE;
   }
-  return { hasBeenActive: activation.hasBeenActive, isActive: activation.isActive };
+  return {
+    hasBeenActive: activation.hasBeenActive,
+    isActive: activation.isActive,
+  };
 };
 
 const statesEqual = (a: UserActivationState, b: UserActivationState): boolean =>

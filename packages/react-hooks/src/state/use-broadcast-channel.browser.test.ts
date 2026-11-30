@@ -15,7 +15,9 @@ describe("useBroadcastChannel", () => {
   it("reports supported: false and postMessage() no-ops when BroadcastChannel is unsupported", async () => {
     Reflect.deleteProperty(globalThis, "BroadcastChannel");
 
-    const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
+    const { result } = await renderHook(() =>
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
+    );
 
     expect(result.current.supported).toBe(false);
     expect(() => {
@@ -25,7 +27,9 @@ describe("useBroadcastChannel", () => {
   });
 
   it("reports supported: true and starts with no lastMessage", async () => {
-    const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
+    const { result } = await renderHook(() =>
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
+    );
 
     expect(result.current.supported).toBe(true);
     expect(result.current.lastMessage).toBeUndefined();
@@ -33,7 +37,9 @@ describe("useBroadcastChannel", () => {
 
   it("receives a message posted from another channel instance with the same name", async () => {
     const sender = new BroadcastChannel(TEST_CHANNEL_NAME);
-    const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
+    const { result } = await renderHook(() =>
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
+    );
 
     await act(() => {
       sender.postMessage("hello");
@@ -47,7 +53,9 @@ describe("useBroadcastChannel", () => {
 
   it("does not receive messages posted to a differently-named channel", async () => {
     const sender = new BroadcastChannel("other-channel");
-    const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
+    const { result } = await renderHook(() =>
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
+    );
 
     await act(async () => {
       sender.postMessage("hello");
@@ -68,10 +76,12 @@ describe("useBroadcastChannel", () => {
         },
         {
           once: true,
-        },
+        }
       );
     });
-    const { result } = await renderHook(() => useBroadcastChannel<string>(TEST_CHANNEL_NAME));
+    const { result } = await renderHook(() =>
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
+    );
 
     await act(() => {
       result.current.postMessage("from-hook");
@@ -84,7 +94,7 @@ describe("useBroadcastChannel", () => {
   it("re-opens the channel when name changes", async () => {
     const { rerender, result } = await renderHook(
       ({ name }: { name: string }) => useBroadcastChannel<string>(name),
-      { initialProps: { name: "channel-a" } },
+      { initialProps: { name: "channel-a" } }
     );
 
     const senderA = new BroadcastChannel("channel-a");
@@ -118,7 +128,7 @@ describe("useBroadcastChannel", () => {
 
   it("closes the channel on unmount", async () => {
     const { result, unmount } = await renderHook(() =>
-      useBroadcastChannel<string>(TEST_CHANNEL_NAME),
+      useBroadcastChannel<string>(TEST_CHANNEL_NAME)
     );
     await unmount();
 

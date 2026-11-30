@@ -5,19 +5,18 @@ import type {
   OpenFilePickerOptions,
   SaveFilePickerOptions,
 } from "./_file-system-access-api.ts";
-
 import { getFileSystemAccess } from "./_file-system-access-api.ts";
 
 /** The shape returned by `useFilePicker`. */
 export interface UseFilePickerResult {
   showDirectoryPicker: (
-    options?: DirectoryPickerOptions,
+    options?: DirectoryPickerOptions
   ) => Promise<FileSystemDirectoryHandle | undefined>;
   showOpenFilePicker: (
-    options?: OpenFilePickerOptions,
+    options?: OpenFilePickerOptions
   ) => Promise<FileSystemFileHandle[] | undefined>;
   showSaveFilePicker: (
-    options?: SaveFilePickerOptions,
+    options?: SaveFilePickerOptions
   ) => Promise<FileSystemFileHandle | undefined>;
   supported: boolean;
 }
@@ -44,7 +43,9 @@ export const useFilePicker = (): UseFilePickerResult => {
   const supported = Boolean(getFileSystemAccess().showOpenFilePicker);
 
   const showOpenFilePicker = useCallback(
-    async (options?: OpenFilePickerOptions): Promise<FileSystemFileHandle[] | undefined> => {
+    async (
+      options?: OpenFilePickerOptions
+    ): Promise<FileSystemFileHandle[] | undefined> => {
       const picker = getFileSystemAccess().showOpenFilePicker;
       if (!picker) {
         return undefined;
@@ -58,11 +59,13 @@ export const useFilePicker = (): UseFilePickerResult => {
         throw error;
       }
     },
-    [],
+    []
   );
 
   const showSaveFilePicker = useCallback(
-    async (options?: SaveFilePickerOptions): Promise<FileSystemFileHandle | undefined> => {
+    async (
+      options?: SaveFilePickerOptions
+    ): Promise<FileSystemFileHandle | undefined> => {
       const picker = getFileSystemAccess().showSaveFilePicker;
       if (!picker) {
         return undefined;
@@ -76,11 +79,13 @@ export const useFilePicker = (): UseFilePickerResult => {
         throw error;
       }
     },
-    [],
+    []
   );
 
   const showDirectoryPicker = useCallback(
-    async (options?: DirectoryPickerOptions): Promise<FileSystemDirectoryHandle | undefined> => {
+    async (
+      options?: DirectoryPickerOptions
+    ): Promise<FileSystemDirectoryHandle | undefined> => {
       const picker = getFileSystemAccess().showDirectoryPicker;
       if (!picker) {
         return undefined;
@@ -94,11 +99,16 @@ export const useFilePicker = (): UseFilePickerResult => {
         throw error;
       }
     },
-    [],
+    []
   );
 
   return useMemo(
-    () => ({ showDirectoryPicker, showOpenFilePicker, showSaveFilePicker, supported }),
-    [showDirectoryPicker, showOpenFilePicker, showSaveFilePicker, supported],
+    () => ({
+      showDirectoryPicker,
+      showOpenFilePicker,
+      showSaveFilePicker,
+      supported,
+    }),
+    [showDirectoryPicker, showOpenFilePicker, showSaveFilePicker, supported]
   );
 };

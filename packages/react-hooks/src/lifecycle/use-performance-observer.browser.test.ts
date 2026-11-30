@@ -41,7 +41,7 @@ describe("usePerformanceObserver", () => {
     installMockPerformanceObserver();
 
     const { result } = await renderHook(() =>
-      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] }),
+      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] })
     );
 
     expect(result.current.supported).toBe(true);
@@ -49,7 +49,7 @@ describe("usePerformanceObserver", () => {
 
   it("reports supported: false when PerformanceObserver is unavailable", async () => {
     const { result } = await renderHook(() =>
-      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] }),
+      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] })
     );
 
     expect(result.current.supported).toBe(false);
@@ -66,7 +66,9 @@ describe("usePerformanceObserver", () => {
   it("calls the callback with the entry list and observer", async () => {
     installMockPerformanceObserver();
     const callback = vi.fn<PerformanceObserverCallback>();
-    await renderHook(() => usePerformanceObserver(callback, { entryTypes: ["longtask"] }));
+    await renderHook(() =>
+      usePerformanceObserver(callback, { entryTypes: ["longtask"] })
+    );
 
     const observer = MockPerformanceObserver.instances[0];
     assert(observer);
@@ -83,8 +85,9 @@ describe("usePerformanceObserver", () => {
     const firstCallback = vi.fn<PerformanceObserverCallback>();
     const secondCallback = vi.fn<PerformanceObserverCallback>();
     const { rerender } = await renderHook(
-      ({ callback }) => usePerformanceObserver(callback, { entryTypes: ["longtask"] }),
-      { initialProps: { callback: firstCallback } },
+      ({ callback }) =>
+        usePerformanceObserver(callback, { entryTypes: ["longtask"] }),
+      { initialProps: { callback: firstCallback } }
     );
 
     await rerender({ callback: secondCallback });
@@ -93,7 +96,7 @@ describe("usePerformanceObserver", () => {
     await act(() => {
       observer.callback(
         asTestDouble<PerformanceObserverEntryList>({}),
-        asTestDouble<PerformanceObserver>(observer),
+        asTestDouble<PerformanceObserver>(observer)
       );
     });
 
@@ -104,7 +107,7 @@ describe("usePerformanceObserver", () => {
   it("disconnects the observer on unmount", async () => {
     installMockPerformanceObserver();
     const { unmount } = await renderHook(() =>
-      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] }),
+      usePerformanceObserver(vi.fn(), { entryTypes: ["longtask"] })
     );
 
     await unmount();
@@ -119,7 +122,7 @@ describe("usePerformanceObserver option stability", () => {
     MockPerformanceObserver.instances.length = 0;
 
     const { rerender } = await renderHook(() =>
-      usePerformanceObserver(() => {}, { buffered: true, entryTypes: ["mark"] }),
+      usePerformanceObserver(() => {}, { buffered: true, entryTypes: ["mark"] })
     );
 
     expect(MockPerformanceObserver.instances).toHaveLength(1);
@@ -135,8 +138,9 @@ describe("usePerformanceObserver option stability", () => {
     MockPerformanceObserver.instances.length = 0;
 
     const { rerender } = await renderHook(
-      ({ type }: { type: string }) => usePerformanceObserver(() => {}, { type }),
-      { initialProps: { type: "mark" } },
+      ({ type }: { type: string }) =>
+        usePerformanceObserver(() => {}, { type }),
+      { initialProps: { type: "mark" } }
     );
 
     expect(MockPerformanceObserver.instances).toHaveLength(1);

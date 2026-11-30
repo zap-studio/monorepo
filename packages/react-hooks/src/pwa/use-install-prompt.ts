@@ -2,7 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
-  readonly userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+  readonly userChoice: Promise<{
+    outcome: "accepted" | "dismissed";
+    platform: string;
+  }>;
 }
 
 /** The shape returned by `useInstallPrompt`. */
@@ -49,12 +52,17 @@ export const useInstallPrompt = (): UseInstallPromptResult => {
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt
+      );
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
 
-  const promptInstall = useCallback(async (): Promise<"accepted" | "dismissed" | "unavailable"> => {
+  const promptInstall = useCallback(async (): Promise<
+    "accepted" | "dismissed" | "unavailable"
+  > => {
     const beforeInstallEvent = beforeInstallEventRef.current;
     if (!beforeInstallEvent) {
       return "unavailable";

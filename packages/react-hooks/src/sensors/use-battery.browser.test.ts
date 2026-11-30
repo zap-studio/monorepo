@@ -1,13 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { BatteryManager } from "./use-battery.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { BatteryManager } from "./use-battery.ts";
 import { useBattery } from "./use-battery.ts";
 
 const createBatteryMock = (
-  initial: Pick<BatteryManager, "charging" | "chargingTime" | "dischargingTime" | "level">,
+  initial: Pick<
+    BatteryManager,
+    "charging" | "chargingTime" | "dischargingTime" | "level"
+  >
 ) => {
   const battery = asTestDouble<BatteryManager>(new EventTarget());
   let state = { ...initial };
@@ -28,7 +30,9 @@ const createBatteryMock = (
   };
 };
 
-const setNavigatorGetBattery = (getBattery: (() => Promise<BatteryManager>) | undefined) => {
+const setNavigatorGetBattery = (
+  getBattery: (() => Promise<BatteryManager>) | undefined
+) => {
   Object.defineProperty(navigator, "getBattery", {
     configurable: true,
     value: getBattery,

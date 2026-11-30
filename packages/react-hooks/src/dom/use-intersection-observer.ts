@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -38,14 +37,16 @@ const isSupported = (): boolean => typeof IntersectionObserver !== "undefined";
  * ```
  */
 export const useIntersectionObserver = <T extends Element = HTMLElement>(
-  options?: IntersectionObserverInit,
+  options?: IntersectionObserverInit
 ): UseIntersectionObserverResult<T> => {
   const ref = useRef<T | null>(null);
   const optionsRef = useRef(options);
   useEffect(() => {
     optionsRef.current = options;
   });
-  const [entry, setEntry] = useState<IntersectionObserverEntry | undefined>(undefined);
+  const [entry, setEntry] = useState<IntersectionObserverEntry | undefined>(
+    undefined
+  );
 
   const [element, setElement] = useState<T | null>(null);
   useIsomorphicLayoutEffect(() => {
@@ -53,7 +54,9 @@ export const useIntersectionObserver = <T extends Element = HTMLElement>(
   });
 
   const { root, rootMargin, threshold } = options ?? {};
-  const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : threshold;
+  const thresholdKey = Array.isArray(threshold)
+    ? threshold.join(",")
+    : threshold;
 
   useEffect(() => {
     if (!isSupported() || !element) {
@@ -73,4 +76,5 @@ export const useIntersectionObserver = <T extends Element = HTMLElement>(
   return { entry, inView: entry?.isIntersecting ?? false, ref };
 };
 
-export const useInView: typeof useIntersectionObserver = useIntersectionObserver;
+export const useInView: typeof useIntersectionObserver =
+  useIntersectionObserver;

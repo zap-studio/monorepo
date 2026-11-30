@@ -25,7 +25,9 @@ const isSupported = (): boolean => typeof BroadcastChannel !== "undefined";
  * postMessage("item-added");
  * ```
  */
-export const useBroadcastChannel = <T>(name: string): UseBroadcastChannelResult<T> => {
+export const useBroadcastChannel = <T>(
+  name: string
+): UseBroadcastChannelResult<T> => {
   const [lastMessage, setLastMessage] = useState<T | undefined>(undefined);
   const channelRef = useRef<BroadcastChannel | null>(null);
   const supported = isSupported();

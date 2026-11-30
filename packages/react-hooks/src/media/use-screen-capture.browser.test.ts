@@ -22,7 +22,9 @@ const makeStream = (): StreamFixture => {
 };
 
 const setGetDisplayMedia = (
-  fn: ((options?: DisplayMediaStreamOptions) => Promise<MediaStream>) | undefined,
+  fn:
+    | ((options?: DisplayMediaStreamOptions) => Promise<MediaStream>)
+    | undefined
 ) => {
   Object.defineProperty(navigator, "mediaDevices", {
     configurable: true,
@@ -46,10 +48,14 @@ describe("useScreenCapture", () => {
 
   it('start() resolves the stream and becomes "active"', async () => {
     const { stream } = makeStream();
-    const getDisplayMedia = vi.fn<() => Promise<MediaStream>>(() => Promise.resolve(stream));
+    const getDisplayMedia = vi.fn<() => Promise<MediaStream>>(() =>
+      Promise.resolve(stream)
+    );
     setGetDisplayMedia(getDisplayMedia);
 
-    const { result } = await renderHook(() => useScreenCapture({ video: true }));
+    const { result } = await renderHook(() =>
+      useScreenCapture({ video: true })
+    );
 
     await act(async () => {
       await result.current.start();
@@ -149,12 +155,14 @@ describe("useScreenCapture", () => {
 
   it("stops a stream that resolves after unmount instead of keeping it running", async () => {
     const { stop, stream } = makeStream();
-    let resolveGetDisplayMedia: (value: MediaStream) => void = (_value: MediaStream) => undefined;
+    let resolveGetDisplayMedia: (value: MediaStream) => void = (
+      _value: MediaStream
+    ) => undefined;
     setGetDisplayMedia(
       () =>
         new Promise((resolve) => {
           resolveGetDisplayMedia = resolve;
-        }),
+        })
     );
 
     const { result, unmount } = await renderHook(() => useScreenCapture());
@@ -172,7 +180,9 @@ describe("useScreenCapture", () => {
 
 describe("useScreenCapture option stability", () => {
   it("keeps start stable across renders with an inline options object", async () => {
-    const { rerender, result } = await renderHook(() => useScreenCapture({ video: true }));
+    const { rerender, result } = await renderHook(() =>
+      useScreenCapture({ video: true })
+    );
     const first = result.current.start;
 
     await rerender();

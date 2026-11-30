@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+
 import { defineConfig } from "tsdown";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -23,12 +24,17 @@ export default defineConfig({
       const sizes = Object.fromEntries(
         jsChunks.map((chunk) => [
           chunk.fileName,
-          gzipSync(Buffer.from(chunk.type === "chunk" ? chunk.code : chunk.source), { level: 9 })
-            .byteLength,
-        ]),
+          gzipSync(
+            Buffer.from(chunk.type === "chunk" ? chunk.code : chunk.source),
+            { level: 9 }
+          ).byteLength,
+        ])
       );
 
-      writeFileSync(path.resolve(outDir, "../.size.json"), `${JSON.stringify(sizes, null, 2)}\n`);
+      writeFileSync(
+        path.resolve(outDir, "../.size.json"),
+        `${JSON.stringify(sizes, null, 2)}\n`
+      );
     },
   },
   exports: true,

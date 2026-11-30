@@ -1,10 +1,8 @@
 import type { RefObject } from "react";
-
 import { useEffect, useRef, useState } from "react";
 
-import type { FiberLike } from "./_fiber.ts";
-
 import { isProductionBuild } from "./_env.ts";
+import type { FiberLike } from "./_fiber.ts";
 import {
   arraysDiffer,
   collectContextValues,
@@ -15,7 +13,13 @@ import {
 } from "./_fiber.ts";
 
 /** The classification `useUnstableRenderReason` reports. */
-export type RenderReason = "context" | "mount" | "parent" | "props" | "state" | "unknown";
+export type RenderReason =
+  | "context"
+  | "mount"
+  | "parent"
+  | "props"
+  | "state"
+  | "unknown";
 
 /** The shape returned by `useUnstableRenderReason`. */
 export interface UseUnstableRenderReasonResult<T extends Element> {
@@ -45,7 +49,10 @@ const EMPTY_SNAPSHOT: RenderSnapshot = { context: [], props: null, state: [] };
  */
 const OWN_HOOK_COUNT = 6;
 
-const snapshotOf = (fiber: FiberLike, maxWalk: number | undefined): RenderSnapshot => ({
+const snapshotOf = (
+  fiber: FiberLike,
+  maxWalk: number | undefined
+): RenderSnapshot => ({
   context: collectContextValues(fiber, maxWalk),
   props: fiber.memoizedProps,
   state: collectStateHookValues(fiber.memoizedState, OWN_HOOK_COUNT, maxWalk),
@@ -54,7 +61,7 @@ const snapshotOf = (fiber: FiberLike, maxWalk: number | undefined): RenderSnapsh
 const classify = (
   hasSeenFiber: boolean,
   current: RenderSnapshot,
-  previous: RenderSnapshot,
+  previous: RenderSnapshot
 ): RenderReason => {
   if (!hasSeenFiber) {
     return "mount";
@@ -104,7 +111,7 @@ const classify = (
  * ```
  */
 export const useUnstableRenderReason = <T extends Element = HTMLElement>(
-  options?: UseUnstableRenderReasonOptions,
+  options?: UseUnstableRenderReasonOptions
 ): UseUnstableRenderReasonResult<T> => {
   const maxWalk = options?.maxWalk;
   const ref = useRef<T | null>(null);
@@ -128,7 +135,11 @@ export const useUnstableRenderReason = <T extends Element = HTMLElement>(
         return "unknown";
       }
       const current = snapshotOf(findOwnerFiber(hostFiber, maxWalk), maxWalk);
-      const nextReason = classify(hasSeenFiberRef.current, current, previousRef.current);
+      const nextReason = classify(
+        hasSeenFiberRef.current,
+        current,
+        previousRef.current
+      );
       hasSeenFiberRef.current = true;
       previousRef.current = current;
       return nextReason;

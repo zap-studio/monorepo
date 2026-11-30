@@ -5,9 +5,8 @@
  * @module @zap-studio/cache/cache
  */
 
-import type { Cache, CacheOptions, SetOptions } from "./types.ts";
-
 import { lru } from "./lru.ts";
+import type { Cache, CacheOptions, SetOptions } from "./types.ts";
 
 interface Entry<V> {
   value: V;
@@ -37,7 +36,7 @@ const isExpired = (entry: Entry<unknown>): boolean =>
  */
 export const createCache = <K, V>(
   capacity: number,
-  options: CacheOptions<K, V> = {},
+  options: CacheOptions<K, V> = {}
 ): Cache<K, V> => {
   if (!Number.isInteger(capacity) || capacity <= 0) {
     throw new RangeError("createCache capacity must be a positive integer.");

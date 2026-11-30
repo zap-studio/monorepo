@@ -40,10 +40,12 @@ describe("useFilePicker", () => {
   });
 
   it("showOpenFilePicker() resolves the picker's handles", async () => {
-    const handles = asTestDouble<FileSystemFileHandle[]>([{ kind: "file", name: "a.txt" }]);
+    const handles = asTestDouble<FileSystemFileHandle[]>([
+      { kind: "file", name: "a.txt" },
+    ]);
     vi.stubGlobal(
       "showOpenFilePicker",
-      vi.fn(() => Promise.resolve(handles)),
+      vi.fn(() => Promise.resolve(handles))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -53,7 +55,7 @@ describe("useFilePicker", () => {
   it("showOpenFilePicker() resolves undefined when the user cancels", async () => {
     vi.stubGlobal(
       "showOpenFilePicker",
-      vi.fn(() => Promise.reject(abortError())),
+      vi.fn(() => Promise.reject(abortError()))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -63,11 +65,13 @@ describe("useFilePicker", () => {
   it("showOpenFilePicker() rethrows non-abort errors", async () => {
     vi.stubGlobal(
       "showOpenFilePicker",
-      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE))),
+      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE)))
     );
 
     const { result } = await renderHook(() => useFilePicker());
-    await expect(result.current.showOpenFilePicker()).rejects.toThrow(DISK_ERROR_MESSAGE);
+    await expect(result.current.showOpenFilePicker()).rejects.toThrow(
+      DISK_ERROR_MESSAGE
+    );
   });
 
   it("showOpenFilePicker() resolves undefined when unsupported", async () => {
@@ -78,10 +82,13 @@ describe("useFilePicker", () => {
   });
 
   it("showSaveFilePicker() resolves the picker's handle", async () => {
-    const handle = asTestDouble<FileSystemFileHandle>({ kind: "file", name: "a.txt" });
+    const handle = asTestDouble<FileSystemFileHandle>({
+      kind: "file",
+      name: "a.txt",
+    });
     vi.stubGlobal(
       "showSaveFilePicker",
-      vi.fn(() => Promise.resolve(handle)),
+      vi.fn(() => Promise.resolve(handle))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -91,7 +98,7 @@ describe("useFilePicker", () => {
   it("showSaveFilePicker() resolves undefined when the user cancels", async () => {
     vi.stubGlobal(
       "showSaveFilePicker",
-      vi.fn(() => Promise.reject(abortError())),
+      vi.fn(() => Promise.reject(abortError()))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -101,11 +108,13 @@ describe("useFilePicker", () => {
   it("showSaveFilePicker() rethrows non-abort errors", async () => {
     vi.stubGlobal(
       "showSaveFilePicker",
-      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE))),
+      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE)))
     );
 
     const { result } = await renderHook(() => useFilePicker());
-    await expect(result.current.showSaveFilePicker()).rejects.toThrow(DISK_ERROR_MESSAGE);
+    await expect(result.current.showSaveFilePicker()).rejects.toThrow(
+      DISK_ERROR_MESSAGE
+    );
   });
 
   it("showSaveFilePicker() resolves undefined when unsupported", async () => {
@@ -116,10 +125,13 @@ describe("useFilePicker", () => {
   });
 
   it("showDirectoryPicker() resolves the picker's handle", async () => {
-    const handle = asTestDouble<FileSystemDirectoryHandle>({ kind: "directory", name: "dir" });
+    const handle = asTestDouble<FileSystemDirectoryHandle>({
+      kind: "directory",
+      name: "dir",
+    });
     vi.stubGlobal(
       "showDirectoryPicker",
-      vi.fn(() => Promise.resolve(handle)),
+      vi.fn(() => Promise.resolve(handle))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -129,7 +141,7 @@ describe("useFilePicker", () => {
   it("showDirectoryPicker() resolves undefined when the user cancels", async () => {
     vi.stubGlobal(
       "showDirectoryPicker",
-      vi.fn(() => Promise.reject(abortError())),
+      vi.fn(() => Promise.reject(abortError()))
     );
 
     const { result } = await renderHook(() => useFilePicker());
@@ -139,11 +151,13 @@ describe("useFilePicker", () => {
   it("showDirectoryPicker() rethrows non-abort errors", async () => {
     vi.stubGlobal(
       "showDirectoryPicker",
-      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE))),
+      vi.fn(() => Promise.reject(new Error(DISK_ERROR_MESSAGE)))
     );
 
     const { result } = await renderHook(() => useFilePicker());
-    await expect(result.current.showDirectoryPicker()).rejects.toThrow(DISK_ERROR_MESSAGE);
+    await expect(result.current.showDirectoryPicker()).rejects.toThrow(
+      DISK_ERROR_MESSAGE
+    );
   });
 
   it("showDirectoryPicker() resolves undefined when unsupported", async () => {

@@ -13,7 +13,10 @@
 
 import type { StandardSchemaV1 } from "@zap-studio/validation";
 
-import type { EnvironmentSchema, EnvironmentVariableSchemaMap } from "./types.ts";
+import type {
+  EnvironmentSchema,
+  EnvironmentVariableSchemaMap,
+} from "./types.ts";
 
 /**
  * A Standard Schema that accepts any value, turns it into a `string`, and
@@ -21,23 +24,36 @@ import type { EnvironmentSchema, EnvironmentVariableSchemaMap } from "./types.ts
  * plain strings when present; presets never check for a specific format,
  * since platforms only promise "some string".
  */
-const optionalString = (): StandardSchemaV1<string | undefined, string | undefined> => ({
+const optionalString = (): StandardSchemaV1<
+  string | undefined,
+  string | undefined
+> => ({
   "~standard": {
     validate: (value: unknown) => {
       if (value === undefined) {
         return { value: undefined };
       }
-      if (typeof value === "boolean" || typeof value === "number" || typeof value === "string") {
+      if (
+        typeof value === "boolean" ||
+        typeof value === "number" ||
+        typeof value === "string"
+      ) {
         return { value: String(value) };
       }
-      return { issues: [{ message: "Expected a string, number, boolean, or undefined." }] };
+      return {
+        issues: [
+          { message: "Expected a string, number, boolean, or undefined." },
+        ],
+      };
     },
     vendor: "@zap-studio/env",
     version: 1,
   },
 });
 
-const toEnvironmentVariableSchemas = (keys: readonly string[]): EnvironmentVariableSchemaMap => {
+const toEnvironmentVariableSchemas = (
+  keys: readonly string[]
+): EnvironmentVariableSchemaMap => {
   const schemas: EnvironmentVariableSchemaMap = {};
   for (const key of keys) {
     schemas[key] = optionalString();

@@ -6,7 +6,10 @@ export interface PreferredLanguage {
   languages: readonly string[];
 }
 
-const FALLBACK_LANGUAGE: PreferredLanguage = { language: "en", languages: ["en"] };
+const FALLBACK_LANGUAGE: PreferredLanguage = {
+  language: "en",
+  languages: ["en"],
+};
 
 const languagesEqual = (a: readonly string[], b: readonly string[]): boolean =>
   a.length === b.length && a.every((value, index) => value === b[index]);

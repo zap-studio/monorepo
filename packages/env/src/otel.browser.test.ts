@@ -73,7 +73,7 @@ describe("env OpenTelemetry", () => {
         onValidationError: (): never => {
           throw new Error("custom");
         },
-      }),
+      })
     ).toThrow("custom");
 
     const [span] = spanExporter.getFinishedSpans();

@@ -1,5 +1,4 @@
 import type { UserMediaResult } from "./_user-media.ts";
-
 import { useMediaStream } from "./_user-media.ts";
 
 export type { MediaStreamStatus } from "./_user-media.ts";
@@ -22,5 +21,6 @@ export type UseUserMediaResult = UserMediaResult;
  * <button onClick={start}>Enable camera</button>
  * ```
  */
-export const useUserMedia = (constraints: MediaStreamConstraints): UseUserMediaResult =>
-  useMediaStream(constraints);
+export const useUserMedia = (
+  constraints: MediaStreamConstraints
+): UseUserMediaResult => useMediaStream(constraints);

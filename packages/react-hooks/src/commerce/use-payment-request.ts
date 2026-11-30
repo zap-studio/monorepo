@@ -9,7 +9,7 @@ export interface UsePaymentRequestResult {
   pay: (
     methodData: PaymentMethodData[],
     details: PaymentDetailsInit,
-    options?: PaymentOptions,
+    options?: PaymentOptions
   ) => Promise<PaymentResponse | undefined>;
   status: PaymentRequestStatus;
   supported: boolean;
@@ -50,7 +50,7 @@ export const usePaymentRequest = (): UsePaymentRequestResult => {
     async (
       methodData: PaymentMethodData[],
       details: PaymentDetailsInit,
-      options?: PaymentOptions,
+      options?: PaymentOptions
     ): Promise<PaymentResponse | undefined> => {
       if (!isSupported()) {
         setError(new Error("PaymentRequest is not supported by this browser."));
@@ -70,7 +70,7 @@ export const usePaymentRequest = (): UsePaymentRequestResult => {
         return undefined;
       }
     },
-    [],
+    []
   );
 
   return { error, pay, status, supported };

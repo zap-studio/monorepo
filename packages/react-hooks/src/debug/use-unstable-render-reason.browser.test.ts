@@ -1,11 +1,16 @@
-import { createContext, createElement, useContext, useRef, useState } from "react";
+import {
+  createContext,
+  createElement,
+  useContext,
+  useRef,
+  useState,
+} from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { RenderReason } from "./use-unstable-render-reason.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { RenderReason } from "./use-unstable-render-reason.ts";
 import { useUnstableRenderReason } from "./use-unstable-render-reason.ts";
 
 const TestContext = createContext("default");
@@ -38,7 +43,10 @@ const renderChild = async (props: { label: string }) => {
   };
 };
 
-const renderChildWithContext = async (props: { label: string }, contextValue: string) => {
+const renderChildWithContext = async (
+  props: { label: string },
+  contextValue: string
+) => {
   let latest!: ChildHandle;
   const Child = ({ label }: { label: string }) => {
     const { reason, ref } = useUnstableRenderReason<HTMLDivElement>();
@@ -48,14 +56,21 @@ const renderChildWithContext = async (props: { label: string }, contextValue: st
   };
 
   const wrap = (elementProps: { label: string }, value: string) =>
-    createElement(TestContext.Provider, { value }, createElement(Child, elementProps));
+    createElement(
+      TestContext.Provider,
+      { value },
+      createElement(Child, elementProps)
+    );
 
   const { rerender } = await render(wrap(props, contextValue));
   return {
     get current() {
       return latest;
     },
-    rerender: async (nextProps: { label: string }, nextContextValue: string) => {
+    rerender: async (
+      nextProps: { label: string },
+      nextContextValue: string
+    ) => {
       await rerender(wrap(nextProps, nextContextValue));
     },
   };
@@ -120,11 +135,13 @@ describe("useUnstableRenderReason", () => {
           ownKeys() {
             throw new Error("boom");
           },
-        },
-      ),
+        }
+      )
     );
 
-    const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableRenderReason<HTMLDivElement>()
+    );
     result.current.ref.current = throwing;
 
     await expect(rerender()).resolves.not.toThrow();
@@ -132,7 +149,9 @@ describe("useUnstableRenderReason", () => {
   });
 
   it("classifies as unknown for a DOM node react-dom never mounted", async () => {
-    const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableRenderReason<HTMLDivElement>()
+    );
     result.current.ref.current = document.createElement("div");
 
     await rerender();
@@ -157,9 +176,13 @@ describe("useUnstableRenderReason", () => {
       return: null,
       type: "div",
     };
-    const element = asTestDouble<Record<string, unknown>>(document.createElement("div"));
+    const element = asTestDouble<Record<string, unknown>>(
+      document.createElement("div")
+    );
 
-    const { rerender, result } = await renderHook(() => useUnstableRenderReason<HTMLDivElement>());
+    const { rerender, result } = await renderHook(() =>
+      useUnstableRenderReason<HTMLDivElement>()
+    );
 
     element.__reactFiber$fake = nullPropsFiber;
     result.current.ref.current = asTestDouble<HTMLDivElement>(element);

@@ -37,7 +37,11 @@ const getLocalStorage = (): Storage => window.localStorage;
  * ```
  */
 export const useTheme = (): UseThemeResult => {
-  const [theme, setTheme] = useWebStorage<ThemeMode>(getLocalStorage, STORAGE_KEY, "system");
+  const [theme, setTheme] = useWebStorage<ThemeMode>(
+    getLocalStorage,
+    STORAGE_KEY,
+    "system"
+  );
   const prefersDark = useMediaQueryMatch("(prefers-color-scheme: dark)");
 
   const osTheme: ResolvedTheme = prefersDark ? "dark" : "light";

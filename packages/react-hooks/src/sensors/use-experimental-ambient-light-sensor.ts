@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -17,12 +16,15 @@ export interface AmbientLightReading {
   illuminance: number | null;
 }
 
-const readAmbientLight = (sensor: AmbientLightSensorInstance): AmbientLightReading => ({
+const readAmbientLight = (
+  sensor: AmbientLightSensorInstance
+): AmbientLightReading => ({
   illuminance: sensor.illuminance,
 });
 
 /** The shape returned by `useExperimentalAmbientLightSensor`. */
-export type UseExperimentalAmbientLightSensorResult = UseGenericSensorResult<AmbientLightReading>;
+export type UseExperimentalAmbientLightSensorResult =
+  UseGenericSensorResult<AmbientLightReading>;
 
 /**
  * Reads the device's `AmbientLightSensor`. This is experimental, only
@@ -42,10 +44,10 @@ export type UseExperimentalAmbientLightSensorResult = UseGenericSensorResult<Amb
  * ```
  */
 export const useExperimentalAmbientLightSensor = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalAmbientLightSensorResult =>
   useGenericSensor<AmbientLightSensorInstance, AmbientLightReading>(
     "AmbientLightSensor",
     readAmbientLight,
-    options,
+    options
   );

@@ -4,11 +4,16 @@ import { renderHook } from "../../tests/_react.ts";
 import { useBrowserEngine } from "./use-browser-engine.ts";
 
 const setUserAgentData = (data: unknown) => {
-  Object.defineProperty(navigator, "userAgentData", { configurable: true, value: data });
+  Object.defineProperty(navigator, "userAgentData", {
+    configurable: true,
+    value: data,
+  });
 };
 
 const stubCssSupports = (matches: (query: string) => boolean) => {
-  vi.spyOn(CSS, "supports").mockImplementation((conditionText: string) => matches(conditionText));
+  vi.spyOn(CSS, "supports").mockImplementation((conditionText: string) =>
+    matches(conditionText)
+  );
 };
 
 describe("useBrowserEngine", () => {

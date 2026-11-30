@@ -7,7 +7,6 @@ import type {
   NDEFRecord,
   NDEFWriteOptions,
 } from "./_web-nfc-api.ts";
-
 import { getNdefReaderConstructor } from "./_web-nfc-api.ts";
 
 export type {
@@ -40,7 +39,10 @@ export interface UseExperimentalNfcResult {
   scanning: boolean;
   stop: () => void;
   supported: boolean;
-  write: (message: NDEFMessageSource, options?: NDEFWriteOptions) => Promise<boolean>;
+  write: (
+    message: NDEFMessageSource,
+    options?: NDEFWriteOptions
+  ) => Promise<boolean>;
 }
 
 const toError = (caught: unknown): Error =>
@@ -108,7 +110,10 @@ export const useExperimentalNfc = (): UseExperimentalNfcResult => {
   }, []);
 
   const write = useCallback(
-    async (message: NDEFMessageSource, options?: NDEFWriteOptions): Promise<boolean> => {
+    async (
+      message: NDEFMessageSource,
+      options?: NDEFWriteOptions
+    ): Promise<boolean> => {
       const NDEFReaderCtor = getNdefReaderConstructor();
       if (!NDEFReaderCtor) {
         return false;
@@ -122,7 +127,7 @@ export const useExperimentalNfc = (): UseExperimentalNfcResult => {
         return false;
       }
     },
-    [],
+    []
   );
 
   const makeReadOnly = useCallback(async (): Promise<boolean> => {
@@ -163,5 +168,14 @@ export const useExperimentalNfc = (): UseExperimentalNfcResult => {
     };
   }, [session]);
 
-  return { error, makeReadOnly, reading, scan, scanning, stop, supported, write };
+  return {
+    error,
+    makeReadOnly,
+    reading,
+    scan,
+    scanning,
+    stop,
+    supported,
+    write,
+  };
 };

@@ -46,7 +46,7 @@ describe("useInterval", () => {
       },
       {
         initialProps: { delay: 1000 },
-      },
+      }
     );
 
     await act(() => {
@@ -74,7 +74,7 @@ describe("useInterval", () => {
       },
       {
         initialProps: { callback: firstCallback },
-      },
+      }
     );
 
     await rerender({ callback: secondCallback });

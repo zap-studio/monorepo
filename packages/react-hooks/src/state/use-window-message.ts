@@ -34,9 +34,15 @@ export interface UseWindowMessageResult<T> {
  * postMessage(iframeRef.current!.contentWindow!, "hello", "https://trusted.example");
  * ```
  */
-export const useWindowMessage = <T = unknown>(originFilter?: string): UseWindowMessageResult<T> => {
-  const [lastMessage, setLastMessage] = useState<WindowMessage<T> | undefined>(undefined);
-  const [lastError, setLastError] = useState<MessageEvent | undefined>(undefined);
+export const useWindowMessage = <T = unknown>(
+  originFilter?: string
+): UseWindowMessageResult<T> => {
+  const [lastMessage, setLastMessage] = useState<WindowMessage<T> | undefined>(
+    undefined
+  );
+  const [lastError, setLastError] = useState<MessageEvent | undefined>(
+    undefined
+  );
   const originFilterRef = useRef(originFilter);
   useIsomorphicLayoutEffect(() => {
     originFilterRef.current = originFilter;
@@ -44,10 +50,17 @@ export const useWindowMessage = <T = unknown>(originFilter?: string): UseWindowM
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent<T>) => {
-      if (originFilterRef.current !== undefined && event.origin !== originFilterRef.current) {
+      if (
+        originFilterRef.current !== undefined &&
+        event.origin !== originFilterRef.current
+      ) {
         return;
       }
-      setLastMessage({ data: event.data, origin: event.origin, source: event.source });
+      setLastMessage({
+        data: event.data,
+        origin: event.origin,
+        source: event.source,
+      });
     };
     const handleMessageError = (event: MessageEvent) => {
       setLastError(event);
@@ -61,9 +74,12 @@ export const useWindowMessage = <T = unknown>(originFilter?: string): UseWindowM
     };
   }, []);
 
-  const postMessage = useCallback((targetWindow: Window, message: T, targetOrigin: string) => {
-    targetWindow.postMessage(message, targetOrigin);
-  }, []);
+  const postMessage = useCallback(
+    (targetWindow: Window, message: T, targetOrigin: string) => {
+      targetWindow.postMessage(message, targetOrigin);
+    },
+    []
+  );
 
   return { lastError, lastMessage, postMessage };
 };

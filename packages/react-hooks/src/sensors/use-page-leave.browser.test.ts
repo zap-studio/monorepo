@@ -44,7 +44,7 @@ describe("usePageLeave", () => {
       },
       {
         initialProps: { handler: firstHandler },
-      },
+      }
     );
 
     await rerender({ handler: secondHandler });

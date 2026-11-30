@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { RetryError } from "./errors.ts";
 import type {
   RetryDecisionInput,
   RetryExhaustedInput,
@@ -7,8 +8,6 @@ import type {
   RetryRunOptions,
   RetryRunResult,
 } from "./types.ts";
-
-import { RetryError } from "./errors.ts";
 
 describe("types", () => {
   it("supports generic RetryPolicy contracts", () => {
@@ -18,7 +17,9 @@ describe("types", () => {
         reason: "retry",
         shouldRetry: input.attempt < 3,
       }),
-      onExhausted: (input: RetryExhaustedInput<TypeError, { status: number }>) =>
+      onExhausted: (
+        input: RetryExhaustedInput<TypeError, { status: number }>
+      ) =>
         new RetryError("exhausted", {
           attempts: input.attempts,
           lastData: input.data,

@@ -1,5 +1,3 @@
-import type { StandardSchemaV1 } from "@zap-studio/validation";
-
 import { context, trace } from "@opentelemetry/api";
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import {
@@ -7,11 +5,11 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
+import type { StandardSchemaV1 } from "@zap-studio/validation";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-import type { Actions, Resources } from "./types.ts";
-
 import { allow, createPolicy, mergePoliciesOr } from "./index.ts";
+import type { Actions, Resources } from "./types.ts";
 
 // SAFETY: one place to cast test doubles and fake fixtures to a type they do not
 // fully match. This keeps `as unknown as X` chains out of the test body.
@@ -43,7 +41,9 @@ describe("permit OpenTelemetry active context", () => {
   const spanExporter = new InMemorySpanExporter();
 
   beforeAll(() => {
-    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+    context.setGlobalContextManager(
+      new AsyncLocalStorageContextManager().enable()
+    );
     const provider = new TracerProvider({
       spanProcessors: [new SimpleSpanProcessor({ exporter: spanExporter })],
     });
@@ -65,7 +65,9 @@ describe("permit OpenTelemetry active context", () => {
       rules: {
         post: {
           read: () => {
-            activeSpanIdDuringRule = trace.getActiveSpan()?.spanContext().spanId;
+            activeSpanIdDuringRule = trace
+              .getActiveSpan()
+              ?.spanContext().spanId;
             return "allow";
           },
         },
@@ -79,28 +81,36 @@ describe("permit OpenTelemetry active context", () => {
   });
 
   it("nests a merged policy's constituent check spans under the composite span", async () => {
-    const policyA = createPolicy<TestContext, typeof resources, typeof actions>({
-      actions,
-      resources,
-      rules: { post: { read: allow() } },
-    });
-    const policyB = createPolicy<TestContext, typeof resources, typeof actions>({
-      actions,
-      resources,
-      rules: { post: { read: allow() } },
-    });
+    const policyA = createPolicy<TestContext, typeof resources, typeof actions>(
+      {
+        actions,
+        resources,
+        rules: { post: { read: allow() } },
+      }
+    );
+    const policyB = createPolicy<TestContext, typeof resources, typeof actions>(
+      {
+        actions,
+        resources,
+        rules: { post: { read: allow() } },
+      }
+    );
     const merged = mergePoliciesOr(policyA, policyB);
 
     await merged.can({ user: { id: "user-1" } }, "post:read", post);
 
     const spans = spanExporter.getFinishedSpans();
-    const composite = spans.find((span) => span.parentSpanContext === undefined);
+    const composite = spans.find(
+      (span) => span.parentSpanContext === undefined
+    );
     const constituents = spans.filter((span) => span !== composite);
 
     expect(composite).toBeDefined();
     expect(constituents).toHaveLength(2);
     for (const span of constituents) {
-      expect(span.parentSpanContext?.spanId).toBe(composite?.spanContext().spanId);
+      expect(span.parentSpanContext?.spanId).toBe(
+        composite?.spanContext().spanId
+      );
     }
   });
 });

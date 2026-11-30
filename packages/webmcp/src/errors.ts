@@ -36,7 +36,7 @@ export class WebMCPNotSupportedError extends Error {
       "WebMCP is not supported in this environment: `document.modelContext` is undefined. " +
         "WebMCP is an experimental, Chrome/Edge-only Web Platform API (not yet a W3C standard). " +
         "Check `hasWebMCPSupport()` before calling `registerTool`, or install a community " +
-        "polyfill such as `@mcp-b/webmcp-polyfill` to backfill support in other browsers.",
+        "polyfill such as `@mcp-b/webmcp-polyfill` to backfill support in other browsers."
     );
     this.name = "WebMCPNotSupportedError";
   }

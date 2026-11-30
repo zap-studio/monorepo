@@ -41,17 +41,26 @@ describe("useExperimentalLocalFonts", () => {
     ];
     const queryLocalFonts = vi
       .fn<
-        () => Promise<{ family: string; fullName: string; postscriptName: string; style: string }[]>
+        () => Promise<
+          {
+            family: string;
+            fullName: string;
+            postscriptName: string;
+            style: string;
+          }[]
+        >
       >()
       .mockResolvedValue(fonts);
     vi.stubGlobal("queryLocalFonts", queryLocalFonts);
 
     const { result } = await renderHook(() => useExperimentalLocalFonts());
 
-    await expect(result.current.query({ postscriptNames: ["ComicSansMS"] })).resolves.toEqual(
-      fonts,
-    );
-    expect(queryLocalFonts).toHaveBeenCalledWith({ postscriptNames: ["ComicSansMS"] });
+    await expect(
+      result.current.query({ postscriptNames: ["ComicSansMS"] })
+    ).resolves.toEqual(fonts);
+    expect(queryLocalFonts).toHaveBeenCalledWith({
+      postscriptNames: ["ComicSansMS"],
+    });
   });
 
   it("query() resolves undefined when the user denies the permission prompt", async () => {

@@ -2,9 +2,8 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UsePopoverResult } from "./use-popover.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
+import type { UsePopoverResult } from "./use-popover.ts";
 import { usePopover } from "./use-popover.ts";
 
 const renderPopoverDiv = async () => {
@@ -100,7 +99,7 @@ describe("usePopover", () => {
         result.current.show();
         result.current.hide();
         result.current.toggle();
-      }),
+      })
     ).resolves.not.toThrow();
   });
 
@@ -123,9 +122,13 @@ describe("usePopover ref tracking", () => {
     let latest!: UsePopoverResult<HTMLDivElement>;
     const TestComponent = ({ show }: { show: boolean }) => {
       latest = usePopover<HTMLDivElement>();
-      return show ? createElement("div", { popover: "manual", ref: latest.ref }) : null;
+      return show
+        ? createElement("div", { popover: "manual", ref: latest.ref })
+        : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     await rerender(createElement(TestComponent, { show: true }));
     await act(() => {

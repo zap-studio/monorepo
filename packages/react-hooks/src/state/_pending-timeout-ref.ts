@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useEffect, useRef } from "react";
 
 /**
@@ -7,7 +6,9 @@ import { useEffect, useRef } from "react";
  * Backs `useDebounce`/`useThrottle` — callers are still responsible for
  * clearing/replacing `.current` themselves as their own timer fires.
  */
-export const usePendingTimeoutRef = (): RefObject<ReturnType<typeof setTimeout> | null> => {
+export const usePendingTimeoutRef = (): RefObject<ReturnType<
+  typeof setTimeout
+> | null> => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -16,7 +17,7 @@ export const usePendingTimeoutRef = (): RefObject<ReturnType<typeof setTimeout> 
         clearTimeout(timeoutRef.current);
       }
     },
-    [],
+    []
   );
 
   return timeoutRef;

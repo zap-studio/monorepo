@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -31,7 +30,7 @@ const resolveTarget = (target: EventListenerTarget): EventTarget | null => {
 const assignIfDefined = <T, K extends keyof T>(
   target: T,
   key: K,
-  value: T[K] | undefined,
+  value: T[K] | undefined
 ): void => {
   if (value !== undefined) {
     target[key] = value;
@@ -39,7 +38,7 @@ const assignIfDefined = <T, K extends keyof T>(
 };
 
 const normalizeOptions = (
-  options: AddEventListenerOptions | boolean | undefined,
+  options: AddEventListenerOptions | boolean | undefined
 ): NormalizedOptions => {
   if (typeof options === "boolean") {
     return { capture: options, once: false };
@@ -79,7 +78,7 @@ export const useEventListener = <E extends Event = Event>(
   target: EventListenerTarget,
   type: string,
   handler: (event: E) => void,
-  options?: AddEventListenerOptions | boolean,
+  options?: AddEventListenerOptions | boolean
 ): void => {
   const handlerRef = useRef(handler);
   useIsomorphicLayoutEffect(() => {

@@ -4,7 +4,9 @@ import { act, renderHook } from "../../tests/_react.ts";
 import { useHotkeys } from "./use-hotkeys.ts";
 
 const dispatchKeyDown = (init: KeyboardEventInit) =>
-  window.dispatchEvent(new KeyboardEvent("keydown", { cancelable: true, ...init }));
+  window.dispatchEvent(
+    new KeyboardEvent("keydown", { cancelable: true, ...init })
+  );
 
 describe("useHotkeys", () => {
   it("calls the handler when a plain key combo matches", async () => {
@@ -109,7 +111,7 @@ describe("useHotkeys", () => {
       },
       {
         initialProps: { handler: firstHandler },
-      },
+      }
     );
 
     await rerender({ handler: secondHandler });

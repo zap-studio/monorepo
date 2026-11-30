@@ -13,7 +13,11 @@ describe("createToolRegistry (node/SSR)", () => {
 
   it("add returns the registry for chaining", () => {
     const registry = createToolRegistry();
-    const chained = registry.add({ name: "a", description: "A", execute: async () => "ok" });
+    const chained = registry.add({
+      name: "a",
+      description: "A",
+      execute: async () => "ok",
+    });
 
     expect(chained).toBe(registry);
   });

@@ -2,10 +2,9 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UseResizeObserverResult } from "./use-resize-observer.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { UseResizeObserverResult } from "./use-resize-observer.ts";
 import { useResizeObserver } from "./use-resize-observer.ts";
 
 class FakeResizeObserver implements ResizeObserver {
@@ -25,8 +24,13 @@ class FakeResizeObserver implements ResizeObserver {
 
   trigger(width: number, height: number): void {
     this.callback(
-      [asTestDouble<ResizeObserverEntry>({ contentRect: { height, width }, target: this.target })],
-      this,
+      [
+        asTestDouble<ResizeObserverEntry>({
+          contentRect: { height, width },
+          target: this.target,
+        }),
+      ],
+      this
     );
   }
 }
@@ -81,9 +85,12 @@ describe("useResizeObserver", () => {
     await act(() => {
       observer?.callback(
         asTestDouble<ResizeObserverEntry[]>([
-          { contentRect: { height: 999, width: 999 }, target: document.createElement("span") },
+          {
+            contentRect: { height: 999, width: 999 },
+            target: document.createElement("span"),
+          },
         ]),
-        observer,
+        observer
       );
     });
 
@@ -124,7 +131,9 @@ describe("useResizeObserver ref tracking", () => {
       latest = useResizeObserver<HTMLDivElement>();
       return show ? createElement("div", { ref: latest.ref }) : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     expect(FakeResizeObserver.instances).toHaveLength(0);
 

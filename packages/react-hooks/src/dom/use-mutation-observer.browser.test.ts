@@ -14,7 +14,9 @@ interface MutableBox {
   current: HTMLDivElement | null;
 }
 
-const renderObservedDiv = async (callback: (mutations: MutationRecord[]) => void) => {
+const renderObservedDiv = async (
+  callback: (mutations: MutationRecord[]) => void
+) => {
   let element: HTMLDivElement | null = null;
   const TestComponent = () => {
     const ref = useMutationObserver<HTMLDivElement>(callback);
@@ -54,7 +56,11 @@ describe("useMutationObserver", () => {
     const first = vi.fn<(mutations: MutationRecord[]) => void>();
     const second = vi.fn<(mutations: MutationRecord[]) => void>();
     const box: MutableBox = { current: null };
-    const TestComponent = ({ callback }: { callback: (mutations: MutationRecord[]) => void }) => {
+    const TestComponent = ({
+      callback,
+    }: {
+      callback: (mutations: MutationRecord[]) => void;
+    }) => {
       const ref = useMutationObserver<HTMLDivElement>(callback);
       return createElement("div", {
         ref: (node: HTMLDivElement | null) => {
@@ -63,7 +69,9 @@ describe("useMutationObserver", () => {
         },
       });
     };
-    const { rerender } = await render(createElement(TestComponent, { callback: first }));
+    const { rerender } = await render(
+      createElement(TestComponent, { callback: first })
+    );
 
     await rerender(createElement(TestComponent, { callback: second }));
     if (box.current) {
@@ -77,7 +85,9 @@ describe("useMutationObserver", () => {
   });
 
   it("does not observe when no element is attached to the ref", async () => {
-    await expect(renderHook(() => useMutationObserver(() => {}))).resolves.not.toThrow();
+    await expect(
+      renderHook(() => useMutationObserver(() => {}))
+    ).resolves.not.toThrow();
   });
 
   it("does not observe when MutationObserver is unsupported", async () => {
@@ -118,7 +128,9 @@ describe("useMutationObserver ref and option tracking", () => {
           })
         : null;
     };
-    const { rerender } = await render(createElement(TestComponent, { show: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { show: false })
+    );
 
     await rerender(createElement(TestComponent, { show: true }));
     if (captured.element) {
@@ -131,7 +143,8 @@ describe("useMutationObserver ref and option tracking", () => {
   });
 
   it("does not re-observe for an options object re-created every render", async () => {
-    const observe = vi.fn<(target: Node, options?: MutationObserverInit) => void>();
+    const observe =
+      vi.fn<(target: Node, options?: MutationObserverInit) => void>();
     const disconnect = vi.fn<() => void>();
     vi.stubGlobal(
       "MutationObserver",
@@ -139,11 +152,13 @@ describe("useMutationObserver ref and option tracking", () => {
         disconnect = disconnect;
         observe = observe;
         takeRecords = () => [];
-      },
+      }
     );
 
     const TestComponent = () => {
-      const ref = useMutationObserver<HTMLDivElement>(() => {}, { attributes: true });
+      const ref = useMutationObserver<HTMLDivElement>(() => {}, {
+        attributes: true,
+      });
       return createElement("div", { ref });
     };
     const { rerender } = await render(createElement(TestComponent));
@@ -159,21 +174,27 @@ describe("useMutationObserver ref and option tracking", () => {
   });
 
   it("re-observes when an option changes", async () => {
-    const observe = vi.fn<(target: Node, options?: MutationObserverInit) => void>();
+    const observe =
+      vi.fn<(target: Node, options?: MutationObserverInit) => void>();
     vi.stubGlobal(
       "MutationObserver",
       class {
         disconnect = vi.fn<() => void>();
         observe = observe;
         takeRecords = () => [];
-      },
+      }
     );
 
     const TestComponent = ({ subtree }: { subtree: boolean }) => {
-      const ref = useMutationObserver<HTMLDivElement>(() => {}, { attributes: true, subtree });
+      const ref = useMutationObserver<HTMLDivElement>(() => {}, {
+        attributes: true,
+        subtree,
+      });
       return createElement("div", { ref });
     };
-    const { rerender } = await render(createElement(TestComponent, { subtree: false }));
+    const { rerender } = await render(
+      createElement(TestComponent, { subtree: false })
+    );
 
     expect(observe).toHaveBeenCalledTimes(1);
 

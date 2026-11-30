@@ -86,14 +86,17 @@ export const useCookie = (name: string): UseCookieResult => {
   }, [name]);
 
   const set = useCallback(
-    async (nextValue: string, options: SetCookieOptions = {}): Promise<void> => {
+    async (
+      nextValue: string,
+      options: SetCookieOptions = {}
+    ): Promise<void> => {
       const store = getCookieStore();
       if (!store) {
         return;
       }
       await store.set({ ...options, name, value: nextValue });
     },
-    [name],
+    [name]
   );
 
   const remove = useCallback(async (): Promise<void> => {

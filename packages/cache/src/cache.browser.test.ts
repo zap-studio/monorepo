@@ -1,9 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { EvictionPolicy } from "./types.ts";
-
 import { createCache } from "./cache.ts";
 import { fifo } from "./fifo.ts";
+import type { EvictionPolicy } from "./types.ts";
 
 describe("createCache get/set/has", () => {
   it("returns undefined for a missing key", () => {
@@ -284,7 +283,12 @@ describe("createCache ttl", () => {
     }
 
     expect([...cache.keys()]).toStrictEqual(["e", "f"]);
-    expect(onEvict.mock.calls.map(([key]) => key)).toStrictEqual(["a", "b", "c", "d"]);
+    expect(onEvict.mock.calls.map(([key]) => key)).toStrictEqual([
+      "a",
+      "b",
+      "c",
+      "d",
+    ]);
   });
 
   it("reclaims expired entries on insert so the store stays bounded", () => {

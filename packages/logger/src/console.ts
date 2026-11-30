@@ -4,11 +4,15 @@
  * @module @zap-studio/logger/console
  */
 
-import type { CallableLogLevel, Logger, LogFormatter, LogLevel } from "./types.ts";
-
 import { withTraceContext } from "./_otel.ts";
 import { isLevelEnabled } from "./core.ts";
 import { classicFormat } from "./format.ts";
+import type {
+  CallableLogLevel,
+  Logger,
+  LogFormatter,
+  LogLevel,
+} from "./types.ts";
 
 const CONSOLE_METHOD_BY_LEVEL = {
   debug: "debug",
@@ -84,7 +88,11 @@ export class ConsoleLogger implements Logger {
     this.write("fatal", message, context);
   }
 
-  private write(level: CallableLogLevel, message: string, context?: Record<string, unknown>): void {
+  private write(
+    level: CallableLogLevel,
+    message: string,
+    context?: Record<string, unknown>
+  ): void {
     if (!isLevelEnabled(level, this.minLevel)) {
       return;
     }

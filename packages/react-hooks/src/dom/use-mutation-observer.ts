@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useEffect, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -33,7 +32,7 @@ const DEFAULT_OPTIONS: MutationObserverInit = {
  */
 export const useMutationObserver = <T extends Element = HTMLElement>(
   callback: (mutations: MutationRecord[]) => void,
-  options: MutationObserverInit = DEFAULT_OPTIONS,
+  options: MutationObserverInit = DEFAULT_OPTIONS
 ): RefObject<T | null> => {
   const ref = useRef<T | null>(null);
   const callbackRef = useRef(callback);

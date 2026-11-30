@@ -7,7 +7,8 @@ export interface UseCopyToClipboardResult {
   error: Error | undefined;
 }
 
-const isSupported = (): boolean => typeof navigator !== "undefined" && Boolean(navigator.clipboard);
+const isSupported = (): boolean =>
+  typeof navigator !== "undefined" && Boolean(navigator.clipboard);
 
 const DEFAULT_RESET_AFTER_MS = 2000;
 
@@ -25,7 +26,7 @@ const DEFAULT_RESET_AFTER_MS = 2000;
  * ```
  */
 export const useCopyToClipboard = (
-  resetAfterMs: number = DEFAULT_RESET_AFTER_MS,
+  resetAfterMs: number = DEFAULT_RESET_AFTER_MS
 ): UseCopyToClipboardResult => {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<Error | undefined>(undefined);

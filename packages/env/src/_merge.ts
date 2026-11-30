@@ -7,13 +7,12 @@
  * @module @zap-studio/env/merge
  */
 
+import { EnvironmentError } from "./errors.ts";
 import type {
   EnvironmentSchema,
   EnvironmentVariableSchemaMap,
   ResolvedEnvironmentVariableEntry,
 } from "./types.ts";
-
-import { EnvironmentError } from "./errors.ts";
 
 /**
  * Every `client` key in `source` must start with `source.clientPrefix`.
@@ -28,13 +27,15 @@ const assertClientPrefix = (source: EnvironmentSchema): void => {
   }
 
   if (source.clientPrefix === undefined) {
-    throw new EnvironmentError('"clientPrefix" is required when "client" vars are declared.');
+    throw new EnvironmentError(
+      '"clientPrefix" is required when "client" vars are declared.'
+    );
   }
 
   for (const key of keys) {
     if (!key.startsWith(source.clientPrefix)) {
       throw new EnvironmentError(
-        `Client env var "${key}" does not start with the required prefix "${source.clientPrefix}".`,
+        `Client env var "${key}" does not start with the required prefix "${source.clientPrefix}".`
       );
     }
   }
@@ -52,7 +53,7 @@ const mergeBucket = (
   merged: Map<string, ResolvedEnvironmentVariableEntry>,
   bucket: ResolvedEnvironmentVariableEntry["bucket"],
   schemas: EnvironmentVariableSchemaMap | undefined,
-  clientPrefix: string | undefined,
+  clientPrefix: string | undefined
 ): void => {
   if (schemas === undefined) {
     return;
@@ -63,7 +64,7 @@ const mergeBucket = (
     if (existing !== undefined) {
       if (existing.schema !== schema || existing.bucket !== bucket) {
         throw new EnvironmentError(
-          `Environment variable "${key}" is declared by more than one composed schema. Reuse the exact same schema object to compose the same key across sources, or rename one of them.`,
+          `Environment variable "${key}" is declared by more than one composed schema. Reuse the exact same schema object to compose the same key across sources, or rename one of them.`
         );
       }
       continue;
@@ -73,7 +74,7 @@ const mergeBucket = (
       key,
       bucket === "client" && clientPrefix !== undefined
         ? { bucket, clientPrefix, schema }
-        : { bucket, schema },
+        : { bucket, schema }
     );
   }
 };
@@ -88,7 +89,7 @@ const mergeBucket = (
  *   is declared by more than one source with a different schema or bucket.
  */
 export const mergeEnvironmentSchemas = (
-  sources: readonly EnvironmentSchema[],
+  sources: readonly EnvironmentSchema[]
 ): Map<string, ResolvedEnvironmentVariableEntry> => {
   for (const source of sources) {
     assertClientPrefix(source);

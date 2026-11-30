@@ -17,7 +17,7 @@ import { usePendingTimeoutRef } from "./_pending-timeout-ref.ts";
  */
 export const useDebounce = <Args extends unknown[]>(
   callback: (...args: Args) => void,
-  delayMs: number,
+  delayMs: number
 ): ((...args: Args) => void) => {
   const callbackRef = useRef(callback);
   useEffect(() => {
@@ -34,6 +34,6 @@ export const useDebounce = <Args extends unknown[]>(
         callbackRef.current(...args);
       }, delayMs);
     },
-    [delayMs, timeoutRef],
+    [delayMs, timeoutRef]
   );
 };

@@ -14,9 +14,12 @@ const setNavigatorCredentials = (
         preventSilentAccess: () => Promise<void>;
         store: (credential: unknown) => Promise<void>;
       }
-    | undefined,
+    | undefined
 ) => {
-  Object.defineProperty(navigator, "credentials", { configurable: true, value: credentials });
+  Object.defineProperty(navigator, "credentials", {
+    configurable: true,
+    value: credentials,
+  });
 };
 
 describe("useCredential", () => {
@@ -43,7 +46,9 @@ describe("useCredential", () => {
 
   it("get() forwards options and resolves the credential", async () => {
     const credential = { id: CREDENTIAL_ID, type: CREDENTIAL_TYPE };
-    const get = vi.fn<() => Promise<{ id: string; type: string }>>().mockResolvedValue(credential);
+    const get = vi
+      .fn<() => Promise<{ id: string; type: string }>>()
+      .mockResolvedValue(credential);
     setNavigatorCredentials({
       create: () => Promise.resolve(null),
       get,
@@ -53,7 +58,9 @@ describe("useCredential", () => {
 
     const { result } = await renderHook(() => useCredential());
 
-    await expect(result.current.get({ mediation: "silent" })).resolves.toEqual(credential);
+    await expect(result.current.get({ mediation: "silent" })).resolves.toEqual(
+      credential
+    );
     expect(get).toHaveBeenCalledWith({ mediation: "silent" });
   });
 
@@ -67,7 +74,9 @@ describe("useCredential", () => {
 
   it("store() forwards the credential", async () => {
     const credential = { id: CREDENTIAL_ID, type: CREDENTIAL_TYPE };
-    const store = vi.fn<() => Promise<undefined>>().mockResolvedValue(undefined);
+    const store = vi
+      .fn<() => Promise<undefined>>()
+      .mockResolvedValue(undefined);
     setNavigatorCredentials({
       create: () => Promise.resolve(null),
       get: () => Promise.resolve(null),
@@ -87,7 +96,7 @@ describe("useCredential", () => {
     const { result } = await renderHook(() => useCredential());
 
     await expect(
-      result.current.store({ id: CREDENTIAL_ID, type: CREDENTIAL_TYPE }),
+      result.current.store({ id: CREDENTIAL_ID, type: CREDENTIAL_TYPE })
     ).resolves.toBeUndefined();
   });
 
@@ -118,7 +127,9 @@ describe("useCredential", () => {
   });
 
   it("preventSilentAccess() delegates to navigator.credentials.preventSilentAccess", async () => {
-    const preventSilentAccess = vi.fn<() => Promise<undefined>>().mockResolvedValue(undefined);
+    const preventSilentAccess = vi
+      .fn<() => Promise<undefined>>()
+      .mockResolvedValue(undefined);
     setNavigatorCredentials({
       create: () => Promise.resolve(null),
       get: () => Promise.resolve(null),

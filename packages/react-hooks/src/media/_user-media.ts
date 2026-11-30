@@ -13,7 +13,8 @@ export interface UserMediaResult {
 }
 
 const isSupported = (): boolean =>
-  typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function";
+  typeof navigator !== "undefined" &&
+  typeof navigator.mediaDevices?.getUserMedia === "function";
 
 /** Config accepted by the shared `useMediaCapture` implementation. */
 export interface UseMediaCaptureOptions<Args> {
@@ -51,9 +52,21 @@ export const useMediaCapture = <Args>({
   const streamRef = useRef<MediaStream | null>(null);
   const startedCleanupRef = useRef<(() => void) | null>(null);
 
-  const optionsRef = useRef({ args, capture, onStarted, supported, unsupportedMessage });
+  const optionsRef = useRef({
+    args,
+    capture,
+    onStarted,
+    supported,
+    unsupportedMessage,
+  });
   useEffect(() => {
-    optionsRef.current = { args, capture, onStarted, supported, unsupportedMessage };
+    optionsRef.current = {
+      args,
+      capture,
+      onStarted,
+      supported,
+      unsupportedMessage,
+    };
   });
 
   const isMountedRef = useRef(true);
@@ -111,7 +124,9 @@ export const useMediaCapture = <Args>({
  * Handles starting and stopping `getUserMedia` for both `useUserMedia`
  * and `useCamera`.
  */
-export const useMediaStream = (constraints: MediaStreamConstraints): UserMediaResult =>
+export const useMediaStream = (
+  constraints: MediaStreamConstraints
+): UserMediaResult =>
   useMediaCapture({
     args: constraints,
     capture: async (currentConstraints) =>

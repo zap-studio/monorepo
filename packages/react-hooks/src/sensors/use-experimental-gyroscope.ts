@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -28,7 +27,8 @@ const readGyroscope = (sensor: GyroscopeSensor): GyroscopeReading => ({
 });
 
 /** The shape returned by `useExperimentalGyroscope`. */
-export type UseExperimentalGyroscopeResult = UseGenericSensorResult<GyroscopeReading>;
+export type UseExperimentalGyroscopeResult =
+  UseGenericSensorResult<GyroscopeReading>;
 
 /**
  * Reads the device's `Gyroscope`. This is experimental, only works in
@@ -48,6 +48,10 @@ export type UseExperimentalGyroscopeResult = UseGenericSensorResult<GyroscopeRea
  * ```
  */
 export const useExperimentalGyroscope = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalGyroscopeResult =>
-  useGenericSensor<GyroscopeSensor, GyroscopeReading>("Gyroscope", readGyroscope, options);
+  useGenericSensor<GyroscopeSensor, GyroscopeReading>(
+    "Gyroscope",
+    readGyroscope,
+    options
+  );

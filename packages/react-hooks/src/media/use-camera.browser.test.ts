@@ -13,7 +13,9 @@ const makeStream = () => {
 };
 
 const setGetUserMedia = (
-  fn: ((constraints?: MediaStreamConstraints) => Promise<MediaStream>) | undefined,
+  fn:
+    | ((constraints?: MediaStreamConstraints) => Promise<MediaStream>)
+    | undefined
 ) => {
   Object.defineProperty(navigator, "mediaDevices", {
     configurable: true,
@@ -27,9 +29,9 @@ afterEach(() => {
 
 describe("useCamera", () => {
   it("defaults to video-only when no options are given", async () => {
-    const getUserMedia = vi.fn<() => Promise<MediaStream & { track: MediaStreamTrack }>>(() =>
-      Promise.resolve(makeStream()),
-    );
+    const getUserMedia = vi.fn<
+      () => Promise<MediaStream & { track: MediaStreamTrack }>
+    >(() => Promise.resolve(makeStream()));
     setGetUserMedia(getUserMedia);
 
     const { result } = await renderHook(() => useCamera());
@@ -42,9 +44,9 @@ describe("useCamera", () => {
   });
 
   it("passes audio: true through when requested", async () => {
-    const getUserMedia = vi.fn<() => Promise<MediaStream & { track: MediaStreamTrack }>>(() =>
-      Promise.resolve(makeStream()),
-    );
+    const getUserMedia = vi.fn<
+      () => Promise<MediaStream & { track: MediaStreamTrack }>
+    >(() => Promise.resolve(makeStream()));
     setGetUserMedia(getUserMedia);
 
     const { result } = await renderHook(() => useCamera({ audio: true }));
@@ -57,18 +59,23 @@ describe("useCamera", () => {
   });
 
   it("passes custom video constraints through", async () => {
-    const getUserMedia = vi.fn<() => Promise<MediaStream & { track: MediaStreamTrack }>>(() =>
-      Promise.resolve(makeStream()),
-    );
+    const getUserMedia = vi.fn<
+      () => Promise<MediaStream & { track: MediaStreamTrack }>
+    >(() => Promise.resolve(makeStream()));
     setGetUserMedia(getUserMedia);
     const videoConstraints = { facingMode: "user" };
 
-    const { result } = await renderHook(() => useCamera({ video: videoConstraints }));
+    const { result } = await renderHook(() =>
+      useCamera({ video: videoConstraints })
+    );
 
     await act(async () => {
       await result.current.start();
     });
 
-    expect(getUserMedia).toHaveBeenCalledWith({ audio: false, video: videoConstraints });
+    expect(getUserMedia).toHaveBeenCalledWith({
+      audio: false,
+      video: videoConstraints,
+    });
   });
 });

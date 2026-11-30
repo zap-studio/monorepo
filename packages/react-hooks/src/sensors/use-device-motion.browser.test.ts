@@ -11,7 +11,9 @@ describe("useDeviceMotion", () => {
     expect(result.current.accelerationIncludingGravity).toBeNull();
     expect(result.current.rotationRate).toBeNull();
     expect(result.current.interval).toBe(0);
-    expect(result.current.supported).toBe(typeof DeviceMotionEvent !== "undefined");
+    expect(result.current.supported).toBe(
+      typeof DeviceMotionEvent !== "undefined"
+    );
   });
 
   it("updates when a devicemotion event fires", async () => {
@@ -22,7 +24,7 @@ describe("useDeviceMotion", () => {
         new DeviceMotionEvent("devicemotion", {
           acceleration: { x: 1, y: 2, z: 3 },
           interval: 16,
-        }),
+        })
       );
     });
 
@@ -33,7 +35,10 @@ describe("useDeviceMotion", () => {
   });
 
   it("resolves true from requestPermission when no permission gate exists", async () => {
-    const gate = Reflect.getOwnPropertyDescriptor(DeviceMotionEvent, "requestPermission");
+    const gate = Reflect.getOwnPropertyDescriptor(
+      DeviceMotionEvent,
+      "requestPermission"
+    );
     Reflect.deleteProperty(DeviceMotionEvent, "requestPermission");
 
     const { result } = await renderHook(() => useDeviceMotion());
@@ -46,7 +51,9 @@ describe("useDeviceMotion", () => {
   });
 
   it("resolves according to the iOS permission gate when present", async () => {
-    const requestPermission = vi.fn<() => Promise<"granted">>().mockResolvedValue("granted");
+    const requestPermission = vi
+      .fn<() => Promise<"granted">>()
+      .mockResolvedValue("granted");
     Object.defineProperty(DeviceMotionEvent, "requestPermission", {
       configurable: true,
       value: requestPermission,
@@ -68,6 +75,9 @@ describe("useDeviceMotion", () => {
 
     expect(result.current.supported).toBe(false);
 
-    Object.defineProperty(window, "DeviceMotionEvent", { configurable: true, value: original });
+    Object.defineProperty(window, "DeviceMotionEvent", {
+      configurable: true,
+      value: original,
+    });
   });
 });

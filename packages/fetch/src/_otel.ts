@@ -7,7 +7,6 @@
  */
 
 import type { Span, TextMapSetter, Tracer } from "@opentelemetry/api";
-
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 
 import pkg from "../package.json" with { type: "json" };

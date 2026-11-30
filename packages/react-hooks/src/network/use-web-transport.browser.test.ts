@@ -62,13 +62,14 @@ class MockWebTransport {
     this.resolveClosed(closeInfo ?? { closeCode: 0, reason: "" });
   }
 
-  createBidirectionalStream = vi.fn<() => Promise<WebTransportBidirectionalStream>>(
-    (): Promise<WebTransportBidirectionalStream> =>
-      Promise.resolve(asTestDouble<WebTransportBidirectionalStream>({})),
+  createBidirectionalStream = vi.fn<
+    () => Promise<WebTransportBidirectionalStream>
+  >((): Promise<WebTransportBidirectionalStream> =>
+    Promise.resolve(asTestDouble<WebTransportBidirectionalStream>({}))
   );
 
-  createUnidirectionalStream = vi.fn<() => Promise<WritableStream>>((): Promise<WritableStream> =>
-    Promise.resolve(new WritableStream()),
+  createUnidirectionalStream = vi.fn<() => Promise<WritableStream>>(
+    (): Promise<WritableStream> => Promise.resolve(new WritableStream())
   );
 
   failReady(error: unknown) {
@@ -200,7 +201,9 @@ describe("useWebTransport datagrams", () => {
     const transport = MockWebTransport.instances[0];
 
     await act(async () => {
-      await expect(result.current.sendDatagram(new Uint8Array([9]))).resolves.toBe(true);
+      await expect(
+        result.current.sendDatagram(new Uint8Array([9]))
+      ).resolves.toBe(true);
     });
 
     expect(transport?.writtenChunks).toEqual([new Uint8Array([9])]);
@@ -215,7 +218,9 @@ describe("useWebTransport datagrams", () => {
     }
 
     await act(async () => {
-      await expect(result.current.sendDatagram(new Uint8Array([9]))).resolves.toBe(false);
+      await expect(
+        result.current.sendDatagram(new Uint8Array([9]))
+      ).resolves.toBe(false);
     });
 
     await vi.waitFor(() => {
@@ -243,10 +248,14 @@ describe("useWebTransport streams", () => {
     installMockWebTransport();
     const { result } = await renderHook(() => useWebTransport(TRANSPORT_URL));
     const transport = MockWebTransport.instances[0];
-    transport?.createBidirectionalStream.mockRejectedValueOnce(new Error(STREAM_REFUSED_ERROR));
+    transport?.createBidirectionalStream.mockRejectedValueOnce(
+      new Error(STREAM_REFUSED_ERROR)
+    );
 
     await act(async () => {
-      await expect(result.current.createBidirectionalStream()).resolves.toBeUndefined();
+      await expect(
+        result.current.createBidirectionalStream()
+      ).resolves.toBeUndefined();
     });
 
     await vi.waitFor(() => {
@@ -272,10 +281,14 @@ describe("useWebTransport streams", () => {
     installMockWebTransport();
     const { result } = await renderHook(() => useWebTransport(TRANSPORT_URL));
     const transport = MockWebTransport.instances[0];
-    transport?.createUnidirectionalStream.mockRejectedValueOnce(new Error(STREAM_REFUSED_ERROR));
+    transport?.createUnidirectionalStream.mockRejectedValueOnce(
+      new Error(STREAM_REFUSED_ERROR)
+    );
 
     await act(async () => {
-      await expect(result.current.createUnidirectionalStream()).resolves.toBeUndefined();
+      await expect(
+        result.current.createUnidirectionalStream()
+      ).resolves.toBeUndefined();
     });
 
     await vi.waitFor(() => {
@@ -294,7 +307,10 @@ describe("useWebTransport close and unmount cleanup", () => {
     });
 
     expect(MockWebTransport.instances[0]?.closeCalled).toBe(true);
-    expect(MockWebTransport.instances[0]?.closeInfo).toEqual({ closeCode: 1, reason: "done" });
+    expect(MockWebTransport.instances[0]?.closeInfo).toEqual({
+      closeCode: 1,
+      reason: "done",
+    });
   });
 
   it("closes the transport on unmount", async () => {
@@ -308,7 +324,9 @@ describe("useWebTransport close and unmount cleanup", () => {
 
   it("ignores a stale `ready` resolution once cancelled by unmount", async () => {
     installMockWebTransport();
-    const { result, unmount } = await renderHook(() => useWebTransport(TRANSPORT_URL));
+    const { result, unmount } = await renderHook(() =>
+      useWebTransport(TRANSPORT_URL)
+    );
     const transport = MockWebTransport.instances[0];
 
     // `open()` schedules the `ready`-continuation as a microtask; `unmount()` aborts
@@ -322,7 +340,9 @@ describe("useWebTransport close and unmount cleanup", () => {
 
   it("ignores a stale `ready` rejection once cancelled by unmount", async () => {
     installMockWebTransport();
-    const { result, unmount } = await renderHook(() => useWebTransport(TRANSPORT_URL));
+    const { result, unmount } = await renderHook(() =>
+      useWebTransport(TRANSPORT_URL)
+    );
     const transport = MockWebTransport.instances[0];
 
     transport?.failReady(new Error("too late"));
@@ -334,7 +354,9 @@ describe("useWebTransport close and unmount cleanup", () => {
 
   it("ignores a stale `closed` resolution once cancelled by unmount", async () => {
     installMockWebTransport();
-    const { result, unmount } = await renderHook(() => useWebTransport(TRANSPORT_URL));
+    const { result, unmount } = await renderHook(() =>
+      useWebTransport(TRANSPORT_URL)
+    );
     const transport = MockWebTransport.instances[0];
 
     transport?.close();
@@ -346,7 +368,9 @@ describe("useWebTransport close and unmount cleanup", () => {
 
   it("ignores a stale `closed` rejection once cancelled by unmount", async () => {
     installMockWebTransport();
-    const { result, unmount } = await renderHook(() => useWebTransport(TRANSPORT_URL));
+    const { result, unmount } = await renderHook(() =>
+      useWebTransport(TRANSPORT_URL)
+    );
     const transport = MockWebTransport.instances[0];
 
     transport?.failClosed(new Error("too late"));
@@ -358,7 +382,9 @@ describe("useWebTransport close and unmount cleanup", () => {
 
   it("ignores a stale datagram once cancelled by unmount", async () => {
     installMockWebTransport();
-    const { result, unmount } = await renderHook(() => useWebTransport(TRANSPORT_URL));
+    const { result, unmount } = await renderHook(() =>
+      useWebTransport(TRANSPORT_URL)
+    );
     const transport = MockWebTransport.instances[0];
 
     transport?.incomingController?.enqueue(new Uint8Array([1]));
@@ -388,7 +414,9 @@ describe("useWebTransport url changes", () => {
     await rerender({ url: "https://b.example.com:4999/wt" });
 
     expect(MockWebTransport.instances).toHaveLength(2);
-    expect(MockWebTransport.instances[1]?.url).toBe("https://b.example.com:4999/wt");
+    expect(MockWebTransport.instances[1]?.url).toBe(
+      "https://b.example.com:4999/wt"
+    );
   });
 });
 
@@ -407,8 +435,14 @@ describe("useWebTransport unsupported environment", () => {
 
     const { result } = await renderHook(() => useWebTransport(TRANSPORT_URL));
 
-    await expect(result.current.sendDatagram(new Uint8Array([1]))).resolves.toBe(false);
-    await expect(result.current.createBidirectionalStream()).resolves.toBeUndefined();
-    await expect(result.current.createUnidirectionalStream()).resolves.toBeUndefined();
+    await expect(
+      result.current.sendDatagram(new Uint8Array([1]))
+    ).resolves.toBe(false);
+    await expect(
+      result.current.createBidirectionalStream()
+    ).resolves.toBeUndefined();
+    await expect(
+      result.current.createUnidirectionalStream()
+    ).resolves.toBeUndefined();
   });
 });

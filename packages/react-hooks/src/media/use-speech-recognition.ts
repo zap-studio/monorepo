@@ -19,7 +19,9 @@ interface WindowWithSpeechRecognition extends Window {
   webkitSpeechRecognition?: SpeechRecognitionConstructor;
 }
 
-const getSpeechRecognitionConstructor = (): SpeechRecognitionConstructor | undefined => {
+const getSpeechRecognitionConstructor = ():
+  | SpeechRecognitionConstructor
+  | undefined => {
   if (typeof window === "undefined") {
     return undefined;
   }
@@ -58,7 +60,7 @@ export interface UseSpeechRecognitionResult {
  * ```
  */
 export const useSpeechRecognition = (
-  options: UseSpeechRecognitionOptions = {},
+  options: UseSpeechRecognitionOptions = {}
 ): UseSpeechRecognitionResult => {
   const { continuous = false, interimResults = false, lang } = options;
   const supported = getSpeechRecognitionConstructor() !== undefined;

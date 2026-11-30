@@ -19,7 +19,9 @@ import { ValidationError } from "./errors.ts";
  * it is a spec-compliant Promise there. A conforming Standard Schema is
  * allowed to return such a value.
  */
-const isPromiseLike = <T>(value: T | PromiseLike<T>): value is PromiseLike<T> => {
+const isPromiseLike = <T>(
+  value: T | PromiseLike<T>
+): value is PromiseLike<T> => {
   if (typeof value !== "object" || value === null) {
     return false;
   }
@@ -36,13 +38,13 @@ export interface StandardValidateFn {
   <TSchema extends StandardSchemaV1>(
     input: unknown,
     schema: TSchema,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): Promise<StandardSchemaV1.InferOutput<TSchema>>;
 
   <TSchema extends StandardSchemaV1>(
     input: unknown,
     schema: TSchema,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>>;
 }
 
@@ -55,13 +57,13 @@ export interface StandardValidateSyncFn {
   <TSchema extends StandardSchemaV1>(
     input: unknown,
     schema: TSchema,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): StandardSchemaV1.InferOutput<TSchema>;
 
   <TSchema extends StandardSchemaV1>(
     input: unknown,
     schema: TSchema,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>;
 }
 
@@ -140,10 +142,12 @@ export const isStandardSchema = (value?: unknown): value is StandardSchemaV1 =>
  * }
  * ```
  */
-export const standardValidate: StandardValidateFn = async <TSchema extends StandardSchemaV1>(
+export const standardValidate: StandardValidateFn = async <
+  TSchema extends StandardSchemaV1,
+>(
   input: unknown,
   schema: TSchema,
-  options?: StandardValidateOptions,
+  options?: StandardValidateOptions
 ): Promise<
   | StandardSchemaV1.InferOutput<TSchema>
   | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>
@@ -206,10 +210,12 @@ export const standardValidate: StandardValidateFn = async <TSchema extends Stand
  * }
  * ```
  */
-export const standardValidateSync: StandardValidateSyncFn = <TSchema extends StandardSchemaV1>(
+export const standardValidateSync: StandardValidateSyncFn = <
+  TSchema extends StandardSchemaV1,
+>(
   input: unknown,
   schema: TSchema,
-  options?: StandardValidateOptions,
+  options?: StandardValidateOptions
 ):
   | StandardSchemaV1.InferOutput<TSchema>
   | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>> => {
@@ -217,7 +223,9 @@ export const standardValidateSync: StandardValidateSyncFn = <TSchema extends Sta
   const result = schema["~standard"].validate(input);
 
   if (isPromiseLike(result)) {
-    throw new TypeError("Async schemas are not supported by standardValidateSync");
+    throw new TypeError(
+      "Async schemas are not supported by standardValidateSync"
+    );
   }
 
   if (result.issues) {
@@ -263,30 +271,30 @@ export const standardValidateSync: StandardValidateSyncFn = <TSchema extends Sta
  * ```
  */
 export const createStandardValidator = <TSchema extends StandardSchemaV1>(
-  schema: TSchema,
+  schema: TSchema
 ): {
   (
     input: unknown,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): Promise<StandardSchemaV1.InferOutput<TSchema>>;
   (
     input: unknown,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>>;
 } => {
   async function validate(
     input: unknown,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): Promise<StandardSchemaV1.InferOutput<TSchema>>;
 
   async function validate(
     input: unknown,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>>;
 
   async function validate(
     input: unknown,
-    options?: StandardValidateOptions,
+    options?: StandardValidateOptions
   ): Promise<
     | StandardSchemaV1.InferOutput<TSchema>
     | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>
@@ -338,30 +346,30 @@ export const createStandardValidator = <TSchema extends StandardSchemaV1>(
  * ```
  */
 export const createStandardValidatorSync = <TSchema extends StandardSchemaV1>(
-  schema: TSchema,
+  schema: TSchema
 ): {
   (
     input: unknown,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): StandardSchemaV1.InferOutput<TSchema>;
   (
     input: unknown,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>;
 } => {
   function validate(
     input: unknown,
-    options: StandardValidateOptions & { throwOnError: true },
+    options: StandardValidateOptions & { throwOnError: true }
   ): StandardSchemaV1.InferOutput<TSchema>;
 
   function validate(
     input: unknown,
-    options?: StandardValidateOptions & { throwOnError?: false },
+    options?: StandardValidateOptions & { throwOnError?: false }
   ): StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>>;
 
   function validate(
     input: unknown,
-    options?: StandardValidateOptions,
+    options?: StandardValidateOptions
   ):
     | StandardSchemaV1.InferOutput<TSchema>
     | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<TSchema>> {
@@ -376,11 +384,15 @@ export const createStandardValidatorSync = <TSchema extends StandardSchemaV1>(
     } catch (error) {
       if (
         error instanceof Error &&
-        error.message === "Async schemas are not supported by standardValidateSync"
+        error.message ===
+          "Async schemas are not supported by standardValidateSync"
       ) {
-        throw new Error("Async schemas are not supported by createStandardValidatorSync", {
-          cause: error,
-        });
+        throw new Error(
+          "Async schemas are not supported by createStandardValidatorSync",
+          {
+            cause: error,
+          }
+        );
       }
 
       throw error;

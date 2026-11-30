@@ -36,7 +36,10 @@ const readViewport = (): VisualViewportState => {
     : FALLBACK_VIEWPORT;
 };
 
-const viewportsEqual = (a: VisualViewportState, b: VisualViewportState): boolean =>
+const viewportsEqual = (
+  a: VisualViewportState,
+  b: VisualViewportState
+): boolean =>
   a.width === b.width &&
   a.height === b.height &&
   a.offsetLeft === b.offsetLeft &&

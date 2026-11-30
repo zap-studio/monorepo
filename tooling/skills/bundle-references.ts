@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,13 +24,23 @@ const docsFolderFor = (packageName: string): string =>
 
 const codePattern = /(?<code>```[\s\S]*?```|`[^`\n]*`)/gu;
 
-const rewriteLinks = (markdown: string, docsFolder: string, shipped: Set<string>): string =>
+const rewriteLinks = (
+  markdown: string,
+  docsFolder: string,
+  shipped: Set<string>
+): string =>
   markdown
     .split(codePattern)
-    .map((part, index) => (index % 2 === 1 ? part : rewriteProseLinks(part, docsFolder, shipped)))
+    .map((part, index) =>
+      index % 2 === 1 ? part : rewriteProseLinks(part, docsFolder, shipped)
+    )
     .join("");
 
-const rewriteProseLinks = (markdown: string, docsFolder: string, shipped: Set<string>): string =>
+const rewriteProseLinks = (
+  markdown: string,
+  docsFolder: string,
+  shipped: Set<string>
+): string =>
   markdown.replaceAll(
     /\]\((?!https?:|#|mailto:)(?<target>[^)\s]+)\)/gu,
     (match, target: string) => {
@@ -36,7 +53,7 @@ const rewriteProseLinks = (markdown: string, docsFolder: string, shipped: Set<st
         return `](${docsBaseUrl}/${docsFolder}/${linkPath}${suffix})`;
       }
       return match;
-    },
+    }
   );
 
 let copied = 0;
@@ -54,8 +71,10 @@ for (const packageName of readdirSync(path.join(repoRoot, "packages"))) {
     const pages = [
       ...new Set(
         [
-          ...readFileSync(skillFile, "utf-8").matchAll(/`references\/(?<page>[\w.-]+\.md)`/gu),
-        ].flatMap(([, page]) => (page === undefined ? [] : [page])),
+          ...readFileSync(skillFile, "utf-8").matchAll(
+            /`references\/(?<page>[\w.-]+\.md)`/gu
+          ),
+        ].flatMap(([, page]) => (page === undefined ? [] : [page]))
       ),
     ];
     const docsFolder = docsFolderFor(packageName);
@@ -67,12 +86,12 @@ for (const packageName of readdirSync(path.join(repoRoot, "packages"))) {
       const source = path.join(repoRoot, "docs", docsFolder, page);
       if (!existsSync(source)) {
         throw new Error(
-          `${skillName}: references/${page} has no source at docs/${docsFolder}/${page}`,
+          `${skillName}: references/${page} has no source at docs/${docsFolder}/${page}`
         );
       }
       writeFileSync(
         path.join(referencesDir, page),
-        rewriteLinks(readFileSync(source, "utf-8"), docsFolder, shipped),
+        rewriteLinks(readFileSync(source, "utf-8"), docsFolder, shipped)
       );
       copied += 1;
     }

@@ -34,8 +34,9 @@ const toState = (event: DeviceMotionEvent): DeviceMotionState => ({
 
 const requestDeviceMotionPermission = async (): Promise<boolean> => {
   // SAFETY: requestPermission is a permission check that only iOS Safari has, so it is not declared on the event constructor. We read it as optional, so other platforms (most of them) go straight to "granted".
-  const requestPermission = (DeviceMotionEvent as DeviceMotionEventConstructorWithPermission)
-    .requestPermission;
+  const requestPermission = (
+    DeviceMotionEvent as DeviceMotionEventConstructorWithPermission
+  ).requestPermission;
   if (!requestPermission) {
     return true;
   }
@@ -58,7 +59,8 @@ const requestDeviceMotionPermission = async (): Promise<boolean> => {
  */
 export const useDeviceMotion = (): UseDeviceMotionResult => {
   const [state, setState] = useState<DeviceMotionState>(INITIAL_STATE);
-  const supported = typeof window !== "undefined" && Boolean(window.DeviceMotionEvent);
+  const supported =
+    typeof window !== "undefined" && Boolean(window.DeviceMotionEvent);
 
   useEffect(() => {
     const handleMotion = (event: DeviceMotionEvent) => {
@@ -72,7 +74,11 @@ export const useDeviceMotion = (): UseDeviceMotionResult => {
   }, []);
 
   return useMemo(
-    () => ({ ...state, requestPermission: requestDeviceMotionPermission, supported }),
-    [state, supported],
+    () => ({
+      ...state,
+      requestPermission: requestDeviceMotionPermission,
+      supported,
+    }),
+    [state, supported]
   );
 };

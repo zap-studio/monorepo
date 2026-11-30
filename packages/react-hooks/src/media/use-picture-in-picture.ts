@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useTrackedRefElement } from "../lifecycle/_tracked-ref-element.ts";
@@ -53,7 +52,11 @@ export const usePictureInPicture = <
   }, []);
 
   const exit = useCallback(async (): Promise<void> => {
-    if (!isSupported() || !ref.current || document.pictureInPictureElement !== ref.current) {
+    if (
+      !isSupported() ||
+      !ref.current ||
+      document.pictureInPictureElement !== ref.current
+    ) {
       return;
     }
     await document.exitPictureInPicture();

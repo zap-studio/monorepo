@@ -53,28 +53,28 @@ export interface NDEFReader extends EventTarget {
   addEventListener<K extends keyof NDEFReaderEventMap>(
     type: K,
     listener: (this: NDEFReader, event: NDEFReaderEventMap[K]) => void,
-    options?: AddEventListenerOptions | boolean,
+    options?: AddEventListenerOptions | boolean
   ): void;
   addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
-    options?: AddEventListenerOptions | boolean,
+    options?: AddEventListenerOptions | boolean
   ): void;
   makeReadOnly: (options?: { signal?: AbortSignal }) => Promise<void>;
   removeEventListener<K extends keyof NDEFReaderEventMap>(
     type: K,
     listener: (this: NDEFReader, event: NDEFReaderEventMap[K]) => void,
-    options?: EventListenerOptions | boolean,
+    options?: EventListenerOptions | boolean
   ): void;
   removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
-    options?: EventListenerOptions | boolean,
+    options?: EventListenerOptions | boolean
   ): void;
   scan: (options?: { signal?: AbortSignal }) => Promise<void>;
   write: (
     message: NDEFMessageSource,
-    options?: NDEFWriteOptions & { signal?: AbortSignal },
+    options?: NDEFWriteOptions & { signal?: AbortSignal }
   ) => Promise<void>;
 }
 
@@ -89,7 +89,9 @@ interface WebNfcWindow {
  * directly in the hook body on every render, including server-side
  * rendering, not only inside an effect.
  */
-export const getNdefReaderConstructor = (): NDEFReaderConstructor | undefined => {
+export const getNdefReaderConstructor = ():
+  | NDEFReaderConstructor
+  | undefined => {
   if (typeof window === "undefined") {
     return undefined;
   }

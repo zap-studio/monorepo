@@ -36,37 +36,57 @@ describe("defineTool (node)", () => {
 
   it("accepts names using letters, digits, underscores, hyphens, and dots", () => {
     expect(() =>
-      defineTool({ name: "posts.like-v2_1", description: "desc", execute: async () => "ok" }),
+      defineTool({
+        name: "posts.like-v2_1",
+        description: "desc",
+        execute: async () => "ok",
+      })
     ).not.toThrow();
   });
 
   it("throws TypeError for an empty name", () => {
-    expect(() => defineTool({ name: "", description: "desc", execute: async () => "ok" })).toThrow(
-      TypeError,
-    );
+    expect(() =>
+      defineTool({ name: "", description: "desc", execute: async () => "ok" })
+    ).toThrow(TypeError);
   });
 
   it("throws TypeError for a name with disallowed characters", () => {
     expect(() =>
-      defineTool({ name: "invalid name!", description: "desc", execute: async () => "ok" }),
+      defineTool({
+        name: "invalid name!",
+        description: "desc",
+        execute: async () => "ok",
+      })
     ).toThrow(TypeError);
   });
 
   it("throws TypeError for a name longer than 128 characters", () => {
     expect(() =>
-      defineTool({ name: "a".repeat(129), description: "desc", execute: async () => "ok" }),
+      defineTool({
+        name: "a".repeat(129),
+        description: "desc",
+        execute: async () => "ok",
+      })
     ).toThrow(TypeError);
   });
 
   it("throws TypeError for an empty description", () => {
     expect(() =>
-      defineTool({ name: "valid_name", description: "", execute: async () => "ok" }),
+      defineTool({
+        name: "valid_name",
+        description: "",
+        execute: async () => "ok",
+      })
     ).toThrow(TypeError);
   });
 
   it("throws TypeError for a whitespace-only description", () => {
     expect(() =>
-      defineTool({ name: "valid_name", description: "   ", execute: async () => "ok" }),
+      defineTool({
+        name: "valid_name",
+        description: "   ",
+        execute: async () => "ok",
+      })
     ).toThrow(TypeError);
   });
 });

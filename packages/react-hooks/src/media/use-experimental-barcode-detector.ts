@@ -5,7 +5,6 @@ import type {
   BarcodeFormat,
   DetectedBarcode,
 } from "./_barcode-detection-api.ts";
-
 import { getBarcodeDetectorConstructor } from "./_barcode-detection-api.ts";
 
 export type {
@@ -16,7 +15,9 @@ export type {
 
 /** The shape returned by `useExperimentalBarcodeDetector`. */
 export interface UseExperimentalBarcodeDetectorResult {
-  detect: (image: BarcodeDetectorSource) => Promise<DetectedBarcode[] | undefined>;
+  detect: (
+    image: BarcodeDetectorSource
+  ) => Promise<DetectedBarcode[] | undefined>;
   getSupportedFormats: () => Promise<BarcodeFormat[] | undefined>;
   supported: boolean;
 }
@@ -37,7 +38,7 @@ export interface UseExperimentalBarcodeDetectorResult {
  * ```
  */
 export const useExperimentalBarcodeDetector = (
-  formats?: BarcodeFormat[],
+  formats?: BarcodeFormat[]
 ): UseExperimentalBarcodeDetectorResult => {
   const supported = Boolean(getBarcodeDetectorConstructor());
 
@@ -47,23 +48,29 @@ export const useExperimentalBarcodeDetector = (
   });
 
   const detect = useCallback(
-    async (image: BarcodeDetectorSource): Promise<DetectedBarcode[] | undefined> => {
+    async (
+      image: BarcodeDetectorSource
+    ): Promise<DetectedBarcode[] | undefined> => {
       const BarcodeDetectorCtor = getBarcodeDetectorConstructor();
       if (!BarcodeDetectorCtor) {
         return undefined;
       }
       const currentFormats = formatsRef.current;
       const detector = new BarcodeDetectorCtor(
-        currentFormats ? { formats: currentFormats } : undefined,
+        currentFormats ? { formats: currentFormats } : undefined
       );
       return await detector.detect(image);
     },
-    [],
+    []
   );
 
-  const getSupportedFormats = useCallback(async (): Promise<BarcodeFormat[] | undefined> => {
+  const getSupportedFormats = useCallback(async (): Promise<
+    BarcodeFormat[] | undefined
+  > => {
     const BarcodeDetectorCtor = getBarcodeDetectorConstructor();
-    return BarcodeDetectorCtor ? await BarcodeDetectorCtor.getSupportedFormats() : undefined;
+    return BarcodeDetectorCtor
+      ? await BarcodeDetectorCtor.getSupportedFormats()
+      : undefined;
   }, []);
 
   return { detect, getSupportedFormats, supported };

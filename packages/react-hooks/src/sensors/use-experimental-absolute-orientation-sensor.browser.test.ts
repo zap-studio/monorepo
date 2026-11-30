@@ -39,7 +39,9 @@ const createSensorMock = (quaternion: [number, number, number, number]) => {
   };
 };
 
-const stubAbsoluteOrientationSensor = (sensor?: ReturnType<typeof createSensorMock>["sensor"]) => {
+const stubAbsoluteOrientationSensor = (
+  sensor?: ReturnType<typeof createSensorMock>["sensor"]
+) => {
   const AbsoluteOrientationSensorCtor = vi
     .fn<
       () =>
@@ -68,7 +70,9 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
   it("reports supported: false when the Generic Sensor API is unavailable", async () => {
     vi.stubGlobal("AbsoluteOrientationSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
 
     expect(result.current.supported).toBe(false);
     expect(result.current.reading).toBeUndefined();
@@ -77,7 +81,9 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
   it("reports supported: true when window.AbsoluteOrientationSensor exists", async () => {
     stubAbsoluteOrientationSensor();
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
 
     expect(result.current.supported).toBe(true);
   });
@@ -85,7 +91,9 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
   it("start() returns false without constructing a sensor when unsupported", async () => {
     vi.stubGlobal("AbsoluteOrientationSensor", undefined);
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
     let started = false;
     await act(() => {
       started = result.current.start();
@@ -98,7 +106,9 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
     const { sensor, fireReading } = createSensorMock([0, 0, 0, 1]);
     stubAbsoluteOrientationSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -111,15 +121,22 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
       fireReading([0.1, 0.2, 0.3, 0.9]);
     });
 
-    expect(result.current.reading).toEqual({ quaternion: [0.1, 0.2, 0.3, 0.9] });
+    expect(result.current.reading).toEqual({
+      quaternion: [0.1, 0.2, 0.3, 0.9],
+    });
   });
 
   it("reports a permission/policy failure through error", async () => {
     const { sensor, fireError } = createSensorMock([0, 0, 0, 1]);
     stubAbsoluteOrientationSensor(sensor);
-    const domException = new DOMException("Permission denied", "NotAllowedError");
+    const domException = new DOMException(
+      "Permission denied",
+      "NotAllowedError"
+    );
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
 
     await act(() => {
       result.current.start();
@@ -136,7 +153,9 @@ describe("useExperimentalAbsoluteOrientationSensor", () => {
     const { sensor } = createSensorMock([0, 0, 0, 1]);
     stubAbsoluteOrientationSensor(sensor);
 
-    const { result } = await renderHook(() => useExperimentalAbsoluteOrientationSensor());
+    const { result } = await renderHook(() =>
+      useExperimentalAbsoluteOrientationSensor()
+    );
 
     await act(() => {
       result.current.start();

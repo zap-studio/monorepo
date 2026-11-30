@@ -13,5 +13,16 @@
 export { ConsoleLogger } from "./console.ts";
 export type { ConsoleLoggerOptions } from "./console.ts";
 export { isLevelEnabled, LOG_LEVEL_ORDER } from "./core.ts";
-export { classicFormat, compactFormat, jsonFormat, prettyFormat } from "./format.ts";
-export type { CallableLogLevel, Logger, LogFormatter, LogLevel, LogRecord } from "./types.ts";
+export {
+  classicFormat,
+  compactFormat,
+  jsonFormat,
+  prettyFormat,
+} from "./format.ts";
+export type {
+  CallableLogLevel,
+  Logger,
+  LogFormatter,
+  LogLevel,
+  LogRecord,
+} from "./types.ts";

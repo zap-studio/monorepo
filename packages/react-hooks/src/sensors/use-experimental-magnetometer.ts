@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -28,7 +27,8 @@ const readMagnetometer = (sensor: MagnetometerSensor): MagnetometerReading => ({
 });
 
 /** The shape returned by `useExperimentalMagnetometer`. */
-export type UseExperimentalMagnetometerResult = UseGenericSensorResult<MagnetometerReading>;
+export type UseExperimentalMagnetometerResult =
+  UseGenericSensorResult<MagnetometerReading>;
 
 /**
  * Reads the device's `Magnetometer`. This is experimental, only works in
@@ -48,10 +48,10 @@ export type UseExperimentalMagnetometerResult = UseGenericSensorResult<Magnetome
  * ```
  */
 export const useExperimentalMagnetometer = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalMagnetometerResult =>
   useGenericSensor<MagnetometerSensor, MagnetometerReading>(
     "Magnetometer",
     readMagnetometer,
-    options,
+    options
   );

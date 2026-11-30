@@ -6,9 +6,8 @@
  */
 
 import type { Trackable } from "./_reactive.ts";
-import type { Readable } from "./types.ts";
-
 import { ReactiveNode, track } from "./_reactive.ts";
+import type { Readable } from "./types.ts";
 
 interface Dependency<T = unknown> {
   readonly getState?: () => T;
@@ -25,7 +24,8 @@ type DepValues<Deps extends readonly unknown[]> = {
   [K in keyof Deps]: DepValue<Deps[K]>;
 };
 
-const readDep = <T>(dep: Dependency<T>): T => (dep.getState ? dep.getState() : dep.get());
+const readDep = <T>(dep: Dependency<T>): T =>
+  dep.getState ? dep.getState() : dep.get();
 
 /**
  * Creates a derived, cached value.
@@ -52,7 +52,7 @@ const readDep = <T>(dep: Dependency<T>): T => (dep.getState ? dep.getState() : d
  */
 export const derive = <const Deps extends readonly Dependency[], T>(
   deps: Deps,
-  fn: (...values: DepValues<Deps>) => T,
+  fn: (...values: DepValues<Deps>) => T
 ): Readable<T> => {
   let node: ReactiveNode<T> | undefined;
   let dirty = true;
@@ -62,7 +62,9 @@ export const derive = <const Deps extends readonly Dependency[], T>(
     // SAFETY: `deps` and the parameters of `fn` are always in the same order,
     // with the same length. `readDep` reads the value out of each `Dependency<T>`,
     // one by one, in that same order.
-    const { value, deps: discovered } = track(() => fn(...(deps.map(readDep) as DepValues<Deps>)));
+    const { value, deps: discovered } = track(() =>
+      fn(...(deps.map(readDep) as DepValues<Deps>))
+    );
 
     for (const [dep, unsubscribe] of upstreamUnsubscribes) {
       if (!discovered.has(dep)) {
@@ -85,7 +87,8 @@ export const derive = <const Deps extends readonly Dependency[], T>(
     return node;
   };
 
-  const ensureNode = (): ReactiveNode<T> => (dirty || node === undefined ? compute() : node);
+  const ensureNode = (): ReactiveNode<T> =>
+    dirty || node === undefined ? compute() : node;
 
   const onUpstreamChange = (): void => {
     /* v8 ignore next -- `node` always has a value here. `onUpstreamChange` can only run after `compute()` has subscribed to a dependency, and `compute()` always sets `node` before it finishes. `?.` and `?? 0` are only here to make TypeScript happy about `node`'s type — they do not check for something that can really happen. */

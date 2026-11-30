@@ -1,6 +1,7 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 
-const toKeyList = (keys: string[]): string[] => keys.map((key) => key.toLowerCase());
+const toKeyList = (keys: string[]): string[] =>
+  keys.map((key) => key.toLowerCase());
 
 const getServerSnapshot = (): boolean => false;
 
@@ -48,7 +49,7 @@ export const useKeyPress = (target: string | string[]): boolean => {
         window.removeEventListener("keyup", handleKeyUp);
       };
     },
-    [targetKey],
+    [targetKey]
   );
 
   const getSnapshot = useCallback(() => pressedRef.current, []);

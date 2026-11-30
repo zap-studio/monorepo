@@ -21,7 +21,7 @@ describe("useUpdateEffect", () => {
       },
       {
         initialProps: { value: 1 },
-      },
+      }
     );
 
     await rerender({ value: 2 });
@@ -37,7 +37,7 @@ describe("useUpdateEffect", () => {
       },
       {
         initialProps: { value: 1 },
-      },
+      }
     );
 
     await rerender({ value: 1 });
@@ -54,7 +54,7 @@ describe("useUpdateEffect", () => {
       },
       {
         initialProps: { value: 1 },
-      },
+      }
     );
 
     await rerender({ value: 2 });

@@ -2,7 +2,12 @@ import { useCallback, useRef, useSyncExternalStore } from "react";
 
 /** Minimal shape of the (experimental, Chromium-only) VirtualKeyboard API, as used by `useExperimentalVirtualKeyboard`. */
 export interface VirtualKeyboard extends EventTarget {
-  readonly boundingRect: { height: number; width: number; x: number; y: number };
+  readonly boundingRect: {
+    height: number;
+    width: number;
+    x: number;
+    y: number;
+  };
 }
 
 interface NavigatorWithVirtualKeyboard extends Navigator {
@@ -35,7 +40,8 @@ const getServerSnapshot = (): VirtualKeyboardRect => FALLBACK_RECT;
 
 const subscribe = (onStoreChange: () => void) => {
   getVirtualKeyboard()?.addEventListener("geometrychange", onStoreChange);
-  return () => getVirtualKeyboard()?.removeEventListener("geometrychange", onStoreChange);
+  return () =>
+    getVirtualKeyboard()?.removeEventListener("geometrychange", onStoreChange);
 };
 
 /**

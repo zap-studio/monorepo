@@ -9,7 +9,9 @@ describe("useMediaQuery", () => {
     const { matchMedia } = createMatchMediaMock(true);
     vi.spyOn(window, "matchMedia").mockImplementation(matchMedia);
 
-    const { result } = await renderHook(() => useMediaQuery("(min-width: 600px)"));
+    const { result } = await renderHook(() =>
+      useMediaQuery("(min-width: 600px)")
+    );
 
     expect(result.current).toBe(true);
   });
@@ -18,7 +20,9 @@ describe("useMediaQuery", () => {
     const { matchMedia, setMatches } = createMatchMediaMock(false);
     vi.spyOn(window, "matchMedia").mockImplementation(matchMedia);
 
-    const { result } = await renderHook(() => useMediaQuery("(min-width: 600px)"));
+    const { result } = await renderHook(() =>
+      useMediaQuery("(min-width: 600px)")
+    );
     expect(result.current).toBe(false);
 
     await act(async () => {

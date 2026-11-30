@@ -25,7 +25,9 @@ export interface UseQueueResult<T> {
  * const next = dequeue(); // "a"
  * ```
  */
-export const useQueue = <T>(initialValues: readonly T[] = []): UseQueueResult<T> => {
+export const useQueue = <T>(
+  initialValues: readonly T[] = []
+): UseQueueResult<T> => {
   const [queue, setQueue] = useState<readonly T[]>(initialValues);
   const queueRef = useRef(queue);
 

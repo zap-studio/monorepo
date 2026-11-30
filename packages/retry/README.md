@@ -33,7 +33,7 @@ const data = await runRetryPolicy(
     });
     return await response.json();
   },
-  { logger },
+  { logger }
 );
 ```
 

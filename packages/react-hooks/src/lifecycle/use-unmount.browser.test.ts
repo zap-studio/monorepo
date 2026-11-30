@@ -33,7 +33,7 @@ describe("useUnmount", () => {
       },
       {
         initialProps: { cleanup: firstCleanup },
-      },
+      }
     );
 
     await rerender({ cleanup: secondCleanup });

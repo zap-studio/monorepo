@@ -9,7 +9,8 @@ interface MockNotificationState {
 
 class MockNotification {
   static readonly state: MockNotificationState = { permission: "default" };
-  static readonly requestPermission = vi.fn<() => Promise<NotificationPermission>>();
+  static readonly requestPermission =
+    vi.fn<() => Promise<NotificationPermission>>();
 
   static get permission(): NotificationPermission {
     return MockNotification.state.permission;
@@ -28,7 +29,10 @@ class MockNotification {
 
 const setMockNotification = (permission: NotificationPermission) => {
   MockNotification.state.permission = permission;
-  Object.defineProperty(window, "Notification", { configurable: true, value: MockNotification });
+  Object.defineProperty(window, "Notification", {
+    configurable: true,
+    value: MockNotification,
+  });
 };
 
 describe("useNotificationPermission", () => {

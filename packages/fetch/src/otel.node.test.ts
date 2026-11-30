@@ -1,5 +1,3 @@
-import type { Mock } from "vitest";
-
 import { context, trace } from "@opentelemetry/api";
 import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import {
@@ -7,7 +5,16 @@ import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
 } from "@opentelemetry/sdk-trace";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Mock } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { $fetch } from "./index.ts";
 
@@ -15,9 +22,13 @@ describe("$fetch OpenTelemetry active context", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeAll(() => {
-    context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+    context.setGlobalContextManager(
+      new AsyncLocalStorageContextManager().enable()
+    );
     const provider = new TracerProvider({
-      spanProcessors: [new SimpleSpanProcessor({ exporter: new InMemorySpanExporter() })],
+      spanProcessors: [
+        new SimpleSpanProcessor({ exporter: new InMemorySpanExporter() }),
+      ],
     });
     trace.setGlobalTracerProvider(provider);
   });

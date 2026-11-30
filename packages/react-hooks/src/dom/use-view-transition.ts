@@ -7,7 +7,8 @@ export interface UseViewTransitionResult {
 }
 
 const isSupported = (): boolean =>
-  typeof document !== "undefined" && typeof document.startViewTransition === "function";
+  typeof document !== "undefined" &&
+  typeof document.startViewTransition === "function";
 
 /**
  * Wraps the browser's `document.startViewTransition()` API. It runs
@@ -38,8 +39,11 @@ export const useViewTransition = (): UseViewTransitionResult => {
         await callback();
       }).finished;
     },
-    [],
+    []
   );
 
-  return useMemo(() => ({ startTransition, supported }), [startTransition, supported]);
+  return useMemo(
+    () => ({ startTransition, supported }),
+    [startTransition, supported]
+  );
 };

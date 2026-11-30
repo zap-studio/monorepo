@@ -6,10 +6,16 @@ import { useNavigationType } from "./use-navigation-type.ts";
 
 describe("useNavigationType", () => {
   it("reads the type off the navigation timing entry", async () => {
-    vi.spyOn(performance, "getEntriesByType").mockImplementation((type: string) =>
-      type === "navigation"
-        ? [asTestDouble<PerformanceNavigationTiming>({ entryType: "navigation", type: "reload" })]
-        : [],
+    vi.spyOn(performance, "getEntriesByType").mockImplementation(
+      (type: string) =>
+        type === "navigation"
+          ? [
+              asTestDouble<PerformanceNavigationTiming>({
+                entryType: "navigation",
+                type: "reload",
+              }),
+            ]
+          : []
     );
 
     const { result } = await renderHook(() => useNavigationType());

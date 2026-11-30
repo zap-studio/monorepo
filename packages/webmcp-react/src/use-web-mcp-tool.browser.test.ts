@@ -1,5 +1,8 @@
-import type { ModelContext, RegisteredTool, WebMCPDocument } from "@zap-studio/webmcp";
-
+import type {
+  ModelContext,
+  RegisteredTool,
+  WebMCPDocument,
+} from "@zap-studio/webmcp";
 import { useLayoutEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
@@ -27,8 +30,12 @@ const createFakeModelContext = (): ModelContext => {
         description: tool.description,
         origin: "http://localhost",
         window,
-        ...(tool.annotations !== undefined && { annotations: tool.annotations }),
-        ...(tool.inputSchema !== undefined && { inputSchema: tool.inputSchema }),
+        ...(tool.annotations !== undefined && {
+          annotations: tool.annotations,
+        }),
+        ...(tool.inputSchema !== undefined && {
+          inputSchema: tool.inputSchema,
+        }),
       });
       options?.signal?.addEventListener("abort", () => {
         tools.delete(tool.name);
@@ -53,7 +60,7 @@ describe("useWebMCPTool (supported)", () => {
         name: LIKE_TOOL_NAME,
         description: LIKE_TOOL_DESCRIPTION,
         execute: async () => ({ liked: true }),
-      }),
+      })
     );
 
     await vi.waitFor(() => {
@@ -68,17 +75,21 @@ describe("useWebMCPTool (supported)", () => {
         name: "posts_share",
         description: "Share a post by ID",
         execute: async () => ({ shared: true }),
-      }),
+      })
     );
 
     await vi.waitFor(async () => {
-      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(1);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+        1
+      );
     });
 
     await unmount();
 
     await vi.waitFor(async () => {
-      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+        0
+      );
     });
   });
 
@@ -88,13 +99,15 @@ describe("useWebMCPTool (supported)", () => {
         name: "posts_delete",
         description: "Delete a post by ID",
         execute: async () => ({ deleted: true }),
-      }),
+      })
     );
 
     await unmount();
 
     await vi.waitFor(async () => {
-      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+      await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+        0
+      );
     });
   });
 
@@ -105,10 +118,14 @@ describe("useWebMCPTool (supported)", () => {
     const { rerender } = await renderHook(
       ({ id }: { id: string } = initialProps) =>
         useWebMCPTool(
-          { name: "posts_pin", description: "Pin a post by ID", execute: async () => ({ id }) },
-          [id],
+          {
+            name: "posts_pin",
+            description: "Pin a post by ID",
+            execute: async () => ({ id }),
+          },
+          [id]
         ),
-      { initialProps },
+      { initialProps }
     );
 
     await vi.waitFor(() => {
@@ -123,14 +140,20 @@ describe("useWebMCPTool (supported)", () => {
   });
 
   it("never renders the new deps with the previous registration's error", async () => {
-    vi.mocked(testDocument.modelContext?.registerTool)?.mockRejectedValueOnce(new Error("boom"));
+    vi.mocked(testDocument.modelContext?.registerTool)?.mockRejectedValueOnce(
+      new Error("boom")
+    );
     const errors: (string | null)[] = [];
     const initialProps = { id: "a" };
     const { result, rerender } = await renderHook(
       ({ id }: { id: string } = initialProps) => {
         const state = useWebMCPTool(
-          { name: "posts_pin", description: "Pin a post by ID", execute: async () => ({ id }) },
-          [id],
+          {
+            name: "posts_pin",
+            description: "Pin a post by ID",
+            execute: async () => ({ id }),
+          },
+          [id]
         );
         const committed = `${id}:${state.error?.message ?? "none"}`;
         useLayoutEffect(() => {
@@ -138,7 +161,7 @@ describe("useWebMCPTool (supported)", () => {
         });
         return state;
       },
-      { initialProps },
+      { initialProps }
     );
 
     await vi.waitFor(() => {
@@ -160,8 +183,8 @@ describe("useWebMCPTool (supported)", () => {
           description: "Flag a post by ID",
           execute: async () => ({ flagged: true }),
         },
-        ["stable"],
-      ),
+        ["stable"]
+      )
     );
 
     await vi.waitFor(() => {
@@ -205,7 +228,7 @@ describe("useWebMCPTool (supported)", () => {
         name: LIKE_TOOL_NAME,
         description: LIKE_TOOL_DESCRIPTION,
         execute: async () => ({ liked: true }),
-      }),
+      })
     );
 
     await vi.waitFor(() => {
@@ -222,14 +245,16 @@ describe("useWebMCPTool (supported)", () => {
     let registered = false;
     testDocument.modelContext = {
       ...context,
-      registerTool: vi.fn<ModelContext["registerTool"]>(async (tool, options) => {
-        await new Promise<void>((resolve) => {
-          resolveRegisterTool = resolve;
-        });
-        await context.registerTool(tool, options);
-        registered = true;
-        return undefined;
-      }),
+      registerTool: vi.fn<ModelContext["registerTool"]>(
+        async (tool, options) => {
+          await new Promise<void>((resolve) => {
+            resolveRegisterTool = resolve;
+          });
+          await context.registerTool(tool, options);
+          registered = true;
+          return undefined;
+        }
+      ),
     };
 
     const { unmount } = await renderHook(() =>
@@ -237,7 +262,7 @@ describe("useWebMCPTool (supported)", () => {
         name: "posts_archive",
         description: "Archive a post by ID",
         execute: async () => ({ archived: true }),
-      }),
+      })
     );
 
     await unmount();
@@ -247,13 +272,16 @@ describe("useWebMCPTool (supported)", () => {
       expect(registered).toBe(true);
     });
 
-    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+      0
+    );
   });
 
   it("does not surface an error if the component unmounts before rejection resolves", async () => {
     // Rendering flushes microtasks, so the registration has to stay pending until
     // after unmount for this to exercise the unmount guard at all.
-    let rejectRegisterTool: (reason: Error) => void = (_reason: Error) => undefined;
+    let rejectRegisterTool: (reason: Error) => void = (_reason: Error) =>
+      undefined;
     testDocument.modelContext = {
       ...createFakeModelContext(),
       registerTool: vi.fn<ModelContext["registerTool"]>(async () => {
@@ -268,7 +296,7 @@ describe("useWebMCPTool (supported)", () => {
         name: LIKE_TOOL_NAME,
         description: LIKE_TOOL_DESCRIPTION,
         execute: async () => ({ liked: true }),
-      }),
+      })
     );
 
     await unmount();
@@ -291,7 +319,7 @@ describe("useWebMCPTool (unsupported)", () => {
         name: LIKE_TOOL_NAME,
         description: LIKE_TOOL_DESCRIPTION,
         execute: async () => ({ liked: true }),
-      }),
+      })
     );
 
     await vi.waitFor(() => {

@@ -1,6 +1,7 @@
 import { expect } from "vitest";
 
 import type { AbortError } from "./errors.ts";
+import { RetryError } from "./errors.ts";
 import type {
   RetryDecision,
   RetryDecisionInput,
@@ -9,11 +10,11 @@ import type {
   RetryRunResult,
 } from "./types.ts";
 
-import { RetryError } from "./errors.ts";
-
 export const createSequencePolicy = (
-  decisions: RetryDecision[],
-): Required<Pick<RetryPolicy<Error, string>, "isKnownError" | "next" | "onExhausted">> & {
+  decisions: RetryDecision[]
+): Required<
+  Pick<RetryPolicy<Error, string>, "isKnownError" | "next" | "onExhausted">
+> & {
   seen: RetryDecisionInput<Error, string>[];
 } => {
   const seen: RetryDecisionInput<Error, string>[] = [];
@@ -59,7 +60,7 @@ export const createCustomTerminalPolicy = (): RetryPolicy => ({
 });
 
 export const expectFailureResult = (
-  result: RetryRunResult<string>,
+  result: RetryRunResult<string>
 ): {
   ok: false;
   attempts: number;

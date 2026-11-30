@@ -16,7 +16,8 @@ export interface UseSpeechSynthesisResult {
   supported: boolean;
 }
 
-const isSupported = (): boolean => typeof window !== "undefined" && Boolean(window.speechSynthesis);
+const isSupported = (): boolean =>
+  typeof window !== "undefined" && Boolean(window.speechSynthesis);
 
 /**
  * Wraps the text-to-speech part of the Web Speech API
@@ -34,27 +35,32 @@ const isSupported = (): boolean => typeof window !== "undefined" && Boolean(wind
 export const useSpeechSynthesis = (): UseSpeechSynthesisResult => {
   const supported = isSupported();
   const [speaking, setSpeaking] = useState(false);
-  const [utterance, setUtterance] = useState<SpeechSynthesisUtterance | null>(null);
+  const [utterance, setUtterance] = useState<SpeechSynthesisUtterance | null>(
+    null
+  );
 
-  const speak = useCallback((text: string, options: SpeakOptions = {}): void => {
-    if (!isSupported()) {
-      return;
-    }
-    const newUtterance = new SpeechSynthesisUtterance(text);
-    if (options.voice) {
-      newUtterance.voice = options.voice;
-    }
-    if (options.rate !== undefined) {
-      newUtterance.rate = options.rate;
-    }
-    if (options.pitch !== undefined) {
-      newUtterance.pitch = options.pitch;
-    }
-    if (options.lang !== undefined) {
-      newUtterance.lang = options.lang;
-    }
-    setUtterance(newUtterance);
-  }, []);
+  const speak = useCallback(
+    (text: string, options: SpeakOptions = {}): void => {
+      if (!isSupported()) {
+        return;
+      }
+      const newUtterance = new SpeechSynthesisUtterance(text);
+      if (options.voice) {
+        newUtterance.voice = options.voice;
+      }
+      if (options.rate !== undefined) {
+        newUtterance.rate = options.rate;
+      }
+      if (options.pitch !== undefined) {
+        newUtterance.pitch = options.pitch;
+      }
+      if (options.lang !== undefined) {
+        newUtterance.lang = options.lang;
+      }
+      setUtterance(newUtterance);
+    },
+    []
+  );
 
   const cancel = useCallback((): void => {
     if (!isSupported()) {

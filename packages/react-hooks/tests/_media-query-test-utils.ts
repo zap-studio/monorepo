@@ -1,5 +1,4 @@
 import type { Mock } from "vitest";
-
 import { vi } from "vitest";
 
 interface MatchMediaMock {
@@ -16,7 +15,9 @@ interface MatchMediaMock {
  * through `@vitest/browser-playwright`), so most properties work as normal.
  * Only `matches` is replaced, and `dispatchEvent` triggers the real listeners.
  */
-export const createMatchMediaMock = (initialMatches: boolean): MatchMediaMock => {
+export const createMatchMediaMock = (
+  initialMatches: boolean
+): MatchMediaMock => {
   let matches = initialMatches;
   const mediaQueryList = window.matchMedia("not all");
 

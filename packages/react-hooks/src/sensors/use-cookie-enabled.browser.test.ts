@@ -4,7 +4,10 @@ import { renderHook } from "../../tests/_react.ts";
 import { useCookieEnabled } from "./use-cookie-enabled.ts";
 
 const setCookieEnabled = (value: boolean) => {
-  Object.defineProperty(navigator, "cookieEnabled", { configurable: true, value });
+  Object.defineProperty(navigator, "cookieEnabled", {
+    configurable: true,
+    value,
+  });
 };
 
 describe("useCookieEnabled", () => {

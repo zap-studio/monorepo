@@ -11,7 +11,11 @@
 export type { StandardSchemaV1 } from "@zap-studio/validation";
 
 export { createEnvironment } from "./create-env.ts";
-export { EnvironmentAccessError, EnvironmentError, EnvironmentValidationError } from "./errors.ts";
+export {
+  EnvironmentAccessError,
+  EnvironmentError,
+  EnvironmentValidationError,
+} from "./errors.ts";
 export { generateEnvironmentExample } from "./generate-env-example.ts";
 export type {
   CreateEnvironmentOptions,

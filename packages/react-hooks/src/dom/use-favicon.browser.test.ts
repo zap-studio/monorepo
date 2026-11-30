@@ -47,7 +47,7 @@ describe("useFavicon", () => {
       },
       {
         initialProps: { href: "/a.svg" },
-      },
+      }
     );
 
     await rerender({ href: "/b.svg" });

@@ -29,7 +29,10 @@ class MockWebSocket extends EventTarget {
 
 const installMockWebSocket = () => {
   MockWebSocket.instances.length = 0;
-  Object.defineProperty(window, "WebSocket", { configurable: true, value: MockWebSocket });
+  Object.defineProperty(window, "WebSocket", {
+    configurable: true,
+    value: MockWebSocket,
+  });
 };
 
 afterEach(() => {
@@ -62,7 +65,7 @@ describe("useWebSocket", () => {
       });
 
       expect(result.current.status).toBe(expectedStatus);
-    },
+    }
   );
 
   it("captures the last message received", async () => {
@@ -70,7 +73,9 @@ describe("useWebSocket", () => {
     const { result } = await renderHook(() => useWebSocket(SOCKET_URL));
 
     await act(async () => {
-      MockWebSocket.instances[0]?.dispatchEvent(new MessageEvent("message", { data: "hello" }));
+      MockWebSocket.instances[0]?.dispatchEvent(
+        new MessageEvent("message", { data: "hello" })
+      );
     });
 
     expect(result.current.lastMessage?.data).toBe("hello");

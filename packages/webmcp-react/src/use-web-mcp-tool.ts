@@ -6,9 +6,8 @@
  */
 
 import type { ModelContextTool } from "@zap-studio/webmcp";
-import type { DependencyList } from "react";
-
 import { registerTool } from "@zap-studio/webmcp";
+import type { DependencyList } from "react";
 import { useEffect, useState } from "react";
 
 const depsChanged = (previous: DependencyList, next: DependencyList): boolean =>
@@ -63,9 +62,12 @@ export interface UseWebMCPToolResult {
  */
 export const useWebMCPTool = <TInput = unknown>(
   tool: ModelContextTool<TInput>,
-  deps: DependencyList = [],
+  deps: DependencyList = []
 ): UseWebMCPToolResult => {
-  const [failure, setFailure] = useState<{ deps: DependencyList; error: Error | null }>({
+  const [failure, setFailure] = useState<{
+    deps: DependencyList;
+    error: Error | null;
+  }>({
     deps,
     error: null,
   });
@@ -83,10 +85,15 @@ export const useWebMCPTool = <TInput = unknown>(
           return;
         }
         cleanup = unregisterTool;
-        setFailure((current) => (current.error === null ? current : { deps, error: null }));
+        setFailure((current) =>
+          current.error === null ? current : { deps, error: null }
+        );
       } catch (caught) {
         if (!cancelled) {
-          setFailure({ deps, error: caught instanceof Error ? caught : new Error(String(caught)) });
+          setFailure({
+            deps,
+            error: caught instanceof Error ? caught : new Error(String(caught)),
+          });
         }
       }
     };

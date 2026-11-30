@@ -36,7 +36,10 @@ const createVisualViewportMock = (initial: {
 };
 
 const setWindowVisualViewport = (viewport: VisualViewport | null) => {
-  Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
+  Object.defineProperty(window, "visualViewport", {
+    configurable: true,
+    value: viewport,
+  });
 };
 
 describe("useVisualViewport", () => {

@@ -22,7 +22,7 @@ import { useEffect, useRef } from "react";
  */
 export const useBeforeUnload = (
   handler: (event: BeforeUnloadEvent) => void,
-  enabled = true,
+  enabled = true
 ): void => {
   const handlerRef = useRef(handler);
   useEffect(() => {

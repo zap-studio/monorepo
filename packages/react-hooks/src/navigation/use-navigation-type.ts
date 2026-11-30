@@ -1,12 +1,17 @@
 import { useSyncExternalStore } from "react";
 
 /** The classification `useNavigationType` returns. */
-export type NavigationEntryType = "back_forward" | "navigate" | "prerender" | "reload";
+export type NavigationEntryType =
+  | "back_forward"
+  | "navigate"
+  | "prerender"
+  | "reload";
 
 const FALLBACK_NAVIGATION_TYPE: NavigationEntryType = "navigate";
 
 const isSupported = (): boolean =>
-  typeof performance !== "undefined" && typeof performance.getEntriesByType === "function";
+  typeof performance !== "undefined" &&
+  typeof performance.getEntriesByType === "function";
 
 /**
  * Narrows a {@link PerformanceEntry} on its `entryType` discriminant. The
@@ -14,7 +19,7 @@ const isSupported = (): boolean =>
  * and `getEntriesByType` is typed too widely to say so.
  */
 const isNavigationTimingEntry = (
-  entry: PerformanceEntry | undefined,
+  entry: PerformanceEntry | undefined
 ): entry is PerformanceNavigationTiming => entry?.entryType === "navigation";
 
 const readNavigationType = (): NavigationEntryType => {

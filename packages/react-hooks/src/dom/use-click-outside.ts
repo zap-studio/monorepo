@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useRef } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -23,7 +22,7 @@ import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-ef
  * ```
  */
 export const useClickOutside = <T extends HTMLElement = HTMLElement>(
-  onOutside: (event: MouseEvent | TouchEvent) => void,
+  onOutside: (event: MouseEvent | TouchEvent) => void
 ): RefObject<T | null> => {
   const ref = useRef<T | null>(null);
   const onOutsideRef = useRef(onOutside);
@@ -41,11 +40,20 @@ export const useClickOutside = <T extends HTMLElement = HTMLElement>(
       onOutsideRef.current(event);
     };
 
-    document.addEventListener("mousedown", handlePointerDown, { capture: true });
-    document.addEventListener("touchstart", handlePointerDown, { capture: true, passive: true });
+    document.addEventListener("mousedown", handlePointerDown, {
+      capture: true,
+    });
+    document.addEventListener("touchstart", handlePointerDown, {
+      capture: true,
+      passive: true,
+    });
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown, { capture: true });
-      document.removeEventListener("touchstart", handlePointerDown, { capture: true });
+      document.removeEventListener("mousedown", handlePointerDown, {
+        capture: true,
+      });
+      document.removeEventListener("touchstart", handlePointerDown, {
+        capture: true,
+      });
     };
   }, []);
 

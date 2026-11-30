@@ -3,8 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "../../tests/_react.ts";
 import { useVibrate } from "./use-vibrate.ts";
 
-const setNavigatorVibrate = (vibrate: ((pattern: VibratePattern) => boolean) | undefined) => {
-  Object.defineProperty(navigator, "vibrate", { configurable: true, value: vibrate });
+const setNavigatorVibrate = (
+  vibrate: ((pattern: VibratePattern) => boolean) | undefined
+) => {
+  Object.defineProperty(navigator, "vibrate", {
+    configurable: true,
+    value: vibrate,
+  });
 };
 
 describe("useVibrate", () => {

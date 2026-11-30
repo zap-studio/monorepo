@@ -11,7 +11,9 @@ describe("useDeviceOrientation", () => {
     expect(result.current.beta).toBeNull();
     expect(result.current.gamma).toBeNull();
     expect(result.current.absolute).toBe(false);
-    expect(result.current.supported).toBe(typeof DeviceOrientationEvent !== "undefined");
+    expect(result.current.supported).toBe(
+      typeof DeviceOrientationEvent !== "undefined"
+    );
   });
 
   it("updates when a deviceorientation event fires", async () => {
@@ -24,7 +26,7 @@ describe("useDeviceOrientation", () => {
           alpha: 10,
           beta: 20,
           gamma: 30,
-        }),
+        })
       );
     });
 
@@ -48,7 +50,7 @@ describe("useDeviceOrientation", () => {
           alpha: 1,
           beta: 2,
           gamma: 3,
-        }),
+        })
       );
     });
 
@@ -56,7 +58,10 @@ describe("useDeviceOrientation", () => {
   });
 
   it("resolves true from requestPermission when no permission gate exists", async () => {
-    const gate = Reflect.getOwnPropertyDescriptor(DeviceOrientationEvent, "requestPermission");
+    const gate = Reflect.getOwnPropertyDescriptor(
+      DeviceOrientationEvent,
+      "requestPermission"
+    );
     Reflect.deleteProperty(DeviceOrientationEvent, "requestPermission");
 
     const { result } = await renderHook(() => useDeviceOrientation());
@@ -69,7 +74,9 @@ describe("useDeviceOrientation", () => {
   });
 
   it("resolves according to the iOS permission gate when present", async () => {
-    const requestPermission = vi.fn<() => Promise<"denied">>().mockResolvedValue("denied");
+    const requestPermission = vi
+      .fn<() => Promise<"denied">>()
+      .mockResolvedValue("denied");
     Object.defineProperty(DeviceOrientationEvent, "requestPermission", {
       configurable: true,
       value: requestPermission,

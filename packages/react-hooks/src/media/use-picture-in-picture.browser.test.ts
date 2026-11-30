@@ -2,10 +2,9 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import type { UsePictureInPictureResult } from "./use-picture-in-picture.ts";
-
 import { act, renderHook } from "../../tests/_react.ts";
 import { asTestDouble } from "../../tests/_test-double.ts";
+import type { UsePictureInPictureResult } from "./use-picture-in-picture.ts";
 import { usePictureInPicture } from "./use-picture-in-picture.ts";
 
 const setPictureInPictureSupport = (supported: boolean) => {
@@ -62,7 +61,9 @@ describe("usePictureInPicture", () => {
 
   it("enter() requests PiP on the ref'd element", async () => {
     setPictureInPictureSupport(true);
-    const requestPictureInPicture = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const requestPictureInPicture = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     const element = asTestDouble<HTMLVideoElement>({ requestPictureInPicture });
 
     const { result } = await renderHook(() => usePictureInPicture());
@@ -88,7 +89,9 @@ describe("usePictureInPicture", () => {
     const video = await renderPipVideo();
 
     await act(async () => {
-      video.current.ref.current?.dispatchEvent(new Event("enterpictureinpicture"));
+      video.current.ref.current?.dispatchEvent(
+        new Event("enterpictureinpicture")
+      );
     });
 
     expect(video.current.active).toBe(true);
@@ -99,12 +102,16 @@ describe("usePictureInPicture", () => {
     const video = await renderPipVideo();
 
     await act(async () => {
-      video.current.ref.current?.dispatchEvent(new Event("enterpictureinpicture"));
+      video.current.ref.current?.dispatchEvent(
+        new Event("enterpictureinpicture")
+      );
     });
     expect(video.current.active).toBe(true);
 
     await act(async () => {
-      video.current.ref.current?.dispatchEvent(new Event("leavepictureinpicture"));
+      video.current.ref.current?.dispatchEvent(
+        new Event("leavepictureinpicture")
+      );
     });
 
     expect(video.current.active).toBe(false);
@@ -113,7 +120,9 @@ describe("usePictureInPicture", () => {
   it("exit() calls document.exitPictureInPicture() when this element is active", async () => {
     setPictureInPictureSupport(true);
     const element = document.createElement("video");
-    const exitPictureInPicture = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const exitPictureInPicture = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     Object.defineProperty(document, "exitPictureInPicture", {
       configurable: true,
       value: exitPictureInPicture,
@@ -134,7 +143,9 @@ describe("usePictureInPicture", () => {
     setPictureInPictureSupport(true);
     const element = document.createElement("video");
     const other = document.createElement("video");
-    const exitPictureInPicture = vi.fn<() => Promise<void>>(() => Promise.resolve());
+    const exitPictureInPicture = vi.fn<() => Promise<void>>(() =>
+      Promise.resolve()
+    );
     Object.defineProperty(document, "exitPictureInPicture", {
       configurable: true,
       value: exitPictureInPicture,
@@ -169,7 +180,9 @@ describe("usePictureInPicture", () => {
   it("does not attach event listeners when no element is attached to the ref", async () => {
     setPictureInPictureSupport(true);
 
-    await expect(renderHook(() => usePictureInPicture())).resolves.not.toThrow();
+    await expect(
+      renderHook(() => usePictureInPicture())
+    ).resolves.not.toThrow();
   });
 
   it("removes listeners on unmount", async () => {

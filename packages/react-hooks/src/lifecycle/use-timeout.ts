@@ -15,7 +15,10 @@ import { useLatestRef } from "./_latest-ref.ts";
  * useTimeout(() => setShowTooltip(false), showTooltip ? 3000 : null);
  * ```
  */
-export const useTimeout = (callback: () => void, delayMs: number | null): void => {
+export const useTimeout = (
+  callback: () => void,
+  delayMs: number | null
+): void => {
   const callbackRef = useLatestRef(callback);
 
   useEffect(() => {

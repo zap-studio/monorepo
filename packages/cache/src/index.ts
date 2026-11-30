@@ -16,4 +16,9 @@ export { lfu } from "./lfu.ts";
 export { lru } from "./lru.ts";
 export { mfu } from "./mfu.ts";
 export { mru } from "./mru.ts";
-export type { Cache, CacheOptions, EvictionPolicy, SetOptions } from "./types.ts";
+export type {
+  Cache,
+  CacheOptions,
+  EvictionPolicy,
+  SetOptions,
+} from "./types.ts";

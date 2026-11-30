@@ -24,7 +24,7 @@ describe("useWhyDidYouUpdate", () => {
       },
       {
         initialProps: { props: { value: 1 } },
-      },
+      }
     );
 
     expect(spy).not.toHaveBeenCalled();
@@ -37,12 +37,14 @@ describe("useWhyDidYouUpdate", () => {
       ({ props }: { props: Record<string, unknown> }) => {
         useWhyDidYouUpdate("X", props);
       },
-      { initialProps: { props: { value: 1 } } },
+      { initialProps: { props: { value: 1 } } }
     );
 
     await rerender({ props: { value: 2 } });
 
-    expect(spy).toHaveBeenCalledWith("[why-did-you-update] X", { value: { from: 1, to: 2 } });
+    expect(spy).toHaveBeenCalledWith("[why-did-you-update] X", {
+      value: { from: 1, to: 2 },
+    });
   });
 
   it("detects added and removed keys as changes", async () => {
@@ -53,7 +55,7 @@ describe("useWhyDidYouUpdate", () => {
       ({ props }: { props: TestProps }) => {
         useWhyDidYouUpdate("X", props);
       },
-      { initialProps: { props: initialProps } },
+      { initialProps: { props: initialProps } }
     );
 
     await rerender({ props: { b: 2 } });
@@ -71,7 +73,7 @@ describe("useWhyDidYouUpdate", () => {
       ({ props }: { props: Record<string, unknown> }) => {
         useWhyDidYouUpdate("X", props);
       },
-      { initialProps: { props: { value: 1 } } },
+      { initialProps: { props: { value: 1 } } }
     );
 
     await rerender({ props: { value: 1 } });

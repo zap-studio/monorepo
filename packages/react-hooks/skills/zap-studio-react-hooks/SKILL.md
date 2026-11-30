@@ -16,7 +16,11 @@ import { useIsMobile, useMediaQuery } from "@zap-studio/react-hooks";
 function Nav() {
   const isMobile = useIsMobile(); // true below 768px
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
-  return isMobile ? <MobileNav dark={prefersDark} /> : <DesktopNav dark={prefersDark} />;
+  return isMobile ? (
+    <MobileNav dark={prefersDark} />
+  ) : (
+    <DesktopNav dark={prefersDark} />
+  );
 }
 ```
 

@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -28,7 +27,8 @@ const readGravity = (sensor: GravitySensorInstance): GravityReading => ({
 });
 
 /** The shape returned by `useExperimentalGravitySensor`. */
-export type UseExperimentalGravitySensorResult = UseGenericSensorResult<GravityReading>;
+export type UseExperimentalGravitySensorResult =
+  UseGenericSensorResult<GravityReading>;
 
 /**
  * Reads the device's `GravitySensor`. This is experimental, only works in
@@ -49,6 +49,10 @@ export type UseExperimentalGravitySensorResult = UseGenericSensorResult<GravityR
  * ```
  */
 export const useExperimentalGravitySensor = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalGravitySensorResult =>
-  useGenericSensor<GravitySensorInstance, GravityReading>("GravitySensor", readGravity, options);
+  useGenericSensor<GravitySensorInstance, GravityReading>(
+    "GravitySensor",
+    readGravity,
+    options
+  );

@@ -22,7 +22,12 @@ describe("useMousePosition", () => {
 
     await act(() => {
       window.dispatchEvent(
-        new MouseEvent("mousemove", { clientX: 10, clientY: 20, screenX: 100, screenY: 200 }),
+        new MouseEvent("mousemove", {
+          clientX: 10,
+          clientY: 20,
+          screenX: 100,
+          screenY: 200,
+        })
       );
     });
 

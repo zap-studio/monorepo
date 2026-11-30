@@ -23,7 +23,9 @@ export interface UseMapResult<K, V> {
  * set("a", 1);
  * ```
  */
-export const useMap = <K, V>(initialEntries?: Iterable<readonly [K, V]>): UseMapResult<K, V> => {
+export const useMap = <K, V>(
+  initialEntries?: Iterable<readonly [K, V]>
+): UseMapResult<K, V> => {
   const [map, setMap] = useState<Map<K, V>>(() => new Map(initialEntries));
   const mapRef = useRef(map);
   useEffect(() => {
@@ -56,7 +58,10 @@ export const useMap = <K, V>(initialEntries?: Iterable<readonly [K, V]>): UseMap
     setMap(next);
   }, []);
 
-  const get = useCallback((key: K): V | undefined => mapRef.current.get(key), []);
+  const get = useCallback(
+    (key: K): V | undefined => mapRef.current.get(key),
+    []
+  );
   const has = useCallback((key: K): boolean => mapRef.current.has(key), []);
 
   return { clear, delete: deleteKey, get, has, map, set };

@@ -1,5 +1,4 @@
 import type { UserMediaResult } from "./_user-media.ts";
-
 import { useMediaStream } from "./_user-media.ts";
 
 /** Options accepted by `useCamera`. */
@@ -23,4 +22,7 @@ export type UseCameraResult = UserMediaResult;
  * ```
  */
 export const useCamera = (options: UseCameraOptions = {}): UseCameraResult =>
-  useMediaStream({ audio: options.audio ?? false, video: options.video ?? true });
+  useMediaStream({
+    audio: options.audio ?? false,
+    video: options.video ?? true,
+  });

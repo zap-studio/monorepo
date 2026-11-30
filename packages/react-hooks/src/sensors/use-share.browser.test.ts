@@ -3,12 +3,22 @@ import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "../../tests/_react.ts";
 import { useShare } from "./use-share.ts";
 
-const setNavigatorShare = (share: ((data: ShareData) => Promise<void>) | undefined) => {
-  Object.defineProperty(navigator, "share", { configurable: true, value: share });
+const setNavigatorShare = (
+  share: ((data: ShareData) => Promise<void>) | undefined
+) => {
+  Object.defineProperty(navigator, "share", {
+    configurable: true,
+    value: share,
+  });
 };
 
-const setNavigatorCanShare = (canShare: ((data?: ShareData) => boolean) | undefined) => {
-  Object.defineProperty(navigator, "canShare", { configurable: true, value: canShare });
+const setNavigatorCanShare = (
+  canShare: ((data?: ShareData) => boolean) | undefined
+) => {
+  Object.defineProperty(navigator, "canShare", {
+    configurable: true,
+    value: canShare,
+  });
 };
 
 describe("useShare", () => {
@@ -29,7 +39,9 @@ describe("useShare", () => {
   });
 
   it("calls navigator.share with the given data", async () => {
-    const share = vi.fn<() => Promise<undefined>>().mockResolvedValue(undefined);
+    const share = vi
+      .fn<() => Promise<undefined>>()
+      .mockResolvedValue(undefined);
     setNavigatorShare(share);
 
     const { result } = await renderHook(() => useShare());

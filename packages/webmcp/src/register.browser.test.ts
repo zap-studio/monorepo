@@ -1,9 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ModelContext, RegisteredTool, WebMCPDocument } from "./types.ts";
-
 import { WebMCPNotSupportedError } from "./errors.ts";
 import { defineTool, hasWebMCPSupport, registerTool } from "./register.ts";
+import type { ModelContext, RegisteredTool, WebMCPDocument } from "./types.ts";
 
 // SAFETY: WebMCPDocument only adds an optional `modelContext` field on top of the
 // real `Document` interface — it changes nothing about the object `document` refers to.
@@ -23,8 +22,12 @@ const createFakeModelContext = (): ModelContext => {
         description: tool.description,
         origin: "http://localhost",
         window,
-        ...(tool.annotations !== undefined && { annotations: tool.annotations }),
-        ...(tool.inputSchema !== undefined && { inputSchema: tool.inputSchema }),
+        ...(tool.annotations !== undefined && {
+          annotations: tool.annotations,
+        }),
+        ...(tool.inputSchema !== undefined && {
+          inputSchema: tool.inputSchema,
+        }),
       });
       options?.signal?.addEventListener("abort", () => {
         tools.delete(tool.name);
@@ -56,9 +59,11 @@ describe("registerTool (browser, supported)", () => {
 
     await registerTool(tool);
 
-    expect(testDocument.modelContext?.registerTool).toHaveBeenCalledExactlyOnceWith(
+    expect(
+      testDocument.modelContext?.registerTool
+    ).toHaveBeenCalledExactlyOnceWith(
       tool,
-      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+      expect.objectContaining({ signal: expect.any(AbortSignal) })
     );
   });
 
@@ -68,14 +73,18 @@ describe("registerTool (browser, supported)", () => {
         name: "posts_share",
         description: "Share a post by ID",
         execute: async () => ({ shared: true }),
-      }),
+      })
     );
 
-    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(1);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+      1
+    );
 
     unregister();
 
-    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+      0
+    );
   });
 
   it("is idempotent: calling unregister twice does not throw", async () => {
@@ -84,14 +93,16 @@ describe("registerTool (browser, supported)", () => {
         name: "posts_flag",
         description: "Flag a post by ID",
         execute: async () => ({ flagged: true }),
-      }),
+      })
     );
 
     unregister();
     expect(() => {
       unregister();
     }).not.toThrow();
-    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+      0
+    );
   });
 
   it("combines a caller-provided signal with its own", async () => {
@@ -105,7 +116,9 @@ describe("registerTool (browser, supported)", () => {
     await registerTool(tool, { signal: controller.signal });
     controller.abort();
 
-    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(0);
+    await expect(testDocument.modelContext?.getTools()).resolves.toHaveLength(
+      0
+    );
   });
 });
 
@@ -125,8 +138,8 @@ describe("registerTool (browser, unsupported)", () => {
           name: "posts_like",
           description: "Like a post by ID",
           execute: async () => ({ liked: true }),
-        }),
-      ),
+        })
+      )
     ).rejects.toThrow(WebMCPNotSupportedError);
   });
 });

@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-
 import { useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -36,7 +35,7 @@ describe("useEventListener", () => {
     await expect(
       renderHook(() => {
         useEventListener(undefined, "click", () => {});
-      }),
+      })
     ).resolves.not.toThrow();
   });
 
@@ -48,7 +47,7 @@ describe("useEventListener", () => {
       ({ handler }: { handler: () => void }) => {
         useEventListener(window, "click", handler);
       },
-      { initialProps: { handler: first } },
+      { initialProps: { handler: first } }
     );
 
     await rerender({ handler: second });
@@ -84,7 +83,7 @@ describe("useEventListener", () => {
       ({ type }: { type: string }) => {
         useEventListener(window, type, handler);
       },
-      { initialProps: { type: "click" } },
+      { initialProps: { type: "click" } }
     );
 
     await rerender({ type: "keydown" });
@@ -152,7 +151,10 @@ describe("useEventListener", () => {
   it("does not re-subscribe for an options object re-created on every render", async () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
     const { rerender } = await renderHook(() => {
-      useEventListener(window, "click", () => {}, { capture: true, passive: true });
+      useEventListener(window, "click", () => {}, {
+        capture: true,
+        passive: true,
+      });
     });
 
     const initialCalls = addEventListener.mock.calls.length;
@@ -170,7 +172,7 @@ describe("useEventListener", () => {
       ({ capture }: { capture: boolean }) => {
         useEventListener(window, "click", handler, capture);
       },
-      { initialProps: { capture: false } },
+      { initialProps: { capture: false } }
     );
 
     const initialCalls = addEventListener.mock.calls.length;
@@ -189,7 +191,7 @@ describe("useEventListener", () => {
       ({ once }: { once: boolean }) => {
         useEventListener(window, "click", () => {}, { once });
       },
-      { initialProps: { once: false } },
+      { initialProps: { once: false } }
     );
 
     const initialCalls = addEventListener.mock.calls.length;
@@ -217,7 +219,7 @@ describe("useEventListener", () => {
       ({ passive }: { passive: boolean }) => {
         useEventListener(window, "click", () => {}, { passive });
       },
-      { initialProps: { passive: true } },
+      { initialProps: { passive: true } }
     );
 
     const initialCalls = addEventListener.mock.calls.length;
@@ -235,7 +237,7 @@ describe("useEventListener", () => {
       ({ signal }: { signal: AbortSignal }) => {
         useEventListener(window, "click", handler, { signal });
       },
-      { initialProps: { signal: first.signal } },
+      { initialProps: { signal: first.signal } }
     );
 
     await rerender({ signal: second.signal });

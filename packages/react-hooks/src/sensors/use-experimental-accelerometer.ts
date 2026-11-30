@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -21,14 +20,17 @@ export interface AccelerometerReading {
   z: number | null;
 }
 
-const readAccelerometer = (sensor: AccelerometerSensor): AccelerometerReading => ({
+const readAccelerometer = (
+  sensor: AccelerometerSensor
+): AccelerometerReading => ({
   x: sensor.x,
   y: sensor.y,
   z: sensor.z,
 });
 
 /** The shape returned by `useExperimentalAccelerometer`. */
-export type UseExperimentalAccelerometerResult = UseGenericSensorResult<AccelerometerReading>;
+export type UseExperimentalAccelerometerResult =
+  UseGenericSensorResult<AccelerometerReading>;
 
 /**
  * Reads the device's `Accelerometer`. This is experimental, only works in
@@ -48,10 +50,10 @@ export type UseExperimentalAccelerometerResult = UseGenericSensorResult<Accelero
  * ```
  */
 export const useExperimentalAccelerometer = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalAccelerometerResult =>
   useGenericSensor<AccelerometerSensor, AccelerometerReading>(
     "Accelerometer",
     readAccelerometer,
-    options,
+    options
   );

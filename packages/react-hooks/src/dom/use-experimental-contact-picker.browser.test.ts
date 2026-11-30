@@ -13,11 +13,17 @@ const setNavigatorContacts = (
   contacts:
     | {
         getProperties: () => Promise<string[]>;
-        select: (properties: string[], options?: { multiple?: boolean }) => Promise<unknown[]>;
+        select: (
+          properties: string[],
+          options?: { multiple?: boolean }
+        ) => Promise<unknown[]>;
       }
-    | undefined,
+    | undefined
 ) => {
-  Object.defineProperty(navigator, "contacts", { configurable: true, value: contacts });
+  Object.defineProperty(navigator, "contacts", {
+    configurable: true,
+    value: contacts,
+  });
 };
 
 describe("useExperimentalContactPicker", () => {
@@ -48,9 +54,9 @@ describe("useExperimentalContactPicker", () => {
 
     const { result } = await renderHook(() => useExperimentalContactPicker());
 
-    await expect(result.current.select(["name", "email"], { multiple: true })).resolves.toEqual([
-      { name: ["Ada Lovelace"] },
-    ]);
+    await expect(
+      result.current.select(["name", "email"], { multiple: true })
+    ).resolves.toEqual([{ name: ["Ada Lovelace"] }]);
     expect(select).toHaveBeenCalledWith(["name", "email"], { multiple: true });
   });
 
@@ -73,7 +79,9 @@ describe("useExperimentalContactPicker", () => {
 
     const { result } = await renderHook(() => useExperimentalContactPicker());
 
-    await expect(result.current.select(["name"])).rejects.toThrow("permission error");
+    await expect(result.current.select(["name"])).rejects.toThrow(
+      "permission error"
+    );
   });
 
   it("select() resolves undefined when unsupported", async () => {
@@ -92,7 +100,10 @@ describe("useExperimentalContactPicker", () => {
 
     const { result } = await renderHook(() => useExperimentalContactPicker());
 
-    await expect(result.current.getProperties()).resolves.toEqual(["name", "email"]);
+    await expect(result.current.getProperties()).resolves.toEqual([
+      "name",
+      "email",
+    ]);
   });
 
   it("getProperties() resolves undefined when unsupported", async () => {

@@ -58,7 +58,9 @@ describe("useKeyPress", () => {
   });
 
   it("accepts an array of target keys, matching any of them", async () => {
-    const { result } = await renderHook(() => useKeyPress(["ArrowLeft", "ArrowRight"]));
+    const { result } = await renderHook(() =>
+      useKeyPress(["ArrowLeft", "ArrowRight"])
+    );
 
     await act(async () => {
       dispatchKey("keydown", "ArrowRight");
@@ -101,7 +103,9 @@ describe("useKeyPress", () => {
 describe("useKeyPress target stability", () => {
   it("does not resubscribe for an array literal re-created every render", async () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
-    const { rerender, result } = await renderHook(() => useKeyPress(["ArrowLeft", "ArrowRight"]));
+    const { rerender, result } = await renderHook(() =>
+      useKeyPress(["ArrowLeft", "ArrowRight"])
+    );
 
     const initialCalls = addEventListener.mock.calls.length;
     await rerender();
@@ -121,7 +125,7 @@ describe("useKeyPress target stability", () => {
       ({ keys }: { keys: string[] }) => useKeyPress(keys),
       {
         initialProps: { keys: ["a"] },
-      },
+      }
     );
 
     await rerender({ keys: ["b"] });

@@ -44,11 +44,14 @@ export type GetState<S> = () => S;
 /** Factory that builds a store's actions, bound once at creation. */
 export type ActionsFactory<S, A extends Record<string, unknown>> = (
   set: SetState<S>,
-  get: GetState<S>,
+  get: GetState<S>
 ) => A;
 
 /** Instance returned by `createStore`. */
-export interface Store<S, A extends Record<string, unknown> = Record<string, never>> {
+export interface Store<
+  S,
+  A extends Record<string, unknown> = Record<string, never>,
+> {
   /** Returns state and actions merged. */
   get: () => S & A;
   /** Returns state only, no actions. */

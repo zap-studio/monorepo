@@ -1,5 +1,4 @@
 import type { ProfilerOnRenderCallback } from "react";
-
 import { useCallback, useRef, useState } from "react";
 
 import { useIsomorphicLayoutEffect } from "../lifecycle/use-isomorphic-layout-effect.ts";
@@ -59,12 +58,13 @@ export const useRenderDuration = (limit = 20): UseRenderDurationResult => {
   const onRender = useCallback<ProfilerOnRenderCallback>(
     (id, phase, actualDuration, baseDuration, startTime, commitTime) => {
       setSamples((previous) =>
-        [...previous, { actualDuration, baseDuration, commitTime, id, phase, startTime }].slice(
-          -limitRef.current,
-        ),
+        [
+          ...previous,
+          { actualDuration, baseDuration, commitTime, id, phase, startTime },
+        ].slice(-limitRef.current)
       );
     },
-    [],
+    []
   );
 
   if (isProductionBuild()) {

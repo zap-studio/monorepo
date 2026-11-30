@@ -6,7 +6,13 @@ import { useNetworkState } from "./use-network-state.ts";
 
 const TestComponent = () => {
   const state = useNetworkState();
-  return [state.online, state.effectiveType, state.downlink, state.rtt, state.saveData].join(",");
+  return [
+    state.online,
+    state.effectiveType,
+    state.downlink,
+    state.rtt,
+    state.saveData,
+  ].join(",");
 };
 
 describe("useNetworkState", () => {

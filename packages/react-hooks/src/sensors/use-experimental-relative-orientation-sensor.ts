@@ -3,7 +3,6 @@ import type {
   GenericSensorOptions,
   UseGenericSensorResult,
 } from "./_generic-sensor-api.ts";
-
 import { useGenericSensor } from "./_generic-sensor-api.ts";
 
 export type { GenericSensorOptions } from "./_generic-sensor-api.ts";
@@ -18,7 +17,7 @@ export interface RelativeOrientationReading {
 }
 
 const readRelativeOrientation = (
-  sensor: RelativeOrientationSensorInstance,
+  sensor: RelativeOrientationSensorInstance
 ): RelativeOrientationReading => ({
   quaternion: sensor.quaternion,
 });
@@ -48,10 +47,9 @@ export type UseExperimentalRelativeOrientationSensorResult =
  * ```
  */
 export const useExperimentalRelativeOrientationSensor = (
-  options?: GenericSensorOptions,
+  options?: GenericSensorOptions
 ): UseExperimentalRelativeOrientationSensorResult =>
-  useGenericSensor<RelativeOrientationSensorInstance, RelativeOrientationReading>(
-    "RelativeOrientationSensor",
-    readRelativeOrientation,
-    options,
-  );
+  useGenericSensor<
+    RelativeOrientationSensorInstance,
+    RelativeOrientationReading
+  >("RelativeOrientationSensor", readRelativeOrientation, options);

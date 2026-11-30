@@ -5,12 +5,18 @@ const FALLBACK_TIME_REMAINING_MS = 50;
 
 const isSupported = (): boolean => typeof requestIdleCallback === "function";
 
-const requestIdle = (callback: IdleRequestCallback, options?: IdleRequestOptions): number => {
+const requestIdle = (
+  callback: IdleRequestCallback,
+  options?: IdleRequestOptions
+): number => {
   if (isSupported()) {
     return requestIdleCallback(callback, options);
   }
   return window.setTimeout(() => {
-    callback({ didTimeout: false, timeRemaining: () => FALLBACK_TIME_REMAINING_MS });
+    callback({
+      didTimeout: false,
+      timeRemaining: () => FALLBACK_TIME_REMAINING_MS,
+    });
   }, FALLBACK_TIMEOUT_MS);
 };
 
@@ -41,7 +47,7 @@ const cancelIdle = (handle: number): void => {
 export const useIdleCallback = (
   callback: (deadline: IdleDeadline) => void,
   options?: IdleRequestOptions,
-  enabled = true,
+  enabled = true
 ): void => {
   const callbackRef = useRef(callback);
   useEffect(() => {
@@ -58,7 +64,7 @@ export const useIdleCallback = (
       (deadline) => {
         callbackRef.current(deadline);
       },
-      timeout === undefined ? undefined : { timeout },
+      timeout === undefined ? undefined : { timeout }
     );
     return () => {
       cancelIdle(handle);

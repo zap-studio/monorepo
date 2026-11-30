@@ -1,4 +1,9 @@
-import { SpanKind, SpanStatusCode, propagation, trace } from "@opentelemetry/api";
+import {
+  SpanKind,
+  SpanStatusCode,
+  propagation,
+  trace,
+} from "@opentelemetry/api";
 import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import {
   TracerProvider,
@@ -32,7 +37,11 @@ describe("HEADERS_GETTER", () => {
 describe("WebhookRouter OpenTelemetry", () => {
   const exporter = new InMemorySpanExporter();
 
-  const createRequest = (path: string, body?: unknown, headers?: HeadersInit): Request => {
+  const createRequest = (
+    path: string,
+    body?: unknown,
+    headers?: HeadersInit
+  ): Request => {
     const init: RequestInit = {
       body: body === undefined ? null : JSON.stringify(body),
       method: "POST",
@@ -73,7 +82,9 @@ describe("WebhookRouter OpenTelemetry", () => {
     expect(delivery?.attributes["http.request.method"]).toBe("POST");
     expect(delivery?.attributes["url.path"]).toBe(STRIPE_WEBHOOK_PATH);
     expect(handler?.name).toBe("webhook.handler /stripe");
-    expect(handler?.parentSpanContext?.spanId).toBe(delivery?.spanContext().spanId);
+    expect(handler?.parentSpanContext?.spanId).toBe(
+      delivery?.spanContext().spanId
+    );
   });
 
   it("sets http.response.status_code and OK status on a successful delivery", async () => {
@@ -82,7 +93,9 @@ describe("WebhookRouter OpenTelemetry", () => {
 
     await router.handle(createRequest(STRIPE_WEBHOOK_PATH));
 
-    const delivery = exporter.getFinishedSpans().find((span) => span.kind === SpanKind.SERVER);
+    const delivery = exporter
+      .getFinishedSpans()
+      .find((span) => span.kind === SpanKind.SERVER);
     expect(delivery?.attributes["http.response.status_code"]).toBe(200);
     expect(delivery?.status.code).toBe(SpanStatusCode.UNSET);
   });
@@ -92,7 +105,9 @@ describe("WebhookRouter OpenTelemetry", () => {
 
     await router.handle(createRequest("/webhooks/missing"));
 
-    const delivery = exporter.getFinishedSpans().find((span) => span.kind === SpanKind.SERVER);
+    const delivery = exporter
+      .getFinishedSpans()
+      .find((span) => span.kind === SpanKind.SERVER);
     expect(delivery?.attributes["http.response.status_code"]).toBe(404);
     expect(delivery?.status.code).toBe(SpanStatusCode.ERROR);
   });
@@ -108,7 +123,9 @@ describe("WebhookRouter OpenTelemetry", () => {
     const spans = exporter.getFinishedSpans();
     const handler = spans.find((span) => span.kind === SpanKind.INTERNAL);
     expect(handler?.status.code).toBe(SpanStatusCode.ERROR);
-    expect(handler?.events.some((event) => event.name === "exception")).toBe(true);
+    expect(handler?.events.some((event) => event.name === "exception")).toBe(
+      true
+    );
   });
 
   it("continues the sender's trace via an extracted traceparent header", async () => {
@@ -121,10 +138,12 @@ describe("WebhookRouter OpenTelemetry", () => {
     await router.handle(
       createRequest(STRIPE_WEBHOOK_PATH, undefined, {
         traceparent: `00-${traceId}-${parentSpanId}-01`,
-      }),
+      })
     );
 
-    const delivery = exporter.getFinishedSpans().find((span) => span.kind === SpanKind.SERVER);
+    const delivery = exporter
+      .getFinishedSpans()
+      .find((span) => span.kind === SpanKind.SERVER);
     expect(delivery?.spanContext().traceId).toBe(traceId);
     expect(delivery?.parentSpanContext?.spanId).toBe(parentSpanId);
   });

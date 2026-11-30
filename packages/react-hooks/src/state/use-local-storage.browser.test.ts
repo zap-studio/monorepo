@@ -78,7 +78,7 @@ describe("useLocalStorage", () => {
           key: "count",
           newValue: JSON.stringify(9),
           storageArea: window.localStorage,
-        }),
+        })
       );
     });
 
@@ -98,7 +98,7 @@ describe("useLocalStorage", () => {
           key: "count",
           newValue: null,
           storageArea: window.localStorage,
-        }),
+        })
       );
     });
 
@@ -114,7 +114,7 @@ describe("useLocalStorage", () => {
           key: "count",
           newValue: "not json",
           storageArea: window.localStorage,
-        }),
+        })
       );
     });
 
@@ -130,14 +130,14 @@ describe("useLocalStorage", () => {
           key: "other",
           newValue: JSON.stringify(99),
           storageArea: window.localStorage,
-        }),
+        })
       );
       window.dispatchEvent(
         new StorageEvent("storage", {
           key: "count",
           newValue: JSON.stringify(99),
           storageArea: window.sessionStorage,
-        }),
+        })
       );
     });
 
@@ -172,9 +172,11 @@ describe("useLocalStorage error state", () => {
   });
 
   it("clears a previous error once a write succeeds", async () => {
-    const setItem = vi.spyOn(window.localStorage, "setItem").mockImplementationOnce(() => {
-      throw new DOMException("quota exceeded");
-    });
+    const setItem = vi
+      .spyOn(window.localStorage, "setItem")
+      .mockImplementationOnce(() => {
+        throw new DOMException("quota exceeded");
+      });
     const { result } = await renderHook(() => useLocalStorage("count", 0));
 
     await act(() => {
@@ -205,7 +207,9 @@ describe("useLocalStorage error state", () => {
 describe("useLocalStorage initialValue stability", () => {
   it("does not re-add the storage listener for an object literal re-created every render", async () => {
     const addEventListener = vi.spyOn(window, "addEventListener");
-    const { rerender } = await renderHook(() => useLocalStorage("filters", { page: 1 }));
+    const { rerender } = await renderHook(() =>
+      useLocalStorage("filters", { page: 1 })
+    );
 
     const initialCalls = addEventListener.mock.calls.length;
     await rerender();
@@ -215,7 +219,9 @@ describe("useLocalStorage initialValue stability", () => {
   });
 
   it("still falls back to the latest initial value when the key is cleared in another tab", async () => {
-    const { result } = await renderHook(() => useLocalStorage("filters", { page: 1 }));
+    const { result } = await renderHook(() =>
+      useLocalStorage("filters", { page: 1 })
+    );
 
     await act(() => {
       window.dispatchEvent(
@@ -223,7 +229,7 @@ describe("useLocalStorage initialValue stability", () => {
           key: "filters",
           newValue: null,
           storageArea: window.localStorage,
-        }),
+        })
       );
     });
 

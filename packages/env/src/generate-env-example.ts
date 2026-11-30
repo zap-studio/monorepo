@@ -6,9 +6,11 @@
 
 import type { StandardSchemaV1 } from "@zap-studio/validation";
 
-import type { EnvironmentSchema, ResolvedEnvironmentVariableEntry } from "./types.ts";
-
 import { mergeEnvironmentSchemas } from "./_merge.ts";
+import type {
+  EnvironmentSchema,
+  ResolvedEnvironmentVariableEntry,
+} from "./types.ts";
 
 const keyCollator = new Intl.Collator("en");
 
@@ -47,8 +49,14 @@ const isOptionalOrHasDefault = (schema: StandardSchemaV1): boolean => {
  * Renders one merged entry as a `.env.example` comment plus an assignment
  * line.
  */
-const renderEntry = (key: string, entry: ResolvedEnvironmentVariableEntry): string => {
-  const parts = [entry.bucket, isOptionalOrHasDefault(entry.schema) ? "optional" : "required"];
+const renderEntry = (
+  key: string,
+  entry: ResolvedEnvironmentVariableEntry
+): string => {
+  const parts = [
+    entry.bucket,
+    isOptionalOrHasDefault(entry.schema) ? "optional" : "required",
+  ];
   if (entry.bucket === "client" && entry.clientPrefix !== undefined) {
     parts.push(`prefix: ${entry.clientPrefix}`);
   }
@@ -84,7 +92,9 @@ const renderEntry = (key: string, entry: ResolvedEnvironmentVariableEntry): stri
  *   source with a different schema.
  */
 export const generateEnvironmentExample = (
-  options: EnvironmentSchema & { readonly extends?: readonly EnvironmentSchema[] },
+  options: EnvironmentSchema & {
+    readonly extends?: readonly EnvironmentSchema[];
+  }
 ): string => {
   const merged = mergeEnvironmentSchemas([...(options.extends ?? []), options]);
   const entries = [...merged.entries()];

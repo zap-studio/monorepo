@@ -68,7 +68,9 @@ describe("useScript", () => {
 
   it("keeps the tag when one of several consumers unmounts", async () => {
     const src = uniqueSrc();
-    const first = await renderHook(() => useScript(src, { removeOnUnmount: true }));
+    const first = await renderHook(() =>
+      useScript(src, { removeOnUnmount: true })
+    );
     await renderHook(() => useScript(src, { removeOnUnmount: true }));
 
     await first.unmount();
@@ -78,7 +80,9 @@ describe("useScript", () => {
 
   it("removes the tag when the last consumer unmounts with removeOnUnmount: true", async () => {
     const src = uniqueSrc();
-    const { unmount } = await renderHook(() => useScript(src, { removeOnUnmount: true }));
+    const { unmount } = await renderHook(() =>
+      useScript(src, { removeOnUnmount: true })
+    );
 
     await unmount();
 

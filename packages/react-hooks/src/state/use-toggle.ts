@@ -1,7 +1,10 @@
 import { useCallback, useState } from "react";
 
 /** The tuple returned by `useToggle`. */
-export type UseToggleResult = [value: boolean, toggle: (next?: boolean) => void];
+export type UseToggleResult = [
+  value: boolean,
+  toggle: (next?: boolean) => void,
+];
 
 /**
  * Boolean state with a `toggle()` function. Call it with no argument to

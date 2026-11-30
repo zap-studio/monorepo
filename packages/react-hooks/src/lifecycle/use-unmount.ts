@@ -21,6 +21,6 @@ export const useUnmount = (cleanup: () => void): void => {
     () => () => {
       cleanupRef.current();
     },
-    [],
+    []
   );
 };

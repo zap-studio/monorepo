@@ -21,9 +21,9 @@ describe("index re-exports", () => {
   });
 
   it("re-exports generateEnvironmentExample", () => {
-    expect(generateEnvironmentExample({ server: { PORT: z.coerce.number() } })).toBe(
-      "# server, required\nPORT=\n",
-    );
+    expect(
+      generateEnvironmentExample({ server: { PORT: z.coerce.number() } })
+    ).toBe("# server, required\nPORT=\n");
   });
 
   it("re-exports EnvironmentError, EnvironmentValidationError, and EnvironmentAccessError", () => {
