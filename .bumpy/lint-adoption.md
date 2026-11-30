@@ -11,4 +11,4 @@
 "@zap-studio/react-hooks": patch
 ---
 
-Internal cleanups from adopting `@zap-studio/oxlint` 3.0: `import type` for type-only imports, `return await`, explicit boolean checks, and `toSorted()` over `sort()`. Functions that return a promise are now `async`, so an error they used to throw synchronously now rejects the returned promise instead; code that awaits them is unaffected.
+Internal cleanups from adopting stricter lint rules: `import type` for type-only imports, `return await`, explicit boolean checks, and `toSorted()` over `sort()`. Functions that return a promise are now `async`, so an error they used to throw synchronously now rejects the returned promise instead; code that awaits them is unaffected.

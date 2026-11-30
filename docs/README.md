@@ -17,8 +17,6 @@ Type-safe, framework-agnostic, composable, and tree-shakeable TypeScript librari
 - [`@zap-studio/fetch`](fetch/README.md) — fetch wrapper that validates JSON responses at runtime against a Standard Schema
 - [`@zap-studio/logger`](logger/README.md) — lean logging abstraction for Node, Bun, Deno, browsers, and Cloudflare Workers
 - [`@zap-studio/monads`](monads/README.md) — Result/Option types for explicit, type-safe error handling
-- [`@zap-studio/oxfmt`](oxfmt/README.md) — oxfmt preset for import order, `package.json` sorting, and optional Tailwind class sorting
-- [`@zap-studio/oxlint`](oxlint/README.md) — exclusive, single-owner oxlint rule presets
 - [`@zap-studio/permit`](permit/README.md) — declarative, type-safe authorization (RBAC, conditions, policy merging) backed by Standard Schema
 - [`@zap-studio/react-hooks`](react-hooks/README.md) — small, focused React hooks, one per subpath
 - [`@zap-studio/retry`](retry/README.md) — composable retry policies (fixed delay, linear/exponential backoff, jitter) with cancellation

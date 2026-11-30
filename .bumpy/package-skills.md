@@ -4,8 +4,6 @@
 "@zap-studio/fetch": patch
 "@zap-studio/logger": patch
 "@zap-studio/monads": patch
-"@zap-studio/oxfmt": patch
-"@zap-studio/oxlint": patch
 "@zap-studio/permit": patch
 "@zap-studio/react-hooks": patch
 "@zap-studio/retry": patch

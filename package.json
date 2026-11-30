@@ -18,14 +18,10 @@
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@opentelemetry/api": "catalog:",
-    "@oxlint/plugins": "catalog:",
     "@types/node": "catalog:",
     "@varlock/bumpy": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "@zap-studio/oxfmt": "workspace:^",
-    "@zap-studio/oxlint": "workspace:^",
-    "eslint": "catalog:",
     "lefthook": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
@@ -34,6 +30,7 @@
     "tsdown": "catalog:",
     "tsrs": "catalog:",
     "typescript": "catalog:",
+    "ultracite": "catalog:",
     "unplugin-unused": "catalog:",
     "vitest": "catalog:"
   },

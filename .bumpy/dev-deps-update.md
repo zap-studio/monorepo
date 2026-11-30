@@ -4,7 +4,6 @@
 "@zap-studio/fetch": none
 "@zap-studio/logger": none
 "@zap-studio/monads": none
-"@zap-studio/oxfmt": none
 "@zap-studio/permit": none
 "@zap-studio/retry": none
 "@zap-studio/store": none

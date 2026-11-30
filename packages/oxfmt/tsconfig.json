@@ -1,4 +1,0 @@
-{
-  "extends": "@zap-studio/typescript/library.json",
-  "include": ["src/**/*.ts"]
-}

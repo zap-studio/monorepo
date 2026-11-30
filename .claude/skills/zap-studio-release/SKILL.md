@@ -13,7 +13,7 @@ Releases are fully driven by CI. Nobody publishes from a laptop in the normal fl
 2. **Merge to `main`**: `.github/workflows/release.yml` runs `bumpy ci plan`. With pending bump files the mode is `version-pr`, and bumpy opens or updates the `bumpy/version-packages` PR, which bumps versions, writes CHANGELOGs and deletes the consumed bump files.
 3. **Merge the version PR**: the plan now sees versions that npm doesn't have, so the mode is `publish`. The publish job builds everything, then:
    - `bumpy ci release` publishes to npm **in dependency order**. pnpm packs each tarball, which turns `workspace:^` into `^<new version>`.
-   - `.github/scripts/publish-jsr.ts` publishes the same packages to JSR, also dependencies first, with `deno publish --set-version <version from package.json>`. Packages without a `jsr.json` (`oxlint`, `oxfmt`) are npm-only.
+   - `.github/scripts/publish-jsr.ts` publishes the same packages to JSR, also dependencies first, with `deno publish --set-version <version from package.json>`.
 4. **Approve on npm**: `.bumpy/_config.json` sets `npmStaged: true`, so npm versions are only _staged_. A maintainer approves each one on npmjs.com with 2FA. Approve dependencies before dependents (`validation`, `logger`, `store`, `webmcp` first). Otherwise, for a few minutes, the npm `latest` of a dependent can point at a dependency version nobody can install yet.
 
 ## Dependency graph and how bumps cascade
@@ -67,7 +67,7 @@ A range that excludes the version being released is a bug. JSR also requires the
 ## Checking a release before it happens
 
 - `pnpm exec bumpy status` shows the plan. `pnpm exec bumpy check` shows that every changed package is covered.
-- `pnpm run build`, then `node packages/oxlint/scripts/verify-presets.ts`, are the same build and preset check the publish job runs.
+- `pnpm run build` is the same build the publish job runs.
 - With Deno installed, `deno publish --dry-run --allow-dirty` inside a package directory checks the JSR side, including that every `jsr:` import resolves.
 - Don't run `bumpy version` or `bumpy publish` on a real branch. The version PR does the first, and CI does the second with provenance.
 
