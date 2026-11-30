@@ -1,5 +1,5 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 
 import { ValidationError } from "./errors.ts";
 import {
@@ -9,10 +9,6 @@ import {
   standardValidate,
   standardValidateSync,
 } from "./index.ts";
-
-// SAFETY: one place to cast test doubles and fake fixtures to a type they do not
-// fully match. This keeps `as unknown as X` chains out of the test body.
-const asTestDouble = <T>(value: unknown): T => value as T;
 
 const FIELD_REQUIRED_MESSAGE = "Field is required";
 const MUST_BE_NUMBER_MESSAGE = "Must be a number";
@@ -66,7 +62,7 @@ const captureThrownError = (run: () => unknown): unknown => {
   throw new Error("Expected function to throw");
 };
 
-describe("ValidationError", () => {
+describe(ValidationError, () => {
   it("should store issues and stringify them in the message", () => {
     const issues: StandardSchemaV1.Issue[] = [
       { message: FIELD_REQUIRED_MESSAGE },
@@ -81,7 +77,7 @@ describe("ValidationError", () => {
   });
 });
 
-describe("isStandardSchema", () => {
+describe(isStandardSchema, () => {
   it("should return true for valid Standard Schema objects", () => {
     const schema = createMockSchema(() => ({ value: "test" }));
 
@@ -127,7 +123,7 @@ describe("isStandardSchema", () => {
   });
 });
 
-describe("createStandardValidator", () => {
+describe(createStandardValidator, () => {
   it("should return a reusable async validator for synchronous schemas", async () => {
     const schema = createMockSchema((input) => ({
       value: String(input),
@@ -140,9 +136,10 @@ describe("createStandardValidator", () => {
   });
 
   it("should return a reusable async validator for asynchronous schemas", async () => {
-    const schema = createMockSchema((input) =>
-      Promise.resolve({ value: { wrapped: input } })
-    );
+    const schema = createMockSchema(async (input) => {
+      await Promise.resolve();
+      return { value: { wrapped: input } };
+    });
 
     const validate = createStandardValidator(schema);
     const result = await validate("test");
@@ -198,7 +195,7 @@ describe("createStandardValidator", () => {
   });
 });
 
-describe("createStandardValidatorSync", () => {
+describe(createStandardValidatorSync, () => {
   it("should validate using a synchronous Standard Schema and return the result", () => {
     const schema: StandardSchemaV1<unknown, string> = {
       "~standard": {
@@ -266,7 +263,10 @@ describe("createStandardValidatorSync", () => {
   it("should throw when the schema validate function returns a Promise", () => {
     const schema: StandardSchemaV1<unknown, string> = {
       "~standard": {
-        validate: (input: unknown) => Promise.resolve({ value: String(input) }),
+        validate: async (input: unknown) => {
+          await Promise.resolve();
+          return { value: String(input) };
+        },
         vendor: "test",
         version: 1,
       },
@@ -280,7 +280,7 @@ describe("createStandardValidatorSync", () => {
   });
 });
 
-describe("standardValidate", () => {
+describe(standardValidate, () => {
   describe("synchronous validation", () => {
     it("should validate data against a synchronous schema", async () => {
       const schema = createMockSchema((input) => ({
@@ -333,9 +333,10 @@ describe("standardValidate", () => {
 
   describe("asynchronous validation", () => {
     it("should validate data against an asynchronous schema", async () => {
-      const schema = createMockSchema((input) =>
-        Promise.resolve({ value: input })
-      );
+      const schema = createMockSchema(async (input) => {
+        await Promise.resolve();
+        return { value: input };
+      });
 
       const result = await standardValidate("async-test", schema, {
         throwOnError: true,
@@ -347,7 +348,7 @@ describe("standardValidate", () => {
     it("should await Promise-based validation", async () => {
       const schema = createMockSchema(async (input) => {
         await Promise.resolve();
-        return { value: asTestDouble<number>(input) };
+        return { value: Number(input) };
       });
 
       const result = await standardValidate(123, schema, {
@@ -358,9 +359,10 @@ describe("standardValidate", () => {
     });
 
     it("should return result object when throwOnError is false (standardValidate)", async () => {
-      const schema = createMockSchema((input) =>
-        Promise.resolve({ value: input })
-      );
+      const schema = createMockSchema(async (input) => {
+        await Promise.resolve();
+        return { value: input };
+      });
 
       const data = { name: "async" };
 
@@ -395,9 +397,8 @@ describe("standardValidate", () => {
         async () => await standardValidate({}, schema, { throwOnError: true })
       );
 
-      expect(error).toBeInstanceOf(ValidationError);
-      // SAFETY: the toBeInstanceOf assertion above guarantees error is a ValidationError.
-      expect((error as ValidationError).issues).toStrictEqual(issues);
+      assert(error instanceof ValidationError);
+      expect(error.issues).toStrictEqual(issues);
     });
 
     it("should return result object with issues when throwOnError is false", async () => {
@@ -436,9 +437,10 @@ describe("standardValidate", () => {
     });
 
     it("should handle async validation failure with throwOnError true", async () => {
-      const schema = createMockSchema(() =>
-        Promise.resolve({ issues: [{ message: "Async validation failed" }] })
-      );
+      const schema = createMockSchema(async () => {
+        await Promise.resolve();
+        return { issues: [{ message: "Async validation failed" }] };
+      });
 
       await expect(
         standardValidate("data", schema, { throwOnError: true })
@@ -450,7 +452,10 @@ describe("standardValidate", () => {
         { message: "Async validation failed" },
       ];
 
-      const schema = createMockSchema(() => Promise.resolve({ issues }));
+      const schema = createMockSchema(async () => {
+        await Promise.resolve();
+        return { issues };
+      });
 
       const result = await standardValidate("data", schema, {
         throwOnError: false,
@@ -461,7 +466,7 @@ describe("standardValidate", () => {
   });
 });
 
-describe("standardValidateSync", () => {
+describe(standardValidateSync, () => {
   describe("synchronous validation", () => {
     it("should validate data against a synchronous schema", () => {
       const schema = createMockSchema((input) => ({
@@ -535,9 +540,8 @@ describe("standardValidateSync", () => {
         standardValidateSync({}, schema, { throwOnError: true })
       );
 
-      expect(error).toBeInstanceOf(ValidationError);
-      // SAFETY: the toBeInstanceOf assertion above guarantees error is a ValidationError.
-      expect((error as ValidationError).issues).toStrictEqual(issues);
+      assert(error instanceof ValidationError);
+      expect(error.issues).toStrictEqual(issues);
     });
 
     it("should return result object with issues when throwOnError is false", () => {
@@ -577,9 +581,10 @@ describe("standardValidateSync", () => {
   });
 
   it("should throw if the schema performs asynchronous validation", () => {
-    const schema = createMockSchema((input) =>
-      Promise.resolve({ value: input })
-    );
+    const schema = createMockSchema(async (input) => {
+      await Promise.resolve();
+      return { value: input };
+    });
 
     expect(() => standardValidateSync("test", schema)).toThrow(
       "Async schemas are not supported by standardValidateSync"
@@ -587,9 +592,8 @@ describe("standardValidateSync", () => {
   });
 
   it("should pass through a non-object synchronous result from a malformed schema unchanged", () => {
-    const schema = createMockSchema(() =>
-      asTestDouble<StandardSchemaV1.Result<unknown>>(42)
-    );
+    // @ts-expect-error -- a malformed schema returns something that is not a result.
+    const schema = createMockSchema(() => 42);
 
     const result = standardValidateSync("test", schema);
 
@@ -597,9 +601,8 @@ describe("standardValidateSync", () => {
   });
 
   it("should throw when a malformed schema synchronously returns null", () => {
-    const schema = createMockSchema(() =>
-      asTestDouble<StandardSchemaV1.Result<unknown>>(null)
-    );
+    // @ts-expect-error -- a malformed schema returns something that is not a result.
+    const schema = createMockSchema(() => null);
 
     expect(() => standardValidateSync("test", schema)).toThrow(TypeError);
   });

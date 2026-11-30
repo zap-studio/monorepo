@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { useStore } from "./use-store.ts";
 
-describe("useStore", () => {
+describe(useStore, () => {
   it("renders the store's state on the server", () => {
     const counter = createStore({ count: 5 });
     const TestComponent = () => {

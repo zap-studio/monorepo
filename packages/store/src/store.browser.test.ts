@@ -20,7 +20,7 @@ describe("createStore get/getState", () => {
     const snapshot = store.get();
 
     expect(snapshot.count).toBe(0);
-    expect(typeof snapshot.increment).toBe("function");
+    expect(snapshot.increment).toBeTypeOf("function");
   });
 
   it("returns an empty actions object when actionsFactory is omitted", () => {
@@ -95,10 +95,9 @@ describe("createStore subscribe", () => {
     store.subscribe(listener);
     store.get().increment();
 
-    expect(listener).toHaveBeenCalledExactlyOnceWith({
-      count: 1,
-      increment: expect.any(Function),
-    });
+    expect(listener).toHaveBeenCalledOnce();
+    expect(listener.mock.lastCall?.[0].count).toBe(1);
+    expect(listener.mock.lastCall?.[0].increment).toBeTypeOf("function");
   });
 
   it("stops notifying after unsubscribe", () => {
@@ -118,20 +117,20 @@ describe("createStore subscribe", () => {
   });
 });
 
+const memoryStorage = (): StorageLike => {
+  const data = new Map<string, string>();
+  return {
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => {
+      data.set(key, value);
+    },
+  };
+};
+
 const PERSIST_KEY = "counter";
 const DEFAULT_STORAGE_KEY = "counter-default-storage";
 
 describe("createStore persist", () => {
-  const memoryStorage = (): StorageLike => {
-    const data = new Map<string, string>();
-    return {
-      getItem: (key) => data.get(key) ?? null,
-      setItem: (key, value) => {
-        data.set(key, value);
-      },
-    };
-  };
-
   it("hydrates initial state from storage when a persisted value exists", () => {
     const storage = memoryStorage();
     storage.setItem(PERSIST_KEY, JSON.stringify({ count: 42 }));
